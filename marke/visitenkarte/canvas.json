@@ -1,0 +1,41 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 321,
+      "h": 208,
+      "title": "Vorderseite",
+      "print": "fixed"
+    },
+    {
+      "file": "Rueckseite.dc.html",
+      "x": 421,
+      "y": 0,
+      "w": 321,
+      "h": 208,
+      "title": "Rückseite",
+      "print": "fixed"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "format",
+      "x": 0,
+      "y": -140,
+      "w": 330,
+      "text": "Endformat 85 × 55 mm, gezeichnet mit 96 px/Zoll (321 × 208 px).\nFür die Druckerei kommen ringsum 3 mm Beschnitt dazu."
+    },
+    {
+      "id": "rueckseite",
+      "x": 421,
+      "y": -140,
+      "w": 330,
+      "text": "Rückseite bewusst reduziert: nur Logo und Leistungszeile.\nKein Bundesadler — das Staatswappen darf ohne Bewilligung nicht geführt werden."
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

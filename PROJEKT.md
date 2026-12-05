@@ -1,0 +1,88 @@
+# Projekt Homepage TBH
+
+Übersicht über alles, was zu dieser Website gehört, und darüber, was
+offen ist. Gedacht als Einstiegspunkt: jeder Bereich unten lässt sich
+für sich bearbeiten, ohne den Rest zu kennen.
+
+## Wo was liegt
+
+| Ort | Inhalt |
+|---|---|
+| `index.html` | **Die gesamte Website.** Eine Datei, rund 460 KB, davon etwa 370 KB eingebettete Schriften, das Aufmacherfoto und das Logo der Aufblende. Kein Build-Schritt. |
+| `CNAME` | `www.tbh.co.at` — die Domain für GitHub Pages |
+| `README.md` | Aufbau der Datei, Kompatibilität, Veröffentlichen, offene Punkte vor dem Livegang |
+| `marke/` | Visitenkarte, freigestelltes Zeichen, Druckkennwerte — alles, was zur Marke gehört, aber nicht Teil der Website ist |
+| `PROJEKT.md` | diese Übersicht |
+
+Die Website ist eine einzige Datei. Das ist Absicht: keine
+Abhängigkeiten, kein Build, im Browser zu öffnen und über github.dev
+direkt zu bearbeiten. Der Preis sind die eingebetteten Medien.
+
+## Zweige
+
+| Zweig | Stand |
+|---|---|
+| `main` | was auf www.tbh.co.at ausgeliefert wird |
+| `main-tg69cv` | Arbeitszweig — hier entsteht alles Neue |
+
+**`main-tg69cv` liegt derzeit vor `main`.** Die folgenden Änderungen
+sind fertig und geprüft, aber noch nicht auf der Website:
+
+- Raster im Aufmacher entfernt
+- Titel im Impressum auf „Ing. Stefan Horvath BSc."
+- Aufblende beim Öffnen der Startseite
+- Datenzeilen in Impressum und Datenschutz für schmale Schirme gestapelt
+- Navigation als aufklappende Reiter
+- Wortmarke des neuen Logos in der Kopfzeile
+- Zeichen der Aufblende in der Metallfassung
+
+Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
+
+## Bereiche
+
+Jeder Bereich ist für sich bearbeitbar.
+
+### 1. Logo und Marke
+Offen: **Das Logo fehlt als Vektordatei.** Vorhanden ist nur ein
+Pixelbild mit 744 px Breite. Für scharfe Darstellung in jeder Größe,
+für Druck und Beschriftung wird SVG, AI, EPS oder PDF gebraucht.
+Außerdem offen: Visitenkarte und Website nennen den Namen
+unterschiedlich — die Karte sagt „Stefan Horvath, BSc" und
+„Technisches Büro für Elektrotechnik", die Website „Ing. Stefan
+Horvath BSc." und „Technisches Büro Horvath".
+
+### 2. Aufmacher
+Foto der Photovoltaikanlage, auf die Hero-Palette getont, mit
+Verlaufsschleier. Fertig.
+
+### 3. Navigation
+Aufklappende Reiter in der Kopfzeile, auf allen Größen. Fertig.
+
+### 4. Inhalte
+Leistungen, Über uns, Tätigkeitsfelder, Kontakt. Stand nach der
+Marktrecherche. Offen: nichts Bekanntes.
+
+### 5. Kontaktformular
+Öffnet derzeit das E-Mail-Programm des Besuchers, kein Serverversand.
+Die Stelle im Skript ist markiert. Kommt ein Backend dazu, muss der
+Absatz „Kontaktaufnahme" in der Datenschutzerklärung mitwachsen.
+
+### 6. Rechtstexte
+Impressum und Datenschutzerklärung. Offene Punkte stehen im `README.md`
+unter „Offene Punkte vor dem Livegang".
+
+### 7. Visitenkarte und Druck
+Entwurfsdateien in `marke/visitenkarte/`, Kennwerte in
+`marke/README.md`. Die Druckdaten wurden geliefert; das
+Erzeugungsskript ist nicht mehr vorhanden und müsste für neue
+Druckdaten neu geschrieben werden.
+
+## Was nicht im Projekt liegt
+
+Prüf- und Messskripte (Kontrastmessung, Strukturprüfung,
+Bildschirmfotos, Druckdatenerzeugung) entstanden jeweils im
+Arbeitsordner der Sitzung und sind dort nicht dauerhaft. Sie lassen
+sich bei Bedarf neu schreiben. Wenn sie bleiben sollen, gehören sie in
+einen Ordner `werkzeug/` — dann sind sie allerdings auch über
+www.tbh.co.at abrufbar, weil GitHub Pages alles ausliefert, was im
+Zweig liegt. Dasselbe gilt für `marke/`.
