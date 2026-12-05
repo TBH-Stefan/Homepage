@@ -174,16 +174,32 @@ header.site.no-anim, header.site.no-anim *{transition:none !important;}
 .logo-glyph .logo-t{fill:var(--ink);}
 .logo-glyph .logo-h{fill:var(--accent);}
 .logo-glyph .logo-b{fill:var(--ink);}
+/* Wortmarke nach dem Logo: Marke dunkel, Name in Gold mit Unterkante.
+   Als Text gesetzt statt als Bild - bleibt in jeder Groesse scharf, waechst
+   und schrumpft mit der Kopfzeile und laesst sich vorlesen. */
 .logo-sub{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
   font-family:'IBM Plex Mono',monospace;
   font-size:0.72rem;
-  line-height:1.5;
+  line-height:1.3;
   letter-spacing:0.1em;
   color:var(--ink-soft);
   text-transform:uppercase;
   border-left:1px solid var(--line-strong);
   padding-left:14px;
-  transition:font-size .3s cubic-bezier(.4,0,.2,1), padding-left .3s cubic-bezier(.4,0,.2,1), letter-spacing .3s cubic-bezier(.4,0,.2,1);
+  transition:font-size .3s cubic-bezier(.4,0,.2,1), padding-left .3s cubic-bezier(.4,0,.2,1), letter-spacing .3s cubic-bezier(.4,0,.2,1), gap .3s cubic-bezier(.4,0,.2,1);
+}
+.logo-marke{color:var(--ink);font-weight:500;}
+.logo-name{
+  color:var(--accent);
+  font-weight:600;
+  letter-spacing:0.22em;
+  border-bottom:1px solid var(--accent);
+  padding-bottom:3px;
+  align-self:flex-start;
+  padding-right:0.22em;
 }
 /* kompakter Zustand */
 header.site.shrunk .header-inner{padding-top:10px;padding-bottom:10px;}
@@ -1192,13 +1208,13 @@ footer.site{
 
 <header class="site">
   <div class="header-inner">
-    <a class="logo" href="#top" aria-label="TBH GmbH — Startseite">
+    <a class="logo" href="#top" aria-label="TBH GmbH — Technisches Büro Horvath, Startseite">
       <svg class="logo-glyph" viewBox="0 0 1563 1563" aria-hidden="true">
         <path class="logo-t" d="M387,500 L850,500 L850,562 L653,562 L653,1120 L583,1120 L583,562 L387,562 Z"/>
         <path class="logo-h" d="M718,613 L778,613 L778,819 L1042,819 L1042,613 L1102,613 L1102,1121 L1042,1121 L1042,870 L778,870 L778,1121 L718,1121 Z"/>
         <path class="logo-b" fill-rule="evenodd" d="M 661.00 729.00 C 661.00 876.00 661.00 1023.00 661.00 1170.00 C 727.00 1170.00 793.00 1170.00 859.00 1170.00 C 874.22 1167.86 889.49 1165.85 904.00 1162.00 C 915.37 1157.55 926.48 1152.49 937.00 1146.00 C 954.08 1133.88 966.11 1116.64 974.00 1099.00 C 981.87 1077.35 984.04 1053.34 983.00 1028.00 C 981.02 1016.71 978.93 1005.48 975.00 995.00 C 970.11 984.87 964.46 975.06 957.00 966.00 C 949.94 958.19 941.84 952.91 934.00 947.00 C 921.05 939.61 906.58 935.88 893.00 930.00 C 899.59 914.69 923.51 911.49 934.00 894.00 C 940.78 884.60 946.03 874.56 950.00 864.00 C 954.54 847.46 954.35 829.45 952.00 812.00 C 948.65 798.18 943.66 785.04 936.00 773.00 C 928.01 762.49 917.41 753.86 907.00 747.00 C 892.05 739.14 875.87 734.22 859.00 731.00 C 794.41 726.93 726.90 729.91 661.00 729.00 Z M 712.00 958.00 C 758.51 955.67 806.80 957.67 854.00 957.00 C 870.01 959.24 885.30 963.18 899.00 971.00 C 906.03 976.06 912.46 982.05 918.00 989.00 C 924.39 999.48 928.54 1010.89 931.00 1023.00 C 932.36 1036.04 932.36 1049.96 931.00 1063.00 C 928.19 1074.16 925.12 1085.21 919.00 1095.00 C 912.37 1103.67 903.76 1111.37 895.00 1117.00 C 885.89 1121.68 875.80 1124.00 866.00 1127.00 C 816.46 1131.19 763.87 1128.01 713.00 1129.00 C 710.67 1072.83 712.67 1014.86 712.00 958.00 Z M 712.00 772.00 C 754.51 769.67 798.80 771.67 842.00 771.00 C 852.21 773.50 862.64 775.45 872.00 780.00 C 886.21 787.99 896.57 802.36 901.00 817.00 C 902.45 826.48 903.67 836.06 904.00 846.00 C 902.64 857.54 900.69 868.84 896.00 879.00 C 890.93 887.09 885.18 894.96 877.00 901.00 C 867.57 907.51 856.99 911.26 846.00 914.00 C 802.46 916.24 757.22 914.40 713.00 915.00 C 710.67 868.16 712.67 819.53 712.00 772.00 Z"/>
       </svg>
-      <span class="logo-sub">Technisches Büro für<br>Elektrotechnik</span>
+      <span class="logo-sub"><span class="logo-marke">Technisches Büro</span><span class="logo-name">Horvath</span></span>
     </a>
     <nav class="main" id="mainNav" aria-label="Hauptnavigation">
       <a href="#leistungen"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="4" width="22" height="22"/><path d="M4 11h22M11 26V11"/><circle cx="18.5" cy="18.5" r="3.5"/></svg><span class="tab-text">Leistungen</span></a>
