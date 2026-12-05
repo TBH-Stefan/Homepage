@@ -8,10 +8,10 @@ für sich bearbeiten, ohne den Rest zu kennen.
 
 | Ort | Inhalt |
 |---|---|
-| `index.html` | **Die gesamte Website.** Eine Datei, rund 460 KB, davon etwa 370 KB eingebettete Schriften, das Aufmacherfoto und das Logo der Aufblende. Kein Build-Schritt. |
+| `index.html` | **Die gesamte Website.** Eine Datei, rund 420 KB, davon der Großteil eingebettete Schriften und das Aufmacherfoto. Das Logo steht als Vektor im Code. Kein Build-Schritt. |
 | `CNAME` | `www.tbh.co.at` — die Domain für GitHub Pages |
 | `README.md` | Aufbau der Datei, Kompatibilität, Veröffentlichen, offene Punkte vor dem Livegang |
-| `marke/` | Visitenkarte, freigestelltes Zeichen, Druckkennwerte — alles, was zur Marke gehört, aber nicht Teil der Website ist |
+| `marke/` | Logo als SVG, Visitenkarte, Druckkennwerte — alles, was zur Marke gehört, aber nicht Teil der Website ist |
 | `PROJEKT.md` | diese Übersicht |
 
 Die Website ist eine einzige Datei. Das ist Absicht: keine
@@ -35,6 +35,7 @@ sind fertig und geprüft, aber noch nicht auf der Website:
 - Navigation als aufklappende Reiter
 - Wortmarke des neuen Logos in der Kopfzeile
 - Zeichen der Aufblende in der Metallfassung
+- Neues Monogramm als Vektor in Kopfzeile und Aufblende
 
 Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 
@@ -43,10 +44,9 @@ Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 Jeder Bereich ist für sich bearbeitbar.
 
 ### 1. Logo und Marke
-Offen: **Das Logo fehlt als Vektordatei.** Vorhanden ist nur ein
-Pixelbild mit 744 px Breite. Für scharfe Darstellung in jeder Größe,
-für Druck und Beschriftung wird SVG, AI, EPS oder PDF gebraucht.
-Außerdem offen: Visitenkarte und Website nennen den Namen
+Das Monogramm liegt als SVG in `marke/` (flach und Metall) und ist in
+Kopfzeile und Aufblende eingebaut.
+Offen: Visitenkarte und Website nennen den Namen
 unterschiedlich — die Karte sagt „Stefan Horvath, BSc" und
 „Technisches Büro für Elektrotechnik", die Website „Ing. Stefan
 Horvath BSc." und „Technisches Büro Horvath".

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 1000" width="1280" height="1000">
+<title>TBH Monogramm</title><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0.7"><stop stop-color="#111214"/><stop offset=".35" stop-color="#414345"/><stop offset=".58" stop-color="#858789"/><stop offset=".72" stop-color="#303234"/><stop offset="1" stop-color="#151618"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#79500b"/><stop offset=".28" stop-color="#c38e24"/><stop offset=".48" stop-color="#ffe39a"/><stop offset=".65" stop-color="#d5a333"/><stop offset="1" stop-color="#8d5c10"/></linearGradient>
+<linearGradient id="edge" x2=".4" y2="1"><stop stop-color="#e4e5e6"/><stop offset=".45" stop-color="#646668"/><stop offset="1" stop-color="#111214"/></linearGradient>
+<path id="t" d="M40 40 H900 V145 H465 V865 H350 V145 H40 Z"/>
+<path id="h" d="M550 205 H685 V525 H1095 V205 H1230 V925 H1095 V615 H685 V925 H550 Z"/>
+<path id="b" fill-rule="evenodd" d="M480 350 H765 C885 350 960 415 960 505 C960 570 925 608 865 630 C960 653 1020 715 1020 790 C1020 900 930 960 780 960 H480 Z M585 435 V590 H760 C823 590 855 558 855 512 C855 463 822 435 760 435 Z M585 670 V875 H775 C862 875 910 835 910 772 C910 710 862 670 775 670 Z"/>
+</defs><g stroke-linejoin="round"><use xlink:href="#h" fill="url(#gold)" stroke="#79500b" stroke-width="12"/><use xlink:href="#h" fill="none" stroke="#ffe2a0" stroke-width="3"/><use xlink:href="#t" fill="url(#steel)" stroke="#171819" stroke-width="14"/><use xlink:href="#t" fill="none" stroke="url(#edge)" stroke-width="4"/><use xlink:href="#b" fill="url(#steel)" stroke="#151618" stroke-width="14"/><use xlink:href="#b" fill="none" stroke="url(#edge)" stroke-width="4"/></g></svg>

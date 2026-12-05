@@ -5,18 +5,24 @@ gehören und sonst in Sitzungsordnern verloren gehen.
 
 ## Logo
 
-Die Bildmarke liegt als Vektor direkt in `../index.html` (die drei Pfade
-`logo-t`, `logo-h`, `logo-b` im `logo-glyph`-SVG). Sie wird dort sowohl in
-der Kopfzeile als auch in der Aufblende verwendet.
+Das Zeichen liegt als Vektor vor (geliefert 05.12.2026):
+
+| Datei | Inhalt |
+|---|---|
+| `TBH_Monogramm_2D.svg` | flache Fassung: T und B `#252729`, H `#B88B38` — für helle Gründe, Kopfzeile, Druck |
+| `TBH_Monogramm_Metall.svg` | Metallfassung mit Verläufen (Stahl, Gold) — für dunkle Gründe, Aufblende |
+
+Beide Dateien haben dieselbe Zeichenfläche (1280 × 1000) und dieselben
+Pfade. In `../index.html` stecken sie direkt im Code: die flache Fassung
+im `logo-glyph`-SVG der Kopfzeile und im `intro-glyph`, die Metallfassung
+im `intro-bild` der Aufblende. Die Farben der flachen Fassung stehen dort
+als `--marke-dunkel` und `--marke-gold`.
 
 Die Wortmarke steht in der Kopfzeile als Text, nicht als Bild:
-„Technisches Büro" dunkel, „Horvath" in Gold mit Unterkante.
-
-**Fehlt hier:** die gelieferte Logodatei mit Glanz- und Metalloptik
-(schwarzer Grund, Stand 05.12.2026, Schreibung „TECHNISCHES BÜRO"
-berichtigt). Sie wurde im Gespräch geschickt, lag aber nie auf der
-Platte. Für große Anwendungen — Aufblende auf dunklem Grund, Druck,
-Beschriftung — gehört sie hierher.
+„Technisches Büro" dunkel, „Horvath" in Gold mit Unterkante. „Horvath"
+nimmt dabei die Akzentfarbe der Seite (`#7a6740`), nicht das Logo-Gold:
+`#B88B38` erreicht als Schrift auf dem Papierton nur 2,8 : 1 Kontrast,
+`#7a6740` knapp 5 : 1.
 
 Eine frühere Fassung trug den Schreibfehler „TECHNISCHE BÜRO"
 (fehlendes S). Sie ist bewusst **nicht** abgelegt, damit sie niemand
@@ -50,14 +56,8 @@ neu zu schreiben. Die geprüften Kennwerte der letzten Lieferung:
 | Schriften | IBM Plex Sans in Kurven, IBM Plex Mono eingebettet |
 | Farbe | RGB — die Druckerei rechnet um |
 
-## Freigestelltes Zeichen
+## Freigestelltes Zeichen (überholt)
 
-`TBH-Monogramm-freigestellt.png` — das Zeichen aus der gelieferten
-Logodatei herausgelöst, schwarzer Grund entfernt, 744 × 610 px mit
-Transparenz. Daraus stammt auch die WebP-Fassung in der Aufblende der
-Website.
-
-**Grenze:** 744 px ist alles, was die Vorlage hergibt. Für Druck,
-Beschriftung oder größere Darstellungen auf der Website wird das Logo
-als Vektordatei gebraucht (SVG, AI, EPS oder PDF) — dort, wo es
-gezeichnet wurde.
+`TBH-Monogramm-freigestellt.png` — das Zeichen aus der ersten, nur als
+Pixelbild gelieferten Logodatei, 744 × 610 px. Wird auf der Website
+nicht mehr verwendet; maßgeblich sind die SVG-Dateien oben.
