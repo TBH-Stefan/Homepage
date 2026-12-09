@@ -35,6 +35,7 @@ sind fertig und geprüft, aber noch nicht auf der Website:
 - Datenzeilen in Impressum und Datenschutz für schmale Schirme gestapelt
 - Navigation als aufklappende Reiter
 - Logo „Gold-Weiß“: dunkle Kopfzeile, Favicon, Linkvorschau
+- Farbschema der ganzen Seite nach dem Logo (Anthrazit, Weiß, Textgrau, Gold)
 
 Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 
@@ -45,7 +46,9 @@ Jeder Bereich ist für sich bearbeitbar.
 ### 1. Logo und Marke
 Logo aus dem Onlinepaket „Gold-Weiß“ (09.12.2026) eingebaut: Kopfzeile
 anthrazit mit dem horizontalen Logo Weiß-Gold, Monogramm in der
-Aufblende, Favicon und Linkvorschau. Details in `marke/README.md`.
+Aufblende, Favicon und Linkvorschau. Die ganze Seite folgt dem
+Farbschema des Pakets (Anthrazit #111216, Flächen #191B20, Weiß,
+Textgrau #B9BEC7, Gold #D6AA45). Details in `marke/README.md`.
 Offen: Visitenkarte und Website nennen den Namen
 unterschiedlich — die Karte sagt „Stefan Horvath, BSc" und
 „Technisches Büro für Elektrotechnik", die Website „Ing. Stefan
