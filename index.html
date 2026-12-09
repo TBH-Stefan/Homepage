@@ -1439,6 +1439,26 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 .desk-canvas:active{cursor:grabbing;}
 .desk.is-3d .pin{transition:background .2s ease, opacity .3s ease;}
 
+
+/* Kopfzeile: Logo mittig im Bildschirm (Stefan, 09.12.2026), Navigation
+   links, Umschalter und Anfrage rechts. Am Handy das Logo kleiner, die
+   Navigation darunter ueber die ganze Breite. */
+.header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px;}
+.header-inner > .logo{grid-column:2;grid-row:1;justify-self:center;}
+.header-inner{row-gap:8px;}
+.header-inner > nav.main{grid-column:1 / -1;grid-row:2;justify-self:center;margin-left:0;gap:18px;border-top:1px solid var(--line);padding-top:6px;width:100%;justify-content:center;}
+.kopf-rechts{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:14px;}
+.kopf-rechts .theme-toggle{margin:0;}
+@media (max-width:860px){
+  .header-inner{row-gap:6px;}
+  .header-inner > nav.main{justify-content:space-between;gap:2px;}
+  .logo-glyph,.logo-sub{height:clamp(32px,9vw,40px);}
+  header.site.shrunk .logo-glyph,header.site.shrunk .logo-sub{height:clamp(28px,8vw,34px);}
+  header.site.shrunk:focus-within .logo-glyph,header.site.shrunk:focus-within .logo-sub,
+  header.site.shrunk:hover .logo-glyph,header.site.shrunk:hover .logo-sub{height:clamp(32px,9vw,40px);}
+  .kopf-rechts .theme-toggle{margin-right:-8px;}
+}
+
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
    Standard folgt der Geraeteeinstellung (prefers-color-scheme); der
    Umschalter in der Kopfzeile ueberstimmt sie und merkt sich die Wahl.
@@ -1582,11 +1602,13 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       <a href="#referenzen"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="4" width="9.5" height="9.5"/><rect x="16.5" y="4" width="9.5" height="9.5"/><rect x="4" y="16.5" width="9.5" height="9.5"/><rect x="16.5" y="16.5" width="9.5" height="9.5"/></svg><span class="tab-text">Tätigkeitsfelder</span></a>
       <a href="#kontakt"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M26 4L3.5 13.2l8.4 3.2L26 4z" stroke-linejoin="round"/><path d="M26 4l-7.3 22-6.8-9.6L26 4z" stroke-linejoin="round"/></svg><span class="tab-text">Kontakt</span></a>
     </nav>
+    <div class="kopf-rechts">
     <button class="theme-toggle" type="button" id="themeToggle" aria-label="Zwischen hellem und dunklem Modus wechseln" title="Hell / Dunkel">
       <svg class="ico-sonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>
       <svg class="ico-mond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
     <a class="header-cta" href="#kontakt">Projekt anfragen</a>
+    </div>
   </div>
 </header>
 
