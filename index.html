@@ -1675,6 +1675,50 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 .service-card:hover .sri,.service-card.active .sri,.service-card.is-active .sri,.ref-tile:hover .sri,.ref-tile[aria-expanded="true"] .sri{filter:drop-shadow(0 0 6px rgba(214,170,69,.5));}
 .service-card:hover .sri .sri-hex,.ref-tile:hover .sri .sri-hex,.ref-tile[aria-expanded="true"] .sri .sri-hex{opacity:.8;}
 
+/* ---- Leistungen: Umschalter als Leiste, Beschreibung auf einen Blick (09.12.2026) ---- */
+.werkbank{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,64px);row-gap:0;align-items:end;}
+.wb-nav{display:contents;}
+.wb-nav > .eyebrow{grid-column:1;grid-row:1;align-self:start;}
+.wb-nav h2{grid-column:1;grid-row:2;margin-bottom:0;}
+.wb-intro{grid-column:2;grid-row:2;margin:0;justify-self:end;align-self:end;}
+.wb-phases{grid-column:1/-1;grid-row:3;margin-top:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;}
+.wb-phases button{flex-direction:column;align-items:flex-start;gap:4px;padding:16px clamp(12px,1.6vw,22px) 14px;border-bottom:0;border-left:0;border-right:1px solid var(--line);position:relative;}
+.wb-phases button:last-child{border-right:0;}
+.wb-phases button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+.wb-phases button[aria-pressed="true"]::after{transform:scaleX(1);}
+.wb-phases button[aria-pressed="true"]{border-left-color:transparent;background:linear-gradient(180deg,rgba(214,170,69,0.10),transparent 80%),var(--paper-raised);}
+[data-theme="light"] .wb-phases button[aria-pressed="true"]{border-left-color:transparent;}
+.wb-phases small{margin-left:0;text-align:left;}
+.wb-sheets{grid-column:1/-1;grid-row:4;margin-top:18px;}
+.wb-nav .services-note{grid-column:1/-1;grid-row:5;margin-top:18px;}
+@media (min-width:761px){
+  .wb-sheets .service-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);align-content:start;}
+  .wb-sheets .service-card > *{grid-column:1;}
+  .wb-sheets .service-card > .service-top{grid-column:1/-1;}
+  .wb-sheets .service-card > .service-list{grid-column:2;grid-row:2 / span 7;align-self:start;margin-top:0;}
+}
+@media (min-width:861px){ .wb-nav h2 br{display:none;} #leistungen{padding-top:clamp(40px,5vw,64px);} }
+.wb-sheets .service-card .service-icon.sri{margin-bottom:8px;}
+@media (min-width:761px){
+  .wb-sheets .service-card{position:relative;padding:clamp(18px,2.4vw,28px) clamp(20px,2.8vw,34px);}
+  .wb-sheets .service-card > .service-icon.sri{position:absolute;top:clamp(10px,1.4vw,16px);right:clamp(20px,2.8vw,34px);width:40px;height:45px;margin:0;}
+  .wb-sheets .service-card > .service-top{padding-right:56px;}
+  .wb-phases button{padding-top:12px;padding-bottom:11px;}
+}
+@media (min-width:761px) and (max-height:960px){
+  .wb-sheets .service-card .service-list li{padding-top:6px;padding-bottom:6px;font-size:0.84rem;line-height:1.42;}
+  .wb-sheets .service-card > p{font-size:0.92rem;line-height:1.5;}
+  .wb-sheets .service-card .service-strength{padding-top:8px;padding-bottom:8px;}
+}
+@media (min-width:1100px){ .wb-sheets .service-card{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);} }
+@media (max-width:860px){ .werkbank{grid-template-columns:1fr;} .wb-intro{grid-column:1;grid-row:3;justify-self:start;margin-top:12px;} .wb-phases{grid-row:4;} .wb-sheets{grid-row:5;} .wb-nav .services-note{grid-row:6;} }
+@media (max-width:560px){
+  .wb-phases{grid-template-columns:1fr 1fr;}
+  .wb-phases button:nth-child(2){border-right:0;}
+  .wb-phases button:nth-child(-n+2){border-bottom:1px solid var(--line);}
+  .wb-phases button{padding:12px 12px 12px;}
+}
+
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
    Standard folgt der Geraeteeinstellung (prefers-color-scheme); der
    Umschalter in der Kopfzeile ueberstimmt sie und merkt sich die Wahl.
@@ -2953,7 +2997,13 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       if(z) z.hidden=!an;
     });
   }
-  Array.prototype.forEach.call(phasen,function(b){ b.addEventListener('click',function(){ waehlen(b); }); });
+  Array.prototype.forEach.call(phasen,function(b){ b.addEventListener('click',function(){ waehlen(b);
+    // Leiste + Beschreibung gemeinsam ins Bild holen
+    var leiste=b.closest('.wb-phases'), z=document.getElementById(b.getAttribute('aria-controls'));
+    if(!leiste||!z) return; var kopf=document.querySelector('header.site'); var hd=kopf?kopf.getBoundingClientRect().height:0;
+    var unten=z.getBoundingClientRect().bottom, oben=leiste.getBoundingClientRect().top;
+    if(unten>innerHeight-8 || oben<hd){ var ziel=scrollY+oben-hd-10; var red=matchMedia('(prefers-reduced-motion: reduce)').matches; scrollTo({top:ziel,behavior:red?'auto':'smooth'}); }
+  }); });
   if(phasen.length) waehlen(phasen[0]);
   var art=document.getElementById('cf-art');
   Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'),function(l){
