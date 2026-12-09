@@ -1340,7 +1340,6 @@ footer.site{
 }
 .about-logo-svg{display:block;width:100%;height:auto;max-width:360px;margin:0 auto;}
 [data-theme="light"] .about-logo [fill="#FFFFFF"]{fill:#111216;}
-[data-theme="light"] .about-logo [fill="#D6AA45"]{fill:#87641E;}
 [data-theme="light"] .about-logo{
   background:
     repeating-linear-gradient(135deg, rgba(17,32,31,0.06) 0 1px, transparent 1px 10px),
@@ -1411,11 +1410,10 @@ footer.site{
 [data-theme="light"] .header-cta:hover,
 [data-theme="light"] .header-cta:focus-visible{background:rgba(17,18,22,0.05);border-color:#111216;}
 /* Logo: helle Fassung aus dem Onlinepaket (tbh-horizontal-light.svg),
-   1:1 dieselben Formen, nur Weiss -> #111216 und Gold -> #87641E. */
+   1:1 dieselben Formen, nur Weiss -> #111216. Das Gold bleibt auf
+   Stefans Wunsch (09.12.2026) dasselbe #D6AA45 wie auf dunklem Grund. */
 [data-theme="light"] header.site [fill="#FFFFFF"],
 [data-theme="light"] #intro [fill="#FFFFFF"]{fill:#111216;}
-[data-theme="light"] header.site [fill="#D6AA45"],
-[data-theme="light"] #intro [fill="#D6AA45"]{fill:#87641E;}
 [data-theme="light"] #intro{background-color:#f3f5f3;}
 [data-theme="light"] #intro.intro-flug{background-color:rgba(243,245,243,0);}
 /* Lichter und Raster im Hellen: Petrol statt Hellgrau */
@@ -1430,6 +1428,21 @@ footer.site{
 [data-theme="light"] .form-status.err{color:#b23c2b;}
 [data-theme="light"] .btn-primary{box-shadow:0 4px 14px rgba(17,32,31,0.14);}
 [data-theme="light"] .hero .btn-primary{box-shadow:0 4px 14px rgba(0,0,0,0.25);}
+
+/* Gold im Hellen wie im Dunklen (Stefan, 09.12.2026): Logo, Flaechen,
+   Linien und Symbole im Logo-Gold #D6AA45. Nur kleine Goldschrift bleibt
+   dunkler (#87641E), sonst waere sie auf Weiss nicht lesbar. */
+[data-theme="light"] .btn-primary{background:#d6aa45;color:#111216;}
+[data-theme="light"] .btn-primary:hover,
+[data-theme="light"] .btn-primary:focus-visible{background:#e0b95c;color:#111216;}
+[data-theme="light"] .eyebrow::before,
+[data-theme="light"] .phase-bar span.on{background:#d6aa45;}
+[data-theme="light"] .service-icon,
+[data-theme="light"] .spec-strip svg{color:#d6aa45;}
+[data-theme="light"] .service-strength,
+[data-theme="light"] .wb-phases button[aria-pressed="true"]{border-left-color:#d6aa45;}
+[data-theme="light"] .wb-sheets .service-card{border-top-color:#d6aa45;}
+[data-theme="light"] nav.main a.aktiv{box-shadow:inset 0 -2px 0 #d6aa45;}
 
 /* Umschalter Hell/Dunkel in der Kopfzeile */
 .theme-toggle{
