@@ -1711,12 +1711,35 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   .wb-sheets .service-card .service-strength{padding-top:8px;padding-bottom:8px;}
 }
 @media (min-width:1100px){ .wb-sheets .service-card{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);} }
-@media (max-width:860px){ .werkbank{grid-template-columns:1fr;} .wb-intro{grid-column:1;grid-row:3;justify-self:start;margin-top:12px;} .wb-phases{grid-row:4;} .wb-sheets{grid-row:5;} .wb-nav .services-note{grid-row:6;} }
+@media (max-width:860px){ .werkbank{grid-template-columns:minmax(0,1fr);} .wb-intro{grid-column:1;grid-row:3;justify-self:start;margin-top:12px;} .wb-phases{grid-row:4;} .wb-sheets{grid-row:5;} .wb-nav .services-note{grid-row:6;} }
 @media (max-width:560px){
   .wb-phases{grid-template-columns:1fr 1fr;}
   .wb-phases button:nth-child(2){border-right:0;}
   .wb-phases button:nth-child(-n+2){border-bottom:1px solid var(--line);}
   .wb-phases button{padding:12px 12px 12px;}
+}
+
+/* ---- Leistungen als Schiebeleiste: 4 Phasen nebeneinander (09.12.2026) ---- */
+.wb-schieber{grid-column:1/-1;grid-row:4;position:relative;margin-top:18px;min-width:0;max-width:100%;}
+.wb-schieber .wb-sheets{margin-top:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;padding:2px 0 6px;outline:none;align-items:flex-start;}
+.wb-schieber .wb-sheets::-webkit-scrollbar{display:none;}
+.wb-schieber .wb-sheets .service-card{flex:0 0 88%;scroll-snap-align:center;opacity:.45;transition:opacity .35s ease, border-color .35s ease;cursor:pointer;}
+.wb-schieber .wb-sheets .service-card.ist-aktiv{opacity:1;cursor:auto;}
+.wb-schieber .wb-sheets .service-card[hidden]{display:block;}
+.wb-schieber .wb-sheets .service-card:first-child{margin-left:6%;}
+.wb-schieber .wb-sheets .service-card:last-child{margin-right:6%;}
+.wb-pfeil{position:absolute;top:34px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line-strong);background:var(--paper-raised);color:var(--ink);cursor:pointer;z-index:2;transition:border-color .2s ease,color .2s ease,opacity .2s ease;box-shadow:0 6px 18px rgba(0,0,0,.25);}
+.wb-pfeil svg{width:18px;height:18px;}
+.wb-pfeil:hover,.wb-pfeil:focus-visible{border-color:#D6AA45;color:#D6AA45;outline:none;}
+.wb-pfeil:disabled{opacity:0;pointer-events:none;}
+.wb-pfeil-l{left:-6px;} .wb-pfeil-r{right:-6px;}
+.wb-nav .services-note{grid-row:5;}
+@media (max-width:860px){ .wb-schieber{grid-row:5;} .wb-nav .services-note{grid-row:6;} }
+@media (max-width:760px){
+  .wb-schieber .wb-sheets .service-card{flex-basis:92%;}
+  .wb-schieber .wb-sheets .service-card:first-child{margin-left:4%;}
+  .wb-schieber .wb-sheets .service-card:last-child{margin-right:4%;}
+  .wb-pfeil{top:14px;width:34px;height:34px;}
 }
 
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
@@ -2988,23 +3011,47 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       });
     });
   }
-  var phasen=document.querySelectorAll('[data-phase]');
-  function waehlen(sel){
-    Array.prototype.forEach.call(phasen,function(b){
-      var an=(b===sel);
-      b.setAttribute('aria-pressed',String(an));
-      var z=document.getElementById(b.getAttribute('aria-controls'));
-      if(z) z.hidden=!an;
-    });
+  var phasen=[].slice.call(document.querySelectorAll('[data-phase]'));
+  var spur=document.querySelector('.wb-sheets');
+  var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(spur && phasen.length){
+    // Schiebeleiste: alle 4 Phasen nebeneinander, links/rechts schieben
+    var huelle=document.createElement('div'); huelle.className='wb-schieber';
+    spur.parentNode.insertBefore(huelle,spur); huelle.appendChild(spur);
+    spur.setAttribute('tabindex','0'); spur.setAttribute('aria-label','Leistungen, seitlich schiebbar');
+    var karten=phasen.map(function(bt){ var z=document.getElementById(bt.getAttribute('aria-controls')); if(z) z.hidden=false; return z; });
+    function pfeil(cls,txt,lab,d){ var x=document.createElement('button'); x.type='button'; x.className='wb-pfeil '+cls; x.innerHTML=txt; x.setAttribute('aria-label',lab); x.addEventListener('click',function(){ gehe(aktiv+d); }); huelle.appendChild(x); return x; }
+    var aktiv=0;
+    var zurueck=pfeil('wb-pfeil-l','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg>','Vorherige Leistung',-1);
+    var vor=pfeil('wb-pfeil-r','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg>','Nächste Leistung',1);
+    function markiere(i){
+      aktiv=i;
+      phasen.forEach(function(bt,j){ bt.setAttribute('aria-pressed',String(j===i)); });
+      karten.forEach(function(k,j){ if(k) k.classList.toggle('ist-aktiv',j===i); });
+      zurueck.disabled=(i===0); vor.disabled=(i===phasen.length-1);
+    }
+    function gehe(i,glatt){
+      i=Math.max(0,Math.min(phasen.length-1,i)); markiere(i);
+      var k=karten[i]; if(!k) return;
+      spur.scrollTo({left:k.offsetLeft-spur.offsetLeft-(spur.clientWidth-k.offsetWidth)/2,behavior:(red||glatt===false)?'auto':'smooth'});
+    }
+    var t=null;
+    spur.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(function(){
+      var mitte=spur.scrollLeft+spur.clientWidth/2, best=0, bd=1e9;
+      karten.forEach(function(k,j){ if(!k) return; var m=k.offsetLeft-spur.offsetLeft+k.offsetWidth/2, d=Math.abs(m-mitte); if(d<bd){bd=d;best=j;} });
+      if(best!==aktiv) markiere(best);
+    },80); },{passive:true});
+    spur.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();gehe(aktiv+1);} if(e.key==='ArrowLeft'){e.preventDefault();gehe(aktiv-1);} });
+    karten.forEach(function(k,j){ if(k) k.addEventListener('click',function(e){ if(j!==aktiv && !e.target.closest('a')) gehe(j); }); });
+    phasen.forEach(function(bt,j){ bt.addEventListener('click',function(){
+      gehe(j);
+      var leiste=bt.closest('.wb-phases'); if(!leiste) return;
+      var kopf=document.querySelector('header.site'); var hd=kopf?kopf.getBoundingClientRect().height:0;
+      var unten=huelle.getBoundingClientRect().bottom, oben=leiste.getBoundingClientRect().top;
+      if(unten>innerHeight-8 || oben<hd){ scrollTo({top:scrollY+oben-hd-10,behavior:red?'auto':'smooth'}); }
+    }); });
+    markiere(0);
   }
-  Array.prototype.forEach.call(phasen,function(b){ b.addEventListener('click',function(){ waehlen(b);
-    // Leiste + Beschreibung gemeinsam ins Bild holen
-    var leiste=b.closest('.wb-phases'), z=document.getElementById(b.getAttribute('aria-controls'));
-    if(!leiste||!z) return; var kopf=document.querySelector('header.site'); var hd=kopf?kopf.getBoundingClientRect().height:0;
-    var unten=z.getBoundingClientRect().bottom, oben=leiste.getBoundingClientRect().top;
-    if(unten>innerHeight-8 || oben<hd){ var ziel=scrollY+oben-hd-10; var red=matchMedia('(prefers-reduced-motion: reduce)').matches; scrollTo({top:ziel,behavior:red?'auto':'smooth'}); }
-  }); });
-  if(phasen.length) waehlen(phasen[0]);
   var art=document.getElementById('cf-art');
   Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'),function(l){
     l.addEventListener('click',function(){
