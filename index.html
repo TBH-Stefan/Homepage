@@ -1565,6 +1565,71 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   .hero-actions .btn{flex:1 1 0;justify-content:center;text-align:center;padding:13px 10px;font-size:0.7rem;letter-spacing:0.04em;}
 }
 
+/* ---- Abwechslungsreiche Abschnitts-Hintergründe (09.12.2026) ----
+   Jeder Abschnitt hat ein eigenes Motiv: Planraster, tiefes Band mit
+   Goldschein, Punktraster mit Stahlverlauf, Verlauf mit Spotlight. */
+#leistungen{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse 45% 55% at 88% 8%, rgba(214,170,69,0.16), transparent 70%),
+    linear-gradient(rgba(142,163,184,0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142,163,184,0.10) 1px, transparent 1px),
+    linear-gradient(rgba(142,163,184,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142,163,184,0.045) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(60,96,134,0.28), transparent 70%);
+  background-size:auto, 120px 120px, 120px 120px, 24px 24px, 24px 24px, auto;
+}
+#ueber-uns{
+  background-color:var(--paper-sunken);
+  background-image:
+    radial-gradient(ellipse 40% 50% at 72% 45%, rgba(214,170,69,0.14), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(60,96,134,0.35), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(200,214,228,0.035) 59px 60px);
+  box-shadow:inset 0 1px 0 rgba(214,170,69,0.25), inset 0 -1px 0 rgba(214,170,69,0.18);
+}
+#referenzen{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgba(200,214,228,0.13), transparent 70%),
+    radial-gradient(rgba(200,214,228,0.10) 1px, transparent 1.6px),
+    linear-gradient(160deg, rgba(60,96,134,0.38) 0%, transparent 55%, rgba(14,29,43,0.5) 100%);
+  background-size:auto, 18px 18px, auto;
+}
+#kontakt{
+  background-color:var(--paper-raised);
+  background-image:
+    radial-gradient(ellipse 40% 55% at 10% 85%, rgba(214,170,69,0.14), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 95% 10%, rgba(60,96,134,0.40), transparent 70%),
+    repeating-linear-gradient(45deg, transparent 0 23px, rgba(255,255,255,0.025) 23px 24px);
+}
+[data-theme="light"] #leistungen{
+  background-image:
+    radial-gradient(ellipse 45% 55% at 88% 8%, rgba(214,170,69,0.18), transparent 70%),
+    linear-gradient(rgba(16,32,48,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,32,48,0.07) 1px, transparent 1px),
+    linear-gradient(rgba(16,32,48,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,32,48,0.03) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,0.5), transparent 70%);
+}
+[data-theme="light"] #ueber-uns{
+  background-image:
+    radial-gradient(ellipse 40% 50% at 72% 45%, rgba(214,170,69,0.20), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(142,163,184,0.30), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(16,32,48,0.04) 59px 60px);
+}
+[data-theme="light"] #referenzen{
+  background-image:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,255,255,0.7), transparent 70%),
+    radial-gradient(rgba(16,32,48,0.10) 1px, transparent 1.6px),
+    linear-gradient(160deg, rgba(255,255,255,0.45) 0%, transparent 55%, rgba(142,163,184,0.25) 100%);
+}
+[data-theme="light"] #kontakt{
+  background-image:
+    radial-gradient(ellipse 40% 55% at 10% 85%, rgba(214,170,69,0.18), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 95% 10%, rgba(142,163,184,0.30), transparent 70%),
+    repeating-linear-gradient(45deg, transparent 0 23px, rgba(16,32,48,0.03) 23px 24px);
+}
+
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
    Standard folgt der Geraeteeinstellung (prefers-color-scheme); der
    Umschalter in der Kopfzeile ueberstimmt sie und merkt sich die Wahl.
