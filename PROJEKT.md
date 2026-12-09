@@ -8,7 +8,7 @@ für sich bearbeiten, ohne den Rest zu kennen.
 
 | Ort | Inhalt |
 |---|---|
-| `index.html` | **Die gesamte Website.** Eine Datei, rund 420 KB, davon der Großteil eingebettete Schriften und das Aufmacherfoto. Das Logo steht als Vektor im Code. Kein Build-Schritt. |
+| `index.html` | **Die gesamte Website.** Eine Datei, rund 420 KB, davon der Großteil eingebettete Schriften und das Aufmacherfoto. Kein Build-Schritt. |
 | `CNAME` | `www.tbh.co.at` — die Domain für GitHub Pages |
 | `README.md` | Aufbau der Datei, Kompatibilität, Veröffentlichen, offene Punkte vor dem Livegang |
 | `marke/` | Logo als SVG, Visitenkarte, Druckkennwerte — alles, was zur Marke gehört, aber nicht Teil der Website ist |
@@ -33,9 +33,6 @@ sind fertig und geprüft, aber noch nicht auf der Website:
 - Aufblende beim Öffnen der Startseite
 - Datenzeilen in Impressum und Datenschutz für schmale Schirme gestapelt
 - Navigation als aufklappende Reiter
-- Wortmarke des neuen Logos in der Kopfzeile
-- Zeichen der Aufblende in der Metallfassung
-- Neues Monogramm als Vektor in Kopfzeile und Aufblende
 
 Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 
@@ -44,8 +41,9 @@ Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 Jeder Bereich ist für sich bearbeitbar.
 
 ### 1. Logo und Marke
-Das Monogramm liegt als SVG in `marke/` (flach und Metall) und ist in
-Kopfzeile und Aufblende eingebaut.
+Die Website zeigt das bisherige Zeichen. Der Umbau auf das neue Logo
+wurde am 09.12.2026 auf Wunsch zurückgenommen; das neue Monogramm liegt
+als SVG in `marke/` (flach und Metall), siehe `marke/README.md`.
 Offen: Visitenkarte und Website nennen den Namen
 unterschiedlich — die Karte sagt „Stefan Horvath, BSc" und
 „Technisches Büro für Elektrotechnik", die Website „Ing. Stefan

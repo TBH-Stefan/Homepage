@@ -13,16 +13,12 @@ Das Zeichen liegt als Vektor vor (geliefert 05.12.2026):
 | `TBH_Monogramm_Metall.svg` | Metallfassung mit Verläufen (Stahl, Gold) — für dunkle Gründe, Aufblende |
 
 Beide Dateien haben dieselbe Zeichenfläche (1280 × 1000) und dieselben
-Pfade. In `../index.html` stecken sie direkt im Code: die flache Fassung
-im `logo-glyph`-SVG der Kopfzeile und im `intro-glyph`, die Metallfassung
-im `intro-bild` der Aufblende. Die Farben der flachen Fassung stehen dort
-als `--marke-dunkel` und `--marke-gold`.
-
-Die Wortmarke steht in der Kopfzeile als Text, nicht als Bild:
-„Technisches Büro" dunkel, „Horvath" in Gold mit Unterkante. „Horvath"
-nimmt dabei die Akzentfarbe der Seite (`#7a6740`), nicht das Logo-Gold:
-`#B88B38` erreicht als Schrift auf dem Papierton nur 2,8 : 1 Kontrast,
-`#7a6740` knapp 5 : 1.
+Pfade. **Auf der Website derzeit nicht verwendet:** Am 09.12.2026 wurde
+`index.html` auf Wunsch auf den Stand vor dem Logo-Umbau zurückgesetzt
+(Commit `eb762bd`, 16.09.2026). Kopfzeile und Aufblende zeigen wieder das
+bisherige Zeichen und den bisherigen Schriftzug. Der Umbau steckt in den
+Commits `f93cca8`, `b1dba92` und `aaa9895` und lässt sich von dort
+wiederholen.
 
 Eine frühere Fassung trug den Schreibfehler „TECHNISCHE BÜRO"
 (fehlendes S). Sie ist bewusst **nicht** abgelegt, damit sie niemand
