@@ -1447,7 +1447,16 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     radial-gradient(ellipse 70% 80% at 50% 38%, #1f3a57 0%, #132738 55%, #0d1b28 100%);
   overflow:hidden;
 }
-.desk-canvas{display:block;width:100%;touch-action:pan-y;cursor:grab;}
+.desk-canvas{display:block;width:100%;touch-action:none;cursor:grab;outline:none;}
+.desk-canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);}
+.desk-steuer{position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:2;}
+.desk-steuer button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(16,32,47,0.78);color:#d0d9e3;border:1px solid rgba(200,214,228,0.22);cursor:pointer;backdrop-filter:blur(4px);transition:border-color .2s ease,color .2s ease;}
+.desk-steuer button:hover,.desk-steuer button:focus-visible{border-color:#e5ba60;color:#e5ba60;outline:none;}
+.desk-steuer button[aria-pressed="false"]{opacity:.6;}
+.desk-steuer svg{display:block!important;width:16px;height:16px;}
+.desk-hinweis{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:500 0.62rem 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#c3ccd6;background:rgba(16,32,47,0.7);border:1px solid rgba(200,214,228,0.18);padding:4px 10px;pointer-events:none;transition:opacity .5s ease;white-space:nowrap;}
+.desk-hinweis.weg{opacity:0;}
+@media (max-width:640px){.desk-hinweis{bottom:auto;top:44px;font-size:0.56rem;}}
 .desk-canvas:active{cursor:grabbing;}
 .desk.is-3d .pin{transition:background .2s ease, opacity .3s ease;}
 
@@ -2922,14 +2931,14 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var anker=[P(11.4,2.6,8.85),P(17.7,Y,Z),P(14.0,Y,Z),P(11.4,2*FH+2.2,8.8)];
   var labels=[[P(-1.2,0.2,-0.6),'EG'],[P(-1.2,FH+0.2,-0.6),'1.OG'],[P(-1.2,2*FH+0.2,-0.6),'2.OG'],[P(11.4,0.3,10.6),'NSHV'],[P(8.2,0.3,10.4),'WR'],[P(14.4,0.3,10.6),'SERVER'],[P(9.0,FH+0.3,10.2),'UV-1'],[P(9.0,2*FH+0.3,10.2),'UV-2'],[P(-1.2,RY+0.4,-0.6),'PV'],[P(17.7,FH+3.5,T+1.2),'LÜFTUNG']];
   /* ---------- Kamera ---------- */
-  var W=0,Hh=0,k=1,az0=-0.55,el=0.4,azD=0,drag=null;
+  var W=0,Hh=0,k=1,k0=1,zoom=1,az0=-0.55,el0=0.4,el=0.4,drag=null,ruheSeit=-1e9,letzt=0;
   function groesse(){
     var r=paper.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
     W=r.width; Hh=Math.round(W*0.78);
     cv.style.height=Hh+'px';
     cv.width=Math.round(W*dpr); cv.height=Math.round(Hh*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    k=W/37;
+    k0=W/37; k=k0*zoom;
   }
   var az=az0;
   function pr(q){
@@ -2937,7 +2946,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     var ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
     var x1=x*ca - z*sa, z1=x*sa + z*ca;
     var up=y*ce + z1*se, dep=z1*ce - y*se;
-    var f=60/(60+dep);
+    var f=70/(70+dep);
     return {x:W*0.5 + x1*k*f, y:Hh*0.5 - up*k*f, d:dep};
   }
   function sicht(n){
@@ -2986,9 +2995,11 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   }
   function frame(now){
     var t=(now-t0)/1000;
-    if(!drag) az = az0 + azD + (ruhig?0:Math.sin(t/6)*0.16);
-    else az = az0 + azD;
+    var dt=Math.min(0.05,(now-(letzt||now))/1000); letzt=now;
+    if(!drag && !ruhig && auto && (now-ruheSeit)>2500) az += dt*0.12;
+    k=k0*zoom;
     ctx.clearRect(0,0,W,Hh);
+    hintergrund();
     // Primitive nach Tiefe sortieren
     var liste=[];
     prims.forEach(function(o){
@@ -3001,7 +3012,8 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     liste.forEach(function(e){
       var o=e.o, sp=e.sp, hl=((o.m==='uv'||o.m==='pv'||o.m==='wr')&&aktiv===0)||(o.m==='kanal'&&aktiv===1)||((o.m==='uv1'||o.m==='uv2')&&aktiv===3);
       var drop=ruhig?0:(1-e.a)*14;
-      ctx.save(); ctx.globalAlpha=e.a;
+      var nebel=Math.max(0.45,Math.min(1,1-(e.d+6)/40));
+      ctx.save(); ctx.globalAlpha=e.a*nebel;
       ctx.beginPath(); sp.forEach(function(q,i){i?ctx.lineTo(q.x,q.y+(-drop)):ctx.moveTo(q.x,q.y-drop);});
       if(o.t==='f'){
         ctx.closePath();
@@ -3039,6 +3051,39 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     }
     // Pins mitfuehren
     pins.forEach(function(b,i){ var q=pr(anker[i]); b.style.left=q.x+'px'; b.style.top=q.y+'px'; b.style.opacity=aw; });
+    hud(aw);
+  }
+  /* Bodenschatten und Massstab unter dem Gebaeude */
+  function hintergrund(){
+    var c=[P(-3,-0.2,-3),P(L+3,-0.2,-3),P(L+3,-0.2,T+3),P(-3,-0.2,T+3)].map(pr);
+    ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle='#050d16';
+    if('filter' in ctx) ctx.filter='blur(14px)';
+    ctx.beginPath(); c.forEach(function(q,i){i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  /* Achsenkreuz, Massstab und Legende wie in einer CAD-Ansicht */
+  function hud(al){
+    if(al<=0) return;
+    var ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
+    function dir(x,y,z){ var x1=x*ca-z*sa, z1=x*sa+z*ca; return [x1, -(y*ce+z1*se)]; }
+    var ox=34, oy=Hh-30, r=20;
+    ctx.save(); ctx.globalAlpha=al*0.95; ctx.lineWidth=1.6; ctx.font="600 9px 'IBM Plex Mono',monospace"; ctx.textAlign='center'; ctx.textBaseline='middle';
+    [[1,0,0,'#e5786a','X'],[0,1,0,'#8fd19e','Y'],[0,0,1,'#7fb4ea','Z']].forEach(function(a){
+      var d=dir(a[0],a[1],a[2]); ctx.strokeStyle=a[3]; ctx.fillStyle=a[3];
+      ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+d[0]*r,oy+d[1]*r); ctx.stroke();
+      ctx.fillText(a[4],ox+d[0]*(r+8),oy+d[1]*(r+8));
+    });
+    ctx.fillStyle='#c3ccd6'; ctx.beginPath(); ctx.arc(ox,oy,2,0,Math.PI*2); ctx.fill();
+    // Legende
+    var lx=W-14, ly=Hh-16; ctx.textAlign='right'; ctx.font="500 9px 'IBM Plex Mono',monospace";
+    [['ENERGIE','#e5ba60',null],['DATEN','#8ebee6',[4,3]],['PV · DC','#e5ba60',[2,3]]].forEach(function(e,i){
+      var y=ly-i*14; ctx.fillStyle='#c3ccd6'; ctx.fillText(e[0],lx,y);
+      var w=ctx.measureText(e[0]).width; ctx.strokeStyle=e[1]; ctx.lineWidth=2; ctx.setLineDash(e[2]||[]);
+      ctx.beginPath(); ctx.moveTo(lx-w-26,y); ctx.lineTo(lx-w-8,y); ctx.stroke(); ctx.setLineDash([]);
+    });
+    // Kopfzeile der Ansicht
+    ctx.textAlign='left'; ctx.fillStyle='rgba(195,204,214,0.75)';
+    ctx.fillText('3D · AXONOMETRIE · '+Math.round(((az%(2*Math.PI))+2*Math.PI)%(2*Math.PI)*180/Math.PI)+'° / '+Math.round(el*180/Math.PI)+'°',14,16);
+    ctx.restore();
   }
 
   /* ---------- Schleife nur bei Sichtbarkeit ---------- */
@@ -3054,10 +3099,33 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   pruefe();
 
   /* ---------- Drehen mit Maus/Finger ---------- */
-  cv.addEventListener('pointerdown',function(e){ drag={x:e.clientX,a:azD}; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove',function(e){ if(!drag) return; azD=Math.max(-0.9,Math.min(0.9,drag.a+(e.clientX-drag.x)/W*2.2)); if(ruhig) frame(performance.now()); });
-  function los(){ drag=null; }
+  /* Frei drehbar: waagrecht um die Hochachse (ganz herum), senkrecht von
+     schraeg unten bis senkrecht von oben. Dazu Zoom, Zuruecksetzen und
+     automatisches Drehen, das nach 2,5 s ohne Eingriff wieder einsetzt. */
+  var auto=true;
+  function begrenze(){ el=Math.max(-0.45,Math.min(1.5,el)); zoom=Math.max(0.6,Math.min(2.2,zoom)); }
+  function neu(){ ruheSeit=performance.now(); if(ruhig) frame(performance.now()); }
+  cv.tabIndex=0;
+  cv.addEventListener('pointerdown',function(e){ drag={x:e.clientX,y:e.clientY,a:az,e:el}; cv.setPointerCapture(e.pointerId); neu(); hinweis.classList.add('weg'); });
+  cv.addEventListener('pointermove',function(e){ if(!drag) return; az=drag.a+(e.clientX-drag.x)/W*3.4; el=drag.e+(e.clientY-drag.y)/Hh*2.4; begrenze(); neu(); });
+  function los(){ drag=null; neu(); }
   cv.addEventListener('pointerup',los); cv.addEventListener('pointercancel',los);
+  cv.addEventListener('keydown',function(e){
+    var m={ArrowLeft:[-0.15,0],ArrowRight:[0.15,0],ArrowUp:[0,-0.1],ArrowDown:[0,0.1]}[e.key];
+    if(m){ e.preventDefault(); az+=m[0]; el+=m[1]; begrenze(); neu(); }
+    if(e.key==='+'){ zoom*=1.15; begrenze(); neu(); } if(e.key==='-'){ zoom/=1.15; begrenze(); neu(); }
+  });
+  cv.addEventListener('wheel',function(e){ if(!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom*=e.deltaY<0?1.08:1/1.08; begrenze(); neu(); },{passive:false});
+  // Bedienleiste
+  var leiste=document.createElement('div'); leiste.className='desk-steuer';
+  function knopf(txt,label,fn){ var b=document.createElement('button'); b.type='button'; b.innerHTML=txt; b.setAttribute('aria-label',label); b.title=label; b.addEventListener('click',function(){ fn(b); neu(); }); leiste.appendChild(b); return b; }
+  knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M9 6.5v5M6.5 9h5" stroke-linecap="round"/></svg>','Vergrößern',function(){ zoom*=1.2; begrenze(); });
+  knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5" stroke-linecap="round"/></svg>','Verkleinern',function(){ zoom/=1.2; begrenze(); });
+  knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3v3.5h3.5"/></svg>','Ansicht zurücksetzen',function(){ az=az0; el=el0; zoom=1; });
+  var autoKnopf=knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 5.5v9l7-4.5z"/></svg>','Automatisch drehen ein/aus',function(b){ auto=!auto; b.setAttribute('aria-pressed',String(auto)); });
+  autoKnopf.setAttribute('aria-pressed','true');
+  paper.appendChild(leiste);
+  var hinweis=document.createElement('div'); hinweis.className='desk-hinweis'; hinweis.textContent='Ziehen zum Drehen · alle Richtungen'; paper.appendChild(hinweis);
 
   // Moduswechsel von den Reitern/Pins
   new MutationObserver(function(){ aktiv=+desk.getAttribute('data-active')||0; if(ruhig) frame(performance.now()); }).observe(desk,{attributes:true,attributeFilter:['data-active']});
