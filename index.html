@@ -385,8 +385,8 @@ nav.main a.aktiv .tab-text{
     linear-gradient(100deg,
       rgba(18,30,29,0.88) 0%,
       rgba(18,30,29,0.80) 34%,
-      rgba(18,30,29,0.36) 58%,
-      rgba(18,30,29,0.08) 100%),
+      rgba(18,30,29,0.62) 58%,
+      rgba(18,30,29,0.48) 100%),
     linear-gradient(to bottom,
       rgba(18,30,29,0.78) 0%,
       rgba(18,30,29,0.22) 32%,
@@ -1192,6 +1192,173 @@ footer.site{
   *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
 }
 
+
+/* ---- Zusammenfuehrung mit der ChatGPT-Fassung (09.12.2026) -----------
+   Uebernommen: interaktiver Planungstisch im Aufmacher, Leistungen als
+   Werkbank (Auswahl links, Datenblatt rechts, vier Leistungen mit
+   eigener OeBA), "... anfragen" setzt die Art des Vorhabens im Formular,
+   gestapeltes Logo bei "Ueber uns", Akzentwort kursiv in Gold. */
+.h-akzent{
+  font-family:Georgia,'Times New Roman',serif;
+  font-style:italic;
+  font-weight:400;
+  text-transform:none;
+  letter-spacing:-0.01em;
+  color:var(--accent);
+}
+.hero-split{
+  display:grid;
+  grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
+  gap:clamp(28px,4vw,56px);
+  align-items:center;
+}
+.desk{
+  margin:0;
+  min-width:0;
+  background:rgba(21,33,32,0.94);
+  border:1px solid rgba(209,218,214,0.22);
+  border-top:2px solid var(--accent);
+  box-shadow:0 18px 48px rgba(0,0,0,0.35);
+}
+.desk figcaption,.extract{padding:14px 20px;}
+.desk figcaption small,.extract small{
+  display:block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.66rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.desk figcaption strong{display:block;font-size:1.15rem;font-weight:600;color:#fff;margin-top:3px;}
+.paper{position:relative;background:#f3f5f0;}
+.paper svg{display:block;width:100%;height:auto;}
+.pin{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:28px;height:28px;
+  border-radius:50%;
+  background:#1b2a29;color:#fff;
+  border:2px solid #fff;
+  font:600 0.8rem 'IBM Plex Sans',sans-serif;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+  transition:background .2s ease, transform .2s ease;
+}
+.pin:hover{transform:translate(-50%,-50%) scale(1.1);}
+.pin[aria-pressed="true"]{background:#e5ba60;color:#151b1c;border-color:#87641e;box-shadow:0 0 0 5px rgba(229,186,96,0.3);}
+.bypass{opacity:0;transition:opacity .3s ease;}
+.original-route{transition:opacity .3s ease;}
+.desk[data-active="1"] .bypass,.desk[data-active="2"] .bypass{opacity:1;}
+.desk[data-active="1"] .original-route,.desk[data-active="2"] .original-route{opacity:.3;}
+.desk-tabs{display:flex;border-bottom:1px solid rgba(209,218,214,0.16);}
+.desk-tabs button{
+  flex:1;
+  padding:11px 6px;
+  background:transparent;
+  color:#c3cdc9;
+  border:0;
+  border-bottom:2px solid transparent;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.desk-tabs button:hover{color:#fff;}
+.desk-tabs button[aria-pressed="true"]{color:#fff;border-bottom-color:#e5ba60;background:rgba(209,218,214,0.06);}
+.extract{min-height:10.5rem;}
+.extract h3{margin:6px 0;font-size:1.08rem;font-weight:600;color:#fff;font-family:'IBM Plex Sans',sans-serif;text-transform:none;letter-spacing:0;}
+.extract p{margin:0;color:#d1dad6;font-size:0.92rem;line-height:1.5;}
+
+.werkbank{
+  display:grid;
+  grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);
+  gap:clamp(28px,5vw,64px);
+  align-items:start;
+}
+.wb-nav h2{margin:10px 0 14px;font-size:clamp(1.8rem,3.6vw,2.7rem);}
+.wb-intro{color:var(--ink-soft);font-size:0.98rem;margin:0 0 26px;max-width:40ch;}
+.wb-phases{border-top:1px solid var(--line);}
+.wb-phases button{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  width:100%;
+  padding:15px 16px 15px 14px;
+  text-align:left;
+  background:transparent;
+  color:var(--ink-soft);
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-left:3px solid transparent;
+  font:inherit;
+  cursor:pointer;
+  transition:color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.wb-phases .wb-nr{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);}
+.wb-phases .wb-name{font-size:1.02rem;font-weight:600;}
+.wb-phases small{
+  margin-left:auto;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  text-align:right;
+}
+.wb-phases button:hover{color:var(--ink);background:var(--paper-raised);}
+.wb-phases button[aria-pressed="true"]{color:var(--ink);background:var(--paper-raised);border-left-color:var(--accent);}
+.wb-sheets{display:grid;gap:18px;}
+.wb-sheets .service-card{
+  border:1px solid var(--line);
+  border-top:2px solid var(--accent);
+  padding:clamp(22px,3vw,34px);
+}
+.wb-sheets .service-card:hover{transform:none;}
+.wb-anfrage{
+  display:inline-block;
+  margin-top:18px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid currentColor;
+  padding-bottom:2px;
+}
+.wb-anfrage:hover{color:var(--accent-strong);}
+.wb-nav .services-note{margin-top:22px;}
+
+.about-side{display:flex;flex-direction:column;gap:20px;}
+.about-logo{
+  border:1px solid var(--line);
+  background:
+    repeating-linear-gradient(135deg, rgba(209,218,214,0.05) 0 1px, transparent 1px 10px),
+    var(--paper-raised);
+  padding:clamp(18px,3vw,30px);
+}
+.about-logo-svg{display:block;width:100%;height:auto;max-width:360px;margin:0 auto;}
+[data-theme="light"] .about-logo [fill="#FFFFFF"]{fill:#111216;}
+[data-theme="light"] .about-logo [fill="#D6AA45"]{fill:#87641E;}
+[data-theme="light"] .about-logo{
+  background:
+    repeating-linear-gradient(135deg, rgba(17,32,31,0.06) 0 1px, transparent 1px 10px),
+    var(--paper-raised);
+}
+@media (max-width:980px){
+  .hero-split{grid-template-columns:1fr;}
+  .desk{max-width:660px;}
+}
+@media (max-width:860px){
+  .werkbank{grid-template-columns:1fr;}
+  .wb-phases small{display:none;}
+}
+@media (max-width:420px){
+  .desk-tabs{display:grid;grid-template-columns:1fr 1fr;}
+  .desk figcaption,.extract{padding:12px 14px;}
+}
+
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
    Standard folgt der Geraeteeinstellung (prefers-color-scheme); der
    Umschalter in der Kopfzeile ueberstimmt sie und merkt sich die Wahl.
@@ -1332,16 +1499,38 @@ footer.site{
 <main id="top">
   <section class="hero" style="border-bottom:none;">
     <canvas id="measureBg" role="img" aria-label="Übergelagerte Messung von Spannung, Strom und Frequenz im Hintergrund"></canvas>
-    <div class="hero-inner">
+    <div class="hero-inner hero-split">
       <div class="hero-copy">
-        <span class="eyebrow">Technisches Büro für Elektrotechnik</span>
-        <h1 class="font-display">Elektrotechnik,<br>die man messen kann.</h1>
+        <span class="eyebrow">Technisches Büro Horvath · Wöllersdorf</span>
+        <h1 class="font-display">Elektrotechnik,<br>die man <em class="h-akzent">messen</em> kann.</h1>
         <p>Wir planen elektrotechnische Anlagen, begleiten sie durch Ausschreibung, Bauaufsicht und Abnahme — und messen nach, ob sie halten, was die Planung verspricht.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#kontakt">Projekt besprechen</a>
           <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
         </div>
       </div>
+      <figure class="desk" data-active="0">
+        <figcaption><small>Musterprojekt · Interaktiver Planungstisch</small><strong>Umbau einer Gewerbehalle</strong></figcaption>
+        <div class="paper">
+          <svg viewBox="0 0 500 260" role="img" aria-label="Hallengrundriss mit Unterverteiler, Kabeltrasse, Lüftung und Maschine"><defs><pattern id="desk-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d7dcd6" stroke-width=".6"/></pattern><pattern id="desk-duct" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#acb6b0"/></pattern></defs><rect width="500" height="260" fill="#f3f5f0"/><rect width="500" height="260" fill="url(#desk-grid)"/><g stroke="#2f3f3c" fill="none"><path stroke-width="5" d="M32 36H464V222H32ZM146 36V119M146 153V222"/><path d="M146 153a34 34 0 0 1-34-34h34"/><path stroke-width="2" d="M36 52H122V91H36M363 86h70v65h-70z"/><rect x="244" y="106" width="26" height="92" fill="url(#desk-duct)"/><path stroke-dasharray="4 5" d="M32 17H464M18 36V222"/></g><g font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing=".06em" fill="#2f3f3c"><text x="44" y="75">TECHNIK</text><text x="171" y="59">WERKHALLE</text><text x="358" y="173">MASCHINE</text><text x="275" y="195">LÜFTUNG</text><text x="48" y="204">UV-01</text></g><path class="original-route" d="M80 169V124H401" fill="none" stroke="#87641e" stroke-width="4"/><path class="bypass" d="M180 124H210V76H299V124H397" fill="none" stroke="#87641e" stroke-width="4" stroke-dasharray="8 3"/><g stroke="#53615c" fill="#d1dad6"><rect x="51" y="32" width="9" height="9"/><rect x="51" y="218" width="9" height="9"/><rect x="163" y="32" width="9" height="9"/><rect x="163" y="218" width="9" height="9"/><rect x="275" y="32" width="9" height="9"/><rect x="275" y="218" width="9" height="9"/><rect x="387" y="32" width="9" height="9"/><rect x="387" y="218" width="9" height="9"/></g></svg>
+          <button type="button" class="pin" style="left:16%;top:65%" data-example="0" aria-label="Planung im Plan öffnen" aria-pressed="true">1</button>
+          <button type="button" class="pin" style="left:51%;top:48%" data-example="1" aria-label="Baubegleitung im Plan öffnen" aria-pressed="false">2</button>
+          <button type="button" class="pin" style="left:60%;top:29%" data-example="2" aria-label="Örtliche Bauaufsicht im Plan öffnen" aria-pressed="false">3</button>
+          <button type="button" class="pin" style="left:80%;top:46%" data-example="3" aria-label="Messung im Plan öffnen" aria-pressed="false">4</button>
+        </div>
+        <div class="desk-tabs" role="group" aria-label="Arbeitsbeispiel auswählen">
+          <button type="button" data-example="0" aria-pressed="true">Planung</button>
+          <button type="button" data-example="1" aria-pressed="false">Baubegleitung</button>
+          <button type="button" data-example="2" aria-pressed="false">ÖBA</button>
+          <button type="button" data-example="3" aria-pressed="false">Messung</button>
+        </div>
+        <div class="extract" aria-live="polite">
+          <div data-sheet="0"><small>Auszug aus der Planung</small><h3>Wie wird die neue Maschine versorgt?</h3><p>Der Plan ordnet der Maschine einen eigenen Abgang im Unterverteiler UV-01 zu. Im Leistungsverzeichnis sind Abgang und Leitungsweg als zusammengehörige Positionen beschrieben.</p></div>
+          <div data-sheet="1" hidden><small>Entscheidungsvermerk</small><h3>Kabeltrasse oder Lüftung – wer weicht aus?</h3><p>Der direkte Weg kreuzt den Lüftungskanal. Im Beispiel bleibt der Kanal an seiner Position. Die abgestimmte Umfahrung der Kabeltrasse ist im Plan gestrichelt dargestellt.</p></div>
+          <div data-sheet="2" hidden><small>Begehungsprotokoll · Soll-Ist-Vergleich</small><h3>Liegt die Trasse am freigegebenen Ort?</h3><p>Soll: Umfahrung gemäß Änderungsplan. Feststellung bei der Begehung: Die Halter sind noch auf der alten Achse gesetzt. Offener Punkt: Lage durch die Fachfirma korrigieren lassen und beim Folgetermin kontrollieren.</p></div>
+          <div data-sheet="3" hidden><small>Auszug aus dem Prüfbefund</small><h3>Welcher Anschluss wurde geprüft?</h3><p>Messstelle: Maschinenanschluss · Zuordnung: UV-01. Im Befund stehen Prüfverfahren, Messwert und fachliche Bewertung gemeinsam bei der jeweiligen Messstelle.</p></div>
+        </div>
+      </figure>
     </div>
   </section>
   <div class="spec-strip wrap" style="padding-left:0;padding-right:0;">
@@ -1360,20 +1549,23 @@ footer.site{
   </div>
 
   <section id="leistungen">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Leistungen — Schwerpunkte</span>
-          <h2 class="font-display">Planen, begleiten, messen</h2>
+    <div class="wrap werkbank">
+      <div class="wb-nav">
+        <span class="eyebrow">Leistungen — Schwerpunkte</span>
+        <h2 class="font-display">Von der Skizze<br>bis zum Befund.</h2>
+        <p class="wb-intro">Vier Leistungen, ein Ansprechpartner — von der Vorplanung über die Bauaufsicht bis zum Prüfbefund.</p>
+        <div class="wb-phases" role="group" aria-label="Leistung auswählen">
+          <button type="button" data-phase="0" aria-controls="phase-0" aria-pressed="true"><span class="wb-nr">01</span><span class="wb-name">Planung</span><small>vor dem Bau</small></button>
+          <button type="button" data-phase="1" aria-controls="phase-1" aria-pressed="false"><span class="wb-nr">02</span><span class="wb-name">Baubegleitung</span><small>Vergabe &amp; Ausführung</small></button>
+          <button type="button" data-phase="2" aria-controls="phase-2" aria-pressed="false"><span class="wb-nr">03</span><span class="wb-name">Örtliche Bauaufsicht</span><small>während der Ausführung</small></button>
+          <button type="button" data-phase="3" aria-controls="phase-3" aria-pressed="false"><span class="wb-nr">04</span><span class="wb-name">Messung</span><small>Übergabe &amp; Betrieb</small></button>
         </div>
-        <p>Drei Schwerpunkte, ein Ansprechpartner — von der Vorplanung über die Bauaufsicht bis zum Prüfbefund.</p>
+        <p class="services-note">Ihr Vorhaben passt in keinen dieser Schwerpunkte? <a href="#kontakt">Umfang im Erstgespräch klären →</a></p>
       </div>
-    </div>
-    <div class="services-grid">
-
-      <div class="service-card">
+      <div class="wb-sheets">
+      <article class="service-card" id="phase-0">
         <div class="service-top">
-          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span></span><span></span></span>
+          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></span>
           <span class="service-code">Phase 01 — vor dem Bau</span>
         </div>
         <svg class="service-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="4" y="4" width="22" height="22"/><path d="M4 11h22M11 26V11"/><circle cx="18.5" cy="18.5" r="3.5"/></svg>
@@ -1391,33 +1583,54 @@ footer.site{
           <li><strong>Blitz- &amp; Überspannungsschutz</strong> — Blitzschutz- und Erdungskonzepte nach OVE E 8049</li>
           <li><strong>Ladeinfrastruktur</strong> — Anschlussleistung, Lastmanagement und Verteilerkonzept für Bestandsgebäude</li>
         </ul>
-      </div>
-
-      <div class="service-card">
+        <a class="wb-anfrage" href="#kontakt" data-topic="Elektroplanung (Stark- &amp; Schwachstrom)">Planung anfragen →</a>
+      </article>
+      <article class="service-card" id="phase-1">
         <div class="service-top">
-          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></span>
-          <span class="service-code">Phase 02 — während der Ausführung</span>
+          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span></span>
+          <span class="service-code">Phase 02 — Vergabe und Ausführung</span>
         </div>
         <svg class="service-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M11 5H6v21h18V5h-5"/><rect x="11" y="2.5" width="8" height="4.5"/><path d="M10 16l3.5 3.5L20 13" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Projektbegleitung</h3>
+        <h3>Baubegleitung</h3>
+        <p class="service-claim">Entschieden, bevor es teuer wird.</p>
+        <p>Wenn sich auf der Baustelle eine technische Frage stellt, bereiten wir die Entscheidung für Sie vor — von der Vergabe bis zur letzten Änderung.</p>
+        <div class="service-strength">
+          <span class="strength-label">Stärke</span>
+          <p>Jede Entscheidung schriftlich: Bauherr, Planer und Fachfirmen arbeiten mit demselben Stand.</p>
+        </div>
+        <ul class="service-list">
+          <li><strong>Ausschreibung &amp; Vergabe</strong> — Leistungsverzeichnisse, Angebotsprüfung, Vergabeempfehlung</li>
+          <li><strong>Schnittstellen klären</strong> — Platzbedarf, Leitungswege und Anschlusspunkte mit den beteiligten Gewerken abstimmen</li>
+          <li><strong>Änderungen beurteilen</strong> — Folgen eines Änderungsvorschlags für Funktion, Kosten und weitere Planung</li>
+          <li><strong>Entscheidungen festhalten</strong> — die vereinbarte Lösung dokumentiert für Bauherrn, Planer und Fachfirmen</li>
+          <li><strong>Behördenverfahren</strong> — Einreichunterlagen für Bau- und Betriebsanlagengenehmigung</li>
+        </ul>
+        <a class="wb-anfrage" href="#kontakt" data-topic="Baubegleitung">Baubegleitung anfragen →</a>
+      </article>
+      <article class="service-card" id="phase-2">
+        <div class="service-top">
+          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+          <span class="service-code">Phase 03 — während der Ausführung</span>
+        </div>
+        <svg class="service-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="8"/><path d="M19 19l7 7" stroke-linecap="round"/><path d="M9.5 13l2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Örtliche Bauaufsicht (ÖBA)</h3>
         <p class="service-claim">Kontrolliert, während gebaut wird.</p>
-        <p>Wir bleiben am Projekt, bis die Anlage abgenommen und vollständig dokumentiert ist — als Vertretung Ihrer Interessen gegenüber den ausführenden Firmen.</p>
+        <p>Bei Baustellenbegehungen vergleichen wir die Arbeiten der Elektrofachfirma mit den freigegebenen Plänen und dem Leistungsverzeichnis — als Vertretung Ihrer Interessen.</p>
         <div class="service-strength">
           <span class="strength-label">Stärke</span>
           <p>Wir könnten ausführen — wir tun es bewusst nicht. Wer plant und prüft, soll nicht am Auftrag verdienen, den er selbst empfiehlt.</p>
         </div>
         <ul class="service-list">
-          <li><strong>Ausschreibung &amp; Vergabe</strong> — Leistungsverzeichnisse, Angebotsprüfung, Vergabeempfehlung</li>
-          <li><strong>Örtliche Bauaufsicht</strong> — Ausführungskontrolle, Koordination der Gewerke, Termin- und Qualitätsverfolgung</li>
-          <li><strong>Abnahme &amp; Dokumentation</strong> — Inbetriebnahme, Mängelfeststellung und -verfolgung, Prüfung der Anlagenunterlagen</li>
-          <li><strong>Behördenverfahren</strong> — Einreichunterlagen für Bau- und Betriebsanlagengenehmigung</li>
+          <li><strong>Qualität kontrollieren</strong> — Abweichungen mit ihrem Einbauort festhalten und die Korrektur besprechen</li>
+          <li><strong>Baufortschritt prüfen</strong> — Stand der Elektroarbeiten mit den vereinbarten Terminen abgleichen, Koordination der Gewerke, Bericht an den Bauherrn</li>
+          <li><strong>Abnahme &amp; Dokumentation</strong> — Inbetriebnahme, Prüfung der übergebenen Anlagenunterlagen, offene Mängel protokollieren und ihre Behebung verfolgen</li>
         </ul>
-      </div>
-
-      <div class="service-card">
+        <a class="wb-anfrage" href="#kontakt" data-topic="Örtliche Bauaufsicht (ÖBA) &amp; Abnahme">ÖBA anfragen →</a>
+      </article>
+      <article class="service-card" id="phase-3">
         <div class="service-top">
-          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></span>
-          <span class="service-code">Phase 03 — Übergabe und Betrieb</span>
+          <span class="phase-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>
+          <span class="service-code">Phase 04 — Übergabe und Betrieb</span>
         </div>
         <svg class="service-icon" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false"><path d="M4 24a11 11 0 1 1 22 0" stroke="currentColor" stroke-width="1.4"/><path d="M4.6 19.8l2.4-.9M15 11.8v2.6M25.4 19.8l-2.4-.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="15" y1="24" x2="21.5" y2="15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="15" cy="24" r="1.7" fill="currentColor"/></svg>
         <h3>Messtechnik</h3>
@@ -1435,11 +1648,9 @@ footer.site{
           <li><strong>Beleuchtungsmessung</strong> — Beleuchtungsstärke und Gleichmäßigkeit nach ÖNORM EN 12464</li>
           <li><strong>Lastgang &amp; Leistungsspitzen</strong> — Auswertung der Viertelstundenwerte, Gleichzeitigkeit und Blindleistung, mit Wirtschaftlichkeitsrechnung für Kompensation, Speicher und Spitzenlastkappung</li>
         </ul>
+        <a class="wb-anfrage" href="#kontakt" data-topic="Anlagenprüfung &amp; Elektrobefund">Messung anfragen →</a>
+      </article>
       </div>
-
-    </div>
-    <div class="wrap">
-      <p class="services-note">Ihr Vorhaben passt in keinen dieser Schwerpunkte? <a href="#kontakt">Umfang im Erstgespräch klären →</a></p>
     </div>
   </section>
 
@@ -1492,11 +1703,14 @@ footer.site{
           <p>Wir denken in Normen, planen aber für den Betrieb: Jede Anlage muss messbar funktionieren, nicht nur am Papier überzeugen. Deshalb schließt sich der Kreis erst mit dem Messgerät in der Hand — dieselben Ansprechpartner begleiten ein Projekt von der ersten Skizze bis zum Prüfbefund, und bei Bestandsanlagen auch darüber hinaus.</p>
           <p>Zur Technik kommt die Rechnung: Die Geschäftsführung verbindet die Konzession als Elektrotechniker mit einem Studium des Wirtschaftsingenieurwesens. Unsere Vorschläge kommen deshalb nicht als nackte Summe, sondern als Variantenvergleich — Investition, Betriebskosten und Amortisation nebeneinander, damit die Entscheidung nachvollziehbar bleibt.</p>
         </div>
+        <div class="about-side">
+        <div class="about-logo"><svg class="about-logo-svg" viewBox="0 0 1260 670" role="img" aria-label="Horvath – Technisches Büro"><g transform="translate(430 25) scale(.9)"><g transform="translate(4 0)"><path fill="#D6AA45" d="M180 65H215V173H350V65H386V345H350V201H215V339H180Z"/></g><g><path fill="#FFFFFF" d="M0 0H252V35H140V339H100V35H0Z"/></g><g><path fill="#FFFFFF" fill-rule="evenodd" d="M148 121H239C280 121 307 145 307 181C307 204 294 221 273 229C305 237 323 260 323 293C323 340 293 369 242 369H148Z M176 146V221H237C264 221 279 206 279 184C279 160 263 146 236 146Z M176 245V343H240C277 343 294 324 294 293C294 262 276 245 240 245Z"/></g></g><g transform="translate(30 405)"><g transform="scale(0.9448818897637795)"><g fill="#FFFFFF" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0H24V58H118V0H142V150H118V82H24V150H0Z"/><path transform="translate(176 0)" d="M85 -3C137 -3 170 29 170 75S137 153 85 153S0 121 0 75S33 -3 85 -3Z M85 20C48 20 25 43 25 75S48 130 85 130S145 107 145 75S122 20 85 20Z"/><path transform="translate(380 0)" d="M0 0H78C118 0 134 20 134 47C134 72 117 88 88 91L140 150H108L54 92H24V150H0Z M24 22V70H77C99 70 110 61 110 47S99 22 77 22Z"/><path transform="translate(554 0)" d="M0 0H28L80 119L132 0H160L93 150H67Z"/><path transform="translate(748 0)" d="M72 0H98L170 150H143L125 111H45L27 150H0Z M55 89H115L85 24Z"/><path transform="translate(952 0)" d="M0 0H142V23H83V150H59V23H0Z"/><path transform="translate(1128 0)" d="M0 0H24V58H118V0H142V150H118V82H24V150H0Z"/></g></g><g transform="translate(170 223) scale(0.034970722186076775 -0.034970722186076775)"><g fill="#D6AA45"><path transform="translate(0 0)" d="M1156 1258H700V0H488V1258H30V1436H1156Z"/><path transform="translate(1516 0)" d="M1068 173 1067 0H177V1436H1067V1263H391V808H935V641H391V173Z"/><path transform="translate(3000 0)" d="M1180 308Q1198 308 1211 294L1295 202Q1207 98 1080.5 41.0Q954 -16 776 -16Q620 -16 493.5 38.0Q367 92 277.5 189.0Q188 286 139.0 421.0Q90 556 90 718Q90 880 141.5 1015.0Q193 1150 286.0 1247.0Q379 1344 508.5 1398.0Q638 1452 795 1452Q948 1452 1067.0 1402.0Q1186 1352 1274 1269L1204 1170Q1197 1159 1186.5 1152.0Q1176 1145 1159 1145Q1140 1145 1114.5 1164.0Q1089 1183 1047.5 1206.5Q1006 1230 945.0 1249.0Q884 1268 793 1268Q686 1268 597.0 1230.5Q508 1193 443.5 1122.5Q379 1052 343.5 949.5Q308 847 308 718Q308 587 345.0 485.0Q382 383 447.0 312.0Q512 241 600.0 204.0Q688 167 790 167Q852 167 901.5 174.5Q951 182 992.5 197.0Q1034 212 1071.0 235.5Q1108 259 1144 292Q1152 299 1161.0 303.5Q1170 308 1180 308Z"/><path transform="translate(4663 0)" d="M1353 1436V0H1140V647H391V0H177V1436H391V802H1140V1436Z"/><path transform="translate(6524 0)" d="M1353 1436V0H1245Q1220 0 1203.5 9.0Q1187 18 1170 38L359 1087Q361 1060 362.5 1034.0Q364 1008 364 985V0H177V1436H287Q315 1436 329.0 1429.5Q343 1423 360 1400L1173 350Q1170 379 1168.5 406.5Q1167 434 1167 458V1436Z"/><path transform="translate(8385 0)" d="M391 0H177V1436H391Z"/><path transform="translate(9283 0)" d="M920 1202Q910 1185 899.0 1177.0Q888 1169 871 1169Q853 1169 830.0 1185.5Q807 1202 772.5 1222.5Q738 1243 690.0 1259.5Q642 1276 575 1276Q512 1276 464.5 1259.5Q417 1243 385.0 1214.5Q353 1186 336.5 1147.5Q320 1109 320 1064Q320 1006 349.5 968.0Q379 930 427.0 903.0Q475 876 536.0 856.0Q597 836 661.0 814.5Q725 793 786.0 765.0Q847 737 895.0 694.5Q943 652 972.5 590.5Q1002 529 1002 440Q1002 345 969.5 262.0Q937 179 875.0 117.0Q813 55 722.5 19.5Q632 -16 517 -16Q448 -16 383.0 -2.5Q318 11 260.0 35.5Q202 60 151.5 94.5Q101 129 61 172L122 274Q131 286 143.5 294.0Q156 302 172 302Q193 302 220.5 280.0Q248 258 288.5 231.5Q329 205 385.5 183.0Q442 161 523 161Q589 161 641.0 178.5Q693 196 728.5 228.5Q764 261 783.0 307.0Q802 353 802 409Q802 472 773.0 512.0Q744 552 696.0 579.0Q648 606 587.0 625.0Q526 644 462.0 664.5Q398 685 337.0 712.0Q276 739 228.0 782.5Q180 826 151.0 891.5Q122 957 122 1053Q122 1130 152.0 1202.0Q182 1274 239.5 1329.5Q297 1385 381.0 1418.5Q465 1452 573 1452Q694 1452 795.5 1413.5Q897 1375 972 1303Z"/><path transform="translate(10701 0)" d="M1180 308Q1198 308 1211 294L1295 202Q1207 98 1080.5 41.0Q954 -16 776 -16Q620 -16 493.5 38.0Q367 92 277.5 189.0Q188 286 139.0 421.0Q90 556 90 718Q90 880 141.5 1015.0Q193 1150 286.0 1247.0Q379 1344 508.5 1398.0Q638 1452 795 1452Q948 1452 1067.0 1402.0Q1186 1352 1274 1269L1204 1170Q1197 1159 1186.5 1152.0Q1176 1145 1159 1145Q1140 1145 1114.5 1164.0Q1089 1183 1047.5 1206.5Q1006 1230 945.0 1249.0Q884 1268 793 1268Q686 1268 597.0 1230.5Q508 1193 443.5 1122.5Q379 1052 343.5 949.5Q308 847 308 718Q308 587 345.0 485.0Q382 383 447.0 312.0Q512 241 600.0 204.0Q688 167 790 167Q852 167 901.5 174.5Q951 182 992.5 197.0Q1034 212 1071.0 235.5Q1108 259 1144 292Q1152 299 1161.0 303.5Q1170 308 1180 308Z"/><path transform="translate(12364 0)" d="M1353 1436V0H1140V647H391V0H177V1436H391V802H1140V1436Z"/><path transform="translate(14225 0)" d="M1068 173 1067 0H177V1436H1067V1263H391V808H935V641H391V173Z"/><path transform="translate(15709 0)" d="M920 1202Q910 1185 899.0 1177.0Q888 1169 871 1169Q853 1169 830.0 1185.5Q807 1202 772.5 1222.5Q738 1243 690.0 1259.5Q642 1276 575 1276Q512 1276 464.5 1259.5Q417 1243 385.0 1214.5Q353 1186 336.5 1147.5Q320 1109 320 1064Q320 1006 349.5 968.0Q379 930 427.0 903.0Q475 876 536.0 856.0Q597 836 661.0 814.5Q725 793 786.0 765.0Q847 737 895.0 694.5Q943 652 972.5 590.5Q1002 529 1002 440Q1002 345 969.5 262.0Q937 179 875.0 117.0Q813 55 722.5 19.5Q632 -16 517 -16Q448 -16 383.0 -2.5Q318 11 260.0 35.5Q202 60 151.5 94.5Q101 129 61 172L122 274Q131 286 143.5 294.0Q156 302 172 302Q193 302 220.5 280.0Q248 258 288.5 231.5Q329 205 385.5 183.0Q442 161 523 161Q589 161 641.0 178.5Q693 196 728.5 228.5Q764 261 783.0 307.0Q802 353 802 409Q802 472 773.0 512.0Q744 552 696.0 579.0Q648 606 587.0 625.0Q526 644 462.0 664.5Q398 685 337.0 712.0Q276 739 228.0 782.5Q180 826 151.0 891.5Q122 957 122 1053Q122 1130 152.0 1202.0Q182 1274 239.5 1329.5Q297 1385 381.0 1418.5Q465 1452 573 1452Q694 1452 795.5 1413.5Q897 1375 972 1303Z"/><path transform="translate(17962 0)" d="M690 169Q771 169 828.5 188.0Q886 207 922.5 240.0Q959 273 976.0 318.5Q993 364 993 418Q993 525 919.0 586.5Q845 648 690 648H390V169ZM390 1269V799H635Q792 799 868.5 862.5Q945 926 945 1034Q945 1157 872.0 1213.0Q799 1269 645 1269ZM645 1436Q780 1436 876.5 1410.0Q973 1384 1035.0 1335.0Q1097 1286 1126.5 1216.5Q1156 1147 1156 1059Q1156 1007 1140.0 959.0Q1124 911 1091.0 869.5Q1058 828 1008.0 795.0Q958 762 890 740Q1203 678 1203 413Q1203 321 1169.0 245.5Q1135 170 1070.0 115.0Q1005 60 910.0 30.0Q815 0 694 0H177V1436Z"/><path transform="translate(19591 0)" d="M737 171Q823 171 891.0 200.0Q959 229 1006.0 281.5Q1053 334 1078.0 406.5Q1103 479 1103 567V1436H1315V567Q1315 441 1275.0 334.0Q1235 227 1160.0 149.0Q1085 71 978.0 27.0Q871 -17 737 -17Q603 -17 496.0 27.0Q389 71 314.0 149.0Q239 227 199.0 334.0Q159 441 159 567V1436H372V568Q372 480 396.5 407.0Q421 334 468.0 281.5Q515 229 583.0 200.0Q651 171 737 171ZM641 1666Q641 1642 631.5 1621.5Q622 1601 606.0 1585.5Q590 1570 568.5 1561.0Q547 1552 523 1552Q500 1552 479.5 1561.0Q459 1570 443.5 1585.5Q428 1601 418.5 1621.5Q409 1642 409 1666Q409 1690 418.5 1711.5Q428 1733 443.5 1749.0Q459 1765 479.5 1774.5Q500 1784 523 1784Q547 1784 568.5 1774.5Q590 1765 606.0 1749.0Q622 1733 631.5 1711.5Q641 1690 641 1666ZM1065 1666Q1065 1642 1055.5 1621.5Q1046 1601 1030.0 1585.5Q1014 1570 993.0 1561.0Q972 1552 949 1552Q925 1552 904.0 1561.0Q883 1570 867.0 1585.5Q851 1601 842.0 1621.5Q833 1642 833 1666Q833 1690 842.0 1711.5Q851 1733 867.0 1749.0Q883 1765 904.0 1774.5Q925 1784 949 1784Q972 1784 993.0 1774.5Q1014 1765 1030.0 1749.0Q1046 1733 1055.5 1711.5Q1065 1690 1065 1666Z"/><path transform="translate(21396 0)" d="M584 744Q666 744 728.5 764.0Q791 784 833.0 820.5Q875 857 896.0 907.5Q917 958 917 1019Q917 1143 835.5 1206.0Q754 1269 591 1269H390V744ZM1254 0H1064Q1007 0 981 45L626 543Q609 568 589.0 578.5Q569 589 529 589H390V0H177V1436H591Q730 1436 830.5 1407.5Q931 1379 996.5 1326.5Q1062 1274 1093.5 1200.0Q1125 1126 1125 1034Q1125 959 1102.0 893.0Q1079 827 1034.5 774.5Q990 722 926.0 684.0Q862 646 781 626Q821 602 850 559Z"/><path transform="translate(22987 0)" d="M1515 718Q1515 557 1463.5 422.5Q1412 288 1318.0 190.5Q1224 93 1093.0 39.0Q962 -15 802 -15Q643 -15 511.5 39.0Q380 93 286.5 190.5Q193 288 141.0 422.5Q89 557 89 718Q89 878 141.0 1013.0Q193 1148 286.5 1245.5Q380 1343 511.5 1397.5Q643 1452 802 1452Q962 1452 1093.0 1397.5Q1224 1343 1318.0 1245.5Q1412 1148 1463.5 1013.0Q1515 878 1515 718ZM1297 718Q1297 846 1262.0 948.0Q1227 1050 1162.5 1121.0Q1098 1192 1006.5 1230.0Q915 1268 802 1268Q689 1268 597.5 1230.0Q506 1192 441.0 1121.0Q376 1050 341.0 948.0Q306 846 306 718Q306 589 341.0 487.5Q376 386 441.0 315.0Q506 244 597.5 206.5Q689 169 802 169Q915 169 1006.5 206.5Q1098 244 1162.5 315.0Q1227 386 1262.0 487.5Q1297 589 1297 718Z"/></g></g><path fill="#D6AA45" d="M0 205H135V211H0Z M1065 205H1200V211H1065Z"/></g></svg></div>
         <div class="fact-sheet">
           <div class="fact-row"><span>Gegründet</span><span>2025</span></div>
           <div class="fact-row"><span>Standort</span><span>Wöllersdorf, Niederösterreich</span></div>
           <div class="fact-row"><span>Schwerpunkte</span><span>Planung · Begleitung · Messtechnik</span></div>
           <div class="fact-row"><span>Regelwerk</span><span>OVE E 8101 · ÖVE/ÖNORM · TRVB</span></div>
+        </div>
         </div>
       </div>
     </div>
@@ -1640,9 +1854,10 @@ footer.site{
                     <option>Beleuchtung &amp; Blitzschutz</option>
                     <option>Ladeinfrastruktur &amp; Lastmanagement</option>
                   </optgroup>
-                  <optgroup label="Projektbegleitung">
+                  <optgroup label="Baubegleitung &amp; ÖBA">
                     <option>Ausschreibung &amp; Vergabe</option>
-                    <option>Bauaufsicht &amp; Abnahme</option>
+                    <option>Baubegleitung</option>
+                    <option>Örtliche Bauaufsicht (ÖBA) &amp; Abnahme</option>
                   </optgroup>
                   <optgroup label="Messtechnik">
                     <option>Anlagenprüfung &amp; Elektrobefund</option>
@@ -2334,6 +2549,42 @@ footer.site{
   document.addEventListener('visibilitychange', starten);
   if(document.readyState === 'complete'){ starten(); }
   else { window.addEventListener('load', starten); }
+})();
+</script>
+<script>
+/* Planungstisch, Werkbank und "... anfragen" (aus der ChatGPT-Fassung) */
+(function(){
+  var desk=document.querySelector('.desk');
+  if(desk){
+    var ctrl=desk.querySelectorAll('[data-example]');
+    Array.prototype.forEach.call(ctrl,function(c){
+      c.addEventListener('click',function(){
+        var a=c.getAttribute('data-example');
+        desk.setAttribute('data-active',a);
+        Array.prototype.forEach.call(ctrl,function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-example')===a)); });
+        Array.prototype.forEach.call(desk.querySelectorAll('[data-sheet]'),function(sh){ sh.hidden = sh.getAttribute('data-sheet')!==a; });
+      });
+    });
+  }
+  var phasen=document.querySelectorAll('[data-phase]');
+  function waehlen(sel){
+    Array.prototype.forEach.call(phasen,function(b){
+      var an=(b===sel);
+      b.setAttribute('aria-pressed',String(an));
+      var z=document.getElementById(b.getAttribute('aria-controls'));
+      if(z) z.hidden=!an;
+    });
+  }
+  Array.prototype.forEach.call(phasen,function(b){ b.addEventListener('click',function(){ waehlen(b); }); });
+  if(phasen.length) waehlen(phasen[0]);
+  var art=document.getElementById('cf-art');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'),function(l){
+    l.addEventListener('click',function(){
+      if(!art) return;
+      var t=l.getAttribute('data-topic');
+      for(var i=0;i<art.options.length;i++){ if(art.options[i].text===t){ art.selectedIndex=i; break; } }
+    });
+  });
 })();
 </script>
 <script>
