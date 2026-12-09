@@ -989,37 +989,49 @@ section.tight{padding-bottom:clamp(48px,7vw,88px);}
   flex-wrap:wrap;
   margin-top:16px;
 }
-.human-row{display:flex;align-items:center;gap:9px;}
-.human-q{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:0.92rem;
-  letter-spacing:0.04em;
-  color:var(--ink);
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-}
-.human-check input{
-  width:58px;
-  text-align:center;
-  font-variant-numeric:tabular-nums;
-}
-.human-reload{
-  flex-shrink:0;
-  width:36px;
-  height:39px;
-  display:inline-flex;
+.human-check{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.hc-box{
+  appearance:none;
+  display:flex;
   align-items:center;
-  justify-content:center;
+  gap:14px;
+  min-width:300px;
+  padding:12px 14px;
+  background:var(--paper-raised);
   border:1px solid var(--line-strong);
-  background:var(--paper);
-  color:var(--ink-soft);
+  color:var(--ink);
+  font:500 0.92rem 'IBM Plex Sans',sans-serif;
+  text-align:left;
   cursor:pointer;
-  padding:0;
-  transition:border-color .15s ease, color .15s ease;
+  box-shadow:0 2px 10px rgba(0,0,0,0.12);
+  transition:border-color .2s ease, box-shadow .2s ease;
 }
-.human-reload svg{width:15px;height:15px;}
-.human-reload:hover{border-color:var(--accent);color:var(--accent);}
-.human-reload:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.hc-box:hover{border-color:var(--accent);}
+.hc-box:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.hc-box.invalid{border-color:#e5786a;box-shadow:0 0 0 3px rgba(229,120,106,0.18);}
+.hc-mark{
+  position:relative;
+  flex:0 0 auto;
+  width:26px;height:26px;
+  border:2px solid var(--line-strong);
+  background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.hc-ok{width:18px;height:18px;color:#4fb37a;opacity:0;transform:scale(.4);transition:opacity .25s ease, transform .3s cubic-bezier(.2,1.4,.4,1);}
+.hc-spin{position:absolute;inset:-2px;border:2px solid transparent;border-top-color:var(--accent);border-radius:50%;opacity:0;}
+.hc-box[data-state="pruefe"] .hc-mark{border-color:transparent;border-radius:50%;}
+.hc-box[data-state="pruefe"] .hc-spin{opacity:1;animation:hc-dreh .8s linear infinite;}
+.hc-box[data-state="ok"] .hc-mark{border-color:#4fb37a;}
+.hc-box[data-state="ok"] .hc-ok{opacity:1;transform:scale(1);}
+.hc-box[data-state="ok"]{cursor:default;}
+@keyframes hc-dreh{to{transform:rotate(360deg);}}
+.hc-text{flex:1 1 auto;}
+.hc-brand{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--accent);padding-left:12px;border-left:1px solid var(--line);}
+.hc-brand svg{width:22px;height:22px;}
+.hc-brand small{font-family:'IBM Plex Mono',monospace;font-size:0.56rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);}
+.hc-hint{margin:0;font-size:0.74rem;color:var(--ink-soft);}
+@media (max-width:520px){.hc-box{min-width:0;width:100%;}}
 .form-foot .btn{flex-shrink:0;}
 
 .form-note{
@@ -2103,15 +2115,19 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
               <input id="cf-web" name="web" type="text" tabindex="-1" autocomplete="off">
             </div>
             <div class="form-foot">
-              <div class="field human-check" id="humanCheck">
-                <label for="cf-human">Sicherheitsfrage <abbr title="Pflichtfeld">*</abbr></label>
-                <div class="human-row">
-                  <span class="human-q" id="humanPrompt"></span>
-                  <input id="cf-human" name="human" type="text" inputmode="numeric" autocomplete="off" aria-describedby="humanPrompt">
-                  <button type="button" class="human-reload" id="humanReload" aria-label="Neue Sicherheitsfrage">
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M17 10a7 7 0 1 1-2.05-4.95"/><path d="M17 3v4h-4"/></svg>
-                  </button>
-                </div>
+              <div class="human-check" id="humanCheck">
+                <button type="button" class="hc-box" id="humanBox" role="checkbox" aria-checked="false" aria-describedby="humanHint">
+                  <span class="hc-mark" aria-hidden="true">
+                    <svg class="hc-ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                    <span class="hc-spin"></span>
+                  </span>
+                  <span class="hc-text" id="humanLabel">Ich bin kein Roboter</span>
+                  <span class="hc-brand" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.6 12l2.4 2.4 4.4-4.6" stroke-linecap="round"/></svg>
+                    <small>Spamschutz</small>
+                  </span>
+                </button>
+                <p class="hc-hint" id="humanHint">Geprüft direkt in Ihrem Browser — ohne Cookies, ohne Drittanbieter.</p>
               </div>
               <button class="btn btn-primary" type="submit">Anfrage senden</button>
             </div>
@@ -2396,13 +2412,12 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 </script>
 
 <script>
-/* Projektanfrage: Pflichtfelder, Bildpruefung und Versand */
+/* Projektanfrage: Pflichtfelder, Sicherheitspruefung und Versand */
 (function(){
   var form = document.getElementById('projektanfrage');
   if(!form) return;
-  var frage = document.getElementById('humanPrompt');
-  var eingabe = document.getElementById('cf-human');
-  var reload = document.getElementById('humanReload');
+  var box = document.getElementById('humanBox');
+  var boxText = document.getElementById('humanLabel');
   var status = document.getElementById('formStatus');
   var loadedAt = Date.now();
 
@@ -2416,28 +2431,52 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     hp: document.getElementById('cf-web')
   };
 
-  /* Sicherheitsfrage: kleine Rechenaufgabe, in der Seite erzeugt. Kein externer
-     Dienst, keine Cookies, keine Uebertragung. Sie haelt schlichte Automaten ab;
-     den eigentlichen Schutz leisten Koederfeld und Zeitschwelle weiter unten. */
-  var loesung = 0;
-
-  function aufgabeStellen(){
-    var a = 2 + Math.floor(Math.random() * 8);   /* 2..9 */
-    var b = 1 + Math.floor(Math.random() * 8);   /* 1..8 */
-    if(Math.random() < 0.5 && a > b){
-      loesung = a - b;
-      frage.textContent = a + ' − ' + b + ' =';
-    } else {
-      loesung = a + b;
-      frage.textContent = a + ' + ' + b + ' =';
-    }
-    eingabe.value = '';
-    eingabe.classList.remove('invalid');
+  /* Sicherheitspruefung: Klick auf das Kaestchen startet eine kurze
+     Rechenaufgabe im Browser (Proof-of-Work mit SHA-256: eine Zahl suchen,
+     deren Pruefsumme mit drei Nullen beginnt). Fuer Menschen ein Augenblick,
+     fuer Massen-Spam teuer. Kein externer Dienst, keine Cookies, keine
+     Uebertragung. Dazu kommen Koederfeld und Zeitschwelle weiter unten. */
+  var bestaetigt = false, laeuft = false;
+  function hex(buf){ var a=new Uint8Array(buf), s=''; for(var i=0;i<a.length;i++){ s+=('0'+a[i].toString(16)).slice(-2); } return s; }
+  function arbeit(fertig){
+    var c = window.crypto && window.crypto.subtle, salz = String(loadedAt) + Math.random(), n = 0;
+    if(!c || !window.TextEncoder){ setTimeout(fertig, 900); return; }
+    var enc = new TextEncoder();
+    (function weiter(){
+      var runde = 0;
+      (function eins(){
+        c.digest('SHA-256', enc.encode(salz + ':' + n)).then(function(h){
+          if(hex(h).slice(0,3) === '000'){ fertig(); return; }
+          n++; runde++;
+          if(runde < 200) eins(); else setTimeout(weiter, 0);
+        });
+      })();
+    })();
   }
-
-  eingabe.addEventListener('input', function(){ eingabe.classList.remove('invalid'); });
-  reload.addEventListener('click', function(){ aufgabeStellen(); eingabe.focus(); });
-  aufgabeStellen();
+  function pruefen(){
+    if(bestaetigt || laeuft) return;
+    laeuft = true;
+    box.classList.remove('invalid');
+    box.setAttribute('data-state','pruefe');
+    box.setAttribute('aria-busy','true');
+    boxText.textContent = 'Wird geprüft …';
+    var start = Date.now();
+    arbeit(function(){
+      setTimeout(function(){
+        laeuft = false; bestaetigt = true;
+        box.setAttribute('data-state','ok');
+        box.setAttribute('aria-checked','true');
+        box.removeAttribute('aria-busy');
+        boxText.textContent = 'Bestätigt';
+      }, Math.max(0, 900 - (Date.now() - start)));
+    });
+  }
+  function zuruecksetzen(){
+    bestaetigt = false; laeuft = false;
+    box.removeAttribute('data-state'); box.setAttribute('aria-checked','false');
+    boxText.textContent = 'Ich bin kein Roboter';
+  }
+  box.addEventListener('click', pruefen);
 
   function valid(el){
     var v = (el.value || '').trim();
@@ -2474,13 +2513,11 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       return;
     }
 
-    if(parseInt(eingabe.value, 10) !== loesung){
-      eingabe.classList.add('invalid');
+    if(!bestaetigt){
+      box.classList.add('invalid');
       status.className = 'form-status err';
-      status.textContent = eingabe.value.trim() === ''
-        ? 'Bitte beantworten Sie noch die Sicherheitsfrage.'
-        : 'Das Ergebnis der Sicherheitsfrage stimmt nicht.';
-      eingabe.focus();
+      status.textContent = laeuft ? 'Einen Moment — die Sicherheitsprüfung läuft noch.' : 'Bitte bestätigen Sie noch die Sicherheitsprüfung.';
+      box.focus();
       return;
     }
 
@@ -2489,7 +2526,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       status.className = 'form-status ok';
       status.textContent = 'Danke, Ihre Anfrage wurde übernommen.';
       form.reset();
-      aufgabeStellen();
+      zuruecksetzen();
       return;
     }
 
