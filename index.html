@@ -322,11 +322,14 @@ nav.main a.aktiv .tab-text{
   transform:translate(-50%,-50%) scale(.5);
   transition:opacity .9s ease, transform 1.1s cubic-bezier(.22,.61,.36,1);
 }
+.il-glyph{height:100%;width:auto;aspect-ratio:450/419;flex:0 0 auto;display:block;}
+.il-sub{height:100%;width:auto;aspect-ratio:1330/419;flex:0 0 auto;display:block;}
 .intro-glyph{
   position:relative;
-  width:clamp(150px,30vmin,280px);
+  display:flex;
+  width:clamp(280px,62vw,760px);
   height:auto;
-  aspect-ratio:450/419;
+  aspect-ratio:1780/419;
   opacity:0;
   transform:scale(.86);
   transition:opacity .65s ease, transform .9s cubic-bezier(.22,.61,.36,1);
@@ -1143,12 +1146,11 @@ footer.site{
       opacity:0;
     }
   }
-  .logo-sub{display:none;}
-  /* schmal: nur das Monogramm, wie im Logosystem fuer kleine Formate */
-  .logo-glyph{height:clamp(46px,13vw,56px);}
-  header.site.shrunk .logo-glyph{height:clamp(40px,11vw,46px);}
-  header.site.shrunk:focus-within .logo-glyph,
-  header.site.shrunk:hover .logo-glyph{height:clamp(46px,13vw,56px);}
+  /* schmal: ganzes Logo mit Schriftzug (Stefan, 09.12.2026) */
+  .logo-glyph,.logo-sub{height:clamp(40px,11.5vw,50px);}
+  header.site.shrunk .logo-glyph,header.site.shrunk .logo-sub{height:clamp(36px,10vw,42px);}
+  header.site.shrunk:focus-within .logo-glyph,header.site.shrunk:focus-within .logo-sub,
+  header.site.shrunk:hover .logo-glyph,header.site.shrunk:hover .logo-sub{height:clamp(40px,11.5vw,50px);}
   .header-cta{display:none;}
   .hero-copy{max-width:100%;}
   /* Auf schmalen Schirmen steht der Schriftsatz ueber der ganzen Breite. Der
@@ -1565,7 +1567,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
      fliesst das Zeichen an seinen Platz im Kopfbereich. -->
 <div id="intro">
   <div class="intro-licht"></div>
-  <svg class="intro-glyph" viewBox="0 0 450 419" aria-hidden="true" focusable="false"><g transform="translate(25 25)"><g transform="translate(4 0)"><path fill="#D6AA45" d="M180 65H215V173H350V65H386V345H350V201H215V339H180Z"/></g><g><path fill="#FFFFFF" d="M0 0H252V35H140V339H100V35H0Z"/></g><g><path fill="#FFFFFF" fill-rule="evenodd" d="M148 121H239C280 121 307 145 307 181C307 204 294 221 273 229C305 237 323 260 323 293C323 340 293 369 242 369H148Z M176 146V221H237C264 221 279 206 279 184C279 160 263 146 236 146Z M176 245V343H240C277 343 294 324 294 293C294 262 276 245 240 245Z"/></g></g></svg>
+  <div class="intro-glyph"><svg class="il-glyph" viewBox="0 0 450 419" aria-hidden="true" focusable="false"><g transform="translate(25 25)"><g transform="translate(4 0)"><path fill="#D6AA45" d="M180 65H215V173H350V65H386V345H350V201H215V339H180Z"/></g><g><path fill="#FFFFFF" d="M0 0H252V35H140V339H100V35H0Z"/></g><g><path fill="#FFFFFF" fill-rule="evenodd" d="M148 121H239C280 121 307 145 307 181C307 204 294 221 273 229C305 237 323 260 323 293C323 340 293 369 242 369H148Z M176 146V221H237C264 221 279 206 279 184C279 160 263 146 236 146Z M176 245V343H240C277 343 294 324 294 293C294 262 276 245 240 245Z"/></g></g></svg><svg class="il-sub" viewBox="450 0 1330 419" aria-hidden="true" focusable="false"><path fill="#D6AA45" d="M475 55H482V365H475Z"/><g transform="translate(555 103)"><g transform="scale(0.9448818897637795)"><g fill="#FFFFFF" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0H24V58H118V0H142V150H118V82H24V150H0Z"/><path transform="translate(176 0)" d="M85 -3C137 -3 170 29 170 75S137 153 85 153S0 121 0 75S33 -3 85 -3Z M85 20C48 20 25 43 25 75S48 130 85 130S145 107 145 75S122 20 85 20Z"/><path transform="translate(380 0)" d="M0 0H78C118 0 134 20 134 47C134 72 117 88 88 91L140 150H108L54 92H24V150H0Z M24 22V70H77C99 70 110 61 110 47S99 22 77 22Z"/><path transform="translate(554 0)" d="M0 0H28L80 119L132 0H160L93 150H67Z"/><path transform="translate(748 0)" d="M72 0H98L170 150H143L125 111H45L27 150H0Z M55 89H115L85 24Z"/><path transform="translate(952 0)" d="M0 0H142V23H83V150H59V23H0Z"/><path transform="translate(1128 0)" d="M0 0H24V58H118V0H142V150H118V82H24V150H0Z"/></g></g><g transform="translate(170 223) scale(0.034970722186076775 -0.034970722186076775)"><g fill="#D6AA45"><path transform="translate(0 0)" d="M1156 1258H700V0H488V1258H30V1436H1156Z"/><path transform="translate(1516 0)" d="M1068 173 1067 0H177V1436H1067V1263H391V808H935V641H391V173Z"/><path transform="translate(3000 0)" d="M1180 308Q1198 308 1211 294L1295 202Q1207 98 1080.5 41.0Q954 -16 776 -16Q620 -16 493.5 38.0Q367 92 277.5 189.0Q188 286 139.0 421.0Q90 556 90 718Q90 880 141.5 1015.0Q193 1150 286.0 1247.0Q379 1344 508.5 1398.0Q638 1452 795 1452Q948 1452 1067.0 1402.0Q1186 1352 1274 1269L1204 1170Q1197 1159 1186.5 1152.0Q1176 1145 1159 1145Q1140 1145 1114.5 1164.0Q1089 1183 1047.5 1206.5Q1006 1230 945.0 1249.0Q884 1268 793 1268Q686 1268 597.0 1230.5Q508 1193 443.5 1122.5Q379 1052 343.5 949.5Q308 847 308 718Q308 587 345.0 485.0Q382 383 447.0 312.0Q512 241 600.0 204.0Q688 167 790 167Q852 167 901.5 174.5Q951 182 992.5 197.0Q1034 212 1071.0 235.5Q1108 259 1144 292Q1152 299 1161.0 303.5Q1170 308 1180 308Z"/><path transform="translate(4663 0)" d="M1353 1436V0H1140V647H391V0H177V1436H391V802H1140V1436Z"/><path transform="translate(6524 0)" d="M1353 1436V0H1245Q1220 0 1203.5 9.0Q1187 18 1170 38L359 1087Q361 1060 362.5 1034.0Q364 1008 364 985V0H177V1436H287Q315 1436 329.0 1429.5Q343 1423 360 1400L1173 350Q1170 379 1168.5 406.5Q1167 434 1167 458V1436Z"/><path transform="translate(8385 0)" d="M391 0H177V1436H391Z"/><path transform="translate(9283 0)" d="M920 1202Q910 1185 899.0 1177.0Q888 1169 871 1169Q853 1169 830.0 1185.5Q807 1202 772.5 1222.5Q738 1243 690.0 1259.5Q642 1276 575 1276Q512 1276 464.5 1259.5Q417 1243 385.0 1214.5Q353 1186 336.5 1147.5Q320 1109 320 1064Q320 1006 349.5 968.0Q379 930 427.0 903.0Q475 876 536.0 856.0Q597 836 661.0 814.5Q725 793 786.0 765.0Q847 737 895.0 694.5Q943 652 972.5 590.5Q1002 529 1002 440Q1002 345 969.5 262.0Q937 179 875.0 117.0Q813 55 722.5 19.5Q632 -16 517 -16Q448 -16 383.0 -2.5Q318 11 260.0 35.5Q202 60 151.5 94.5Q101 129 61 172L122 274Q131 286 143.5 294.0Q156 302 172 302Q193 302 220.5 280.0Q248 258 288.5 231.5Q329 205 385.5 183.0Q442 161 523 161Q589 161 641.0 178.5Q693 196 728.5 228.5Q764 261 783.0 307.0Q802 353 802 409Q802 472 773.0 512.0Q744 552 696.0 579.0Q648 606 587.0 625.0Q526 644 462.0 664.5Q398 685 337.0 712.0Q276 739 228.0 782.5Q180 826 151.0 891.5Q122 957 122 1053Q122 1130 152.0 1202.0Q182 1274 239.5 1329.5Q297 1385 381.0 1418.5Q465 1452 573 1452Q694 1452 795.5 1413.5Q897 1375 972 1303Z"/><path transform="translate(10701 0)" d="M1180 308Q1198 308 1211 294L1295 202Q1207 98 1080.5 41.0Q954 -16 776 -16Q620 -16 493.5 38.0Q367 92 277.5 189.0Q188 286 139.0 421.0Q90 556 90 718Q90 880 141.5 1015.0Q193 1150 286.0 1247.0Q379 1344 508.5 1398.0Q638 1452 795 1452Q948 1452 1067.0 1402.0Q1186 1352 1274 1269L1204 1170Q1197 1159 1186.5 1152.0Q1176 1145 1159 1145Q1140 1145 1114.5 1164.0Q1089 1183 1047.5 1206.5Q1006 1230 945.0 1249.0Q884 1268 793 1268Q686 1268 597.0 1230.5Q508 1193 443.5 1122.5Q379 1052 343.5 949.5Q308 847 308 718Q308 587 345.0 485.0Q382 383 447.0 312.0Q512 241 600.0 204.0Q688 167 790 167Q852 167 901.5 174.5Q951 182 992.5 197.0Q1034 212 1071.0 235.5Q1108 259 1144 292Q1152 299 1161.0 303.5Q1170 308 1180 308Z"/><path transform="translate(12364 0)" d="M1353 1436V0H1140V647H391V0H177V1436H391V802H1140V1436Z"/><path transform="translate(14225 0)" d="M1068 173 1067 0H177V1436H1067V1263H391V808H935V641H391V173Z"/><path transform="translate(15709 0)" d="M920 1202Q910 1185 899.0 1177.0Q888 1169 871 1169Q853 1169 830.0 1185.5Q807 1202 772.5 1222.5Q738 1243 690.0 1259.5Q642 1276 575 1276Q512 1276 464.5 1259.5Q417 1243 385.0 1214.5Q353 1186 336.5 1147.5Q320 1109 320 1064Q320 1006 349.5 968.0Q379 930 427.0 903.0Q475 876 536.0 856.0Q597 836 661.0 814.5Q725 793 786.0 765.0Q847 737 895.0 694.5Q943 652 972.5 590.5Q1002 529 1002 440Q1002 345 969.5 262.0Q937 179 875.0 117.0Q813 55 722.5 19.5Q632 -16 517 -16Q448 -16 383.0 -2.5Q318 11 260.0 35.5Q202 60 151.5 94.5Q101 129 61 172L122 274Q131 286 143.5 294.0Q156 302 172 302Q193 302 220.5 280.0Q248 258 288.5 231.5Q329 205 385.5 183.0Q442 161 523 161Q589 161 641.0 178.5Q693 196 728.5 228.5Q764 261 783.0 307.0Q802 353 802 409Q802 472 773.0 512.0Q744 552 696.0 579.0Q648 606 587.0 625.0Q526 644 462.0 664.5Q398 685 337.0 712.0Q276 739 228.0 782.5Q180 826 151.0 891.5Q122 957 122 1053Q122 1130 152.0 1202.0Q182 1274 239.5 1329.5Q297 1385 381.0 1418.5Q465 1452 573 1452Q694 1452 795.5 1413.5Q897 1375 972 1303Z"/><path transform="translate(17962 0)" d="M690 169Q771 169 828.5 188.0Q886 207 922.5 240.0Q959 273 976.0 318.5Q993 364 993 418Q993 525 919.0 586.5Q845 648 690 648H390V169ZM390 1269V799H635Q792 799 868.5 862.5Q945 926 945 1034Q945 1157 872.0 1213.0Q799 1269 645 1269ZM645 1436Q780 1436 876.5 1410.0Q973 1384 1035.0 1335.0Q1097 1286 1126.5 1216.5Q1156 1147 1156 1059Q1156 1007 1140.0 959.0Q1124 911 1091.0 869.5Q1058 828 1008.0 795.0Q958 762 890 740Q1203 678 1203 413Q1203 321 1169.0 245.5Q1135 170 1070.0 115.0Q1005 60 910.0 30.0Q815 0 694 0H177V1436Z"/><path transform="translate(19591 0)" d="M737 171Q823 171 891.0 200.0Q959 229 1006.0 281.5Q1053 334 1078.0 406.5Q1103 479 1103 567V1436H1315V567Q1315 441 1275.0 334.0Q1235 227 1160.0 149.0Q1085 71 978.0 27.0Q871 -17 737 -17Q603 -17 496.0 27.0Q389 71 314.0 149.0Q239 227 199.0 334.0Q159 441 159 567V1436H372V568Q372 480 396.5 407.0Q421 334 468.0 281.5Q515 229 583.0 200.0Q651 171 737 171ZM641 1666Q641 1642 631.5 1621.5Q622 1601 606.0 1585.5Q590 1570 568.5 1561.0Q547 1552 523 1552Q500 1552 479.5 1561.0Q459 1570 443.5 1585.5Q428 1601 418.5 1621.5Q409 1642 409 1666Q409 1690 418.5 1711.5Q428 1733 443.5 1749.0Q459 1765 479.5 1774.5Q500 1784 523 1784Q547 1784 568.5 1774.5Q590 1765 606.0 1749.0Q622 1733 631.5 1711.5Q641 1690 641 1666ZM1065 1666Q1065 1642 1055.5 1621.5Q1046 1601 1030.0 1585.5Q1014 1570 993.0 1561.0Q972 1552 949 1552Q925 1552 904.0 1561.0Q883 1570 867.0 1585.5Q851 1601 842.0 1621.5Q833 1642 833 1666Q833 1690 842.0 1711.5Q851 1733 867.0 1749.0Q883 1765 904.0 1774.5Q925 1784 949 1784Q972 1784 993.0 1774.5Q1014 1765 1030.0 1749.0Q1046 1733 1055.5 1711.5Q1065 1690 1065 1666Z"/><path transform="translate(21396 0)" d="M584 744Q666 744 728.5 764.0Q791 784 833.0 820.5Q875 857 896.0 907.5Q917 958 917 1019Q917 1143 835.5 1206.0Q754 1269 591 1269H390V744ZM1254 0H1064Q1007 0 981 45L626 543Q609 568 589.0 578.5Q569 589 529 589H390V0H177V1436H591Q730 1436 830.5 1407.5Q931 1379 996.5 1326.5Q1062 1274 1093.5 1200.0Q1125 1126 1125 1034Q1125 959 1102.0 893.0Q1079 827 1034.5 774.5Q990 722 926.0 684.0Q862 646 781 626Q821 602 850 559Z"/><path transform="translate(22987 0)" d="M1515 718Q1515 557 1463.5 422.5Q1412 288 1318.0 190.5Q1224 93 1093.0 39.0Q962 -15 802 -15Q643 -15 511.5 39.0Q380 93 286.5 190.5Q193 288 141.0 422.5Q89 557 89 718Q89 878 141.0 1013.0Q193 1148 286.5 1245.5Q380 1343 511.5 1397.5Q643 1452 802 1452Q962 1452 1093.0 1397.5Q1224 1343 1318.0 1245.5Q1412 1148 1463.5 1013.0Q1515 878 1515 718ZM1297 718Q1297 846 1262.0 948.0Q1227 1050 1162.5 1121.0Q1098 1192 1006.5 1230.0Q915 1268 802 1268Q689 1268 597.5 1230.0Q506 1192 441.0 1121.0Q376 1050 341.0 948.0Q306 846 306 718Q306 589 341.0 487.5Q376 386 441.0 315.0Q506 244 597.5 206.5Q689 169 802 169Q915 169 1006.5 206.5Q1098 244 1162.5 315.0Q1227 386 1262.0 487.5Q1297 589 1297 718Z"/></g></g><path fill="#D6AA45" d="M0 205H135V211H0Z M1065 205H1200V211H1065Z"/></g></svg></div>
 </div>
 
 <header class="site">
@@ -1602,10 +1604,9 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
         </div>
       </div>
       <figure class="desk" data-active="0">
-        <figcaption><small>Musterprojekt · Interaktiver Planungstisch</small><strong>Umbau einer Gewerbehalle</strong></figcaption>
+        <figcaption><small>Interaktiver Planungstisch · Elektrotechnik</small><strong>Bürogebäude mit drei Geschoßen</strong></figcaption>
         <div class="paper">
-          <svg viewBox="0 0 500 260" role="img" aria-label="Hallengrundriss mit Unterverteiler, Kabeltrasse, Lüftung und Maschine"><defs><pattern id="desk-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d6dce3" stroke-width=".6"/></pattern><pattern id="desk-duct" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#aab5c2"/></pattern></defs><rect width="500" height="260" fill="#f1f4f7"/><rect width="500" height="260" fill="url(#desk-grid)"/><g stroke="#26384a" fill="none"><path stroke-width="5" d="M32 36H464V222H32ZM146 36V119M146 153V222"/><path d="M146 153a34 34 0 0 1-34-34h34"/><path stroke-width="2" d="M36 52H122V91H36M363 86h70v65h-70z"/><rect x="244" y="106" width="26" height="92" fill="url(#desk-duct)"/><path stroke-dasharray="4 5" d="M32 17H464M18 36V222"/></g><g font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing=".06em" fill="#26384a"><text x="44" y="75">TECHNIK</text><text x="171" y="59">WERKHALLE</text><text x="358" y="173">MASCHINE</text><text x="275" y="195">LÜFTUNG</text><text x="48" y="204">UV-01</text></g><path class="original-route" d="M80 169V124H401" fill="none" stroke="#87641e" stroke-width="4"/><path class="bypass" d="M180 124H210V76H299V124H397" fill="none" stroke="#87641e" stroke-width="4" stroke-dasharray="8 3"/><g stroke="#4b6077" fill="#d0d9e3"><rect x="51" y="32" width="9" height="9"/><rect x="51" y="218" width="9" height="9"/><rect x="163" y="32" width="9" height="9"/><rect x="163" y="218" width="9" height="9"/><rect x="275" y="32" width="9" height="9"/><rect x="275" y="218" width="9" height="9"/><rect x="387" y="32" width="9" height="9"/><rect x="387" y="218" width="9" height="9"/></g></svg>
-          <button type="button" class="pin" style="left:16%;top:65%" data-example="0" aria-label="Planung im Plan öffnen" aria-pressed="true">1</button>
+          <button type="button" class="pin" style="left:16%;top:65%" data-example="0" aria-label="Planung: Hauptverteiler und Steigleitung" aria-pressed="true">1</button>
           <button type="button" class="pin" style="left:51%;top:48%" data-example="1" aria-label="Baubegleitung im Plan öffnen" aria-pressed="false">2</button>
           <button type="button" class="pin" style="left:60%;top:29%" data-example="2" aria-label="Örtliche Bauaufsicht im Plan öffnen" aria-pressed="false">3</button>
           <button type="button" class="pin" style="left:80%;top:46%" data-example="3" aria-label="Messung im Plan öffnen" aria-pressed="false">4</button>
@@ -1617,10 +1618,10 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
           <button type="button" data-example="3" aria-pressed="false">Messung</button>
         </div>
         <div class="extract" aria-live="polite">
-          <div data-sheet="0"><small>Auszug aus der Planung</small><h3>Wie wird die neue Maschine versorgt?</h3><p>Der Plan ordnet der Maschine einen eigenen Abgang im Unterverteiler UV-01 zu. Im Leistungsverzeichnis sind Abgang und Leitungsweg als zusammengehörige Positionen beschrieben.</p></div>
-          <div data-sheet="1" hidden><small>Entscheidungsvermerk</small><h3>Kabeltrasse oder Lüftung – wer weicht aus?</h3><p>Der direkte Weg kreuzt den Lüftungskanal. Im Beispiel bleibt der Kanal an seiner Position. Die abgestimmte Umfahrung der Kabeltrasse ist im Plan gestrichelt dargestellt.</p></div>
+          <div data-sheet="0"><small>Auszug aus der Planung</small><h3>Wie kommt die Energie in jedes Geschoß?</h3><p>Vom Hauptverteiler im Erdgeschoß führt die Steigleitung im Schacht zu den Unterverteilern der Obergeschoße, von dort die Trassen zu den Abgängen. Im Leistungsverzeichnis sind Verteiler, Steigleitung und Leitungswege als zusammengehörige Positionen beschrieben.</p></div>
+          <div data-sheet="1" hidden><small>Entscheidungsvermerk</small><h3>Kabeltrasse oder Lüftung – wer weicht aus?</h3><p>Im 1. Obergeschoß kreuzt die Kabeltrasse den Lüftungskanal. Der Kanal bleibt an seiner Position; die abgestimmte Umfahrung der Trasse unter dem Kanal ist gestrichelt dargestellt.</p></div>
           <div data-sheet="2" hidden><small>Begehungsprotokoll · Soll-Ist-Vergleich</small><h3>Liegt die Trasse am freigegebenen Ort?</h3><p>Soll: Umfahrung gemäß Änderungsplan. Feststellung bei der Begehung: Die Halter sind noch auf der alten Achse gesetzt. Offener Punkt: Lage durch die Fachfirma korrigieren lassen und beim Folgetermin kontrollieren.</p></div>
-          <div data-sheet="3" hidden><small>Auszug aus dem Prüfbefund</small><h3>Welcher Anschluss wurde geprüft?</h3><p>Messstelle: Maschinenanschluss · Zuordnung: UV-01. Im Befund stehen Prüfverfahren, Messwert und fachliche Bewertung gemeinsam bei der jeweiligen Messstelle.</p></div>
+          <div data-sheet="3" hidden><small>Auszug aus dem Prüfbefund</small><h3>Welche Stromkreise wurden geprüft?</h3><p>Messstellen: Unterverteiler beider Obergeschoße und die Endstromkreise. Im Befund stehen Prüfverfahren, Messwert und fachliche Bewertung gemeinsam bei der jeweiligen Messstelle.</p></div>
         </div>
       </figure>
     </div>
@@ -2556,7 +2557,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   if(!flaeche) return;
 
   var glyph = flaeche.querySelector('.intro-glyph');
-  var ziel  = document.querySelector('header.site .logo-glyph');
+  var ziel  = document.querySelector('header.site .logo');
   var uhren = [];
 
   function wegraeumen(){
@@ -2691,76 +2692,69 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var cv=document.createElement('canvas');
   cv.className='desk-canvas';
   cv.setAttribute('role','img');
-  cv.setAttribute('aria-label','Dreidimensionale Ansicht der Gewerbehalle mit Unterverteiler UV-01, Kabeltrasse, Lüftungskanal und Maschine');
+  cv.setAttribute('aria-label','Dreidimensionale Ansicht eines Bürogebäudes mit Hauptverteiler, Steigleitung, Unterverteilern, Kabeltrassen und Lüftungskanal');
   paper.insertBefore(cv,paper.firstChild);
   desk.classList.add('is-3d');
   var ctx=cv.getContext('2d');
   var ruhig=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pins=[].slice.call(desk.querySelectorAll('.pin'));
 
-  /* ---------- Szene (Meter) ---------- */
-  var L=40, T=20, H=7, FIRST=8.6;
+  /* ---------- Szene (Meter): Buerogebaeude, EG + 2 OG, explodiert ----------
+     Die Geschosse stehen auseinandergezogen uebereinander, damit Verteiler,
+     Steigleitung und Trassen in jedem Geschoss sichtbar bleiben. */
+  var L=24, T=14, FH=5.4, CY=6.2, HC=3.0;
   var prims=[];
   function P(x,y,z){return {x:x,y:y,z:z};}
-  function line(a,b,o){o=o||{};prims.push({t:'l',p:[a,b],c:o.c||'rgba(142,163,184,0.55)',w:o.w||1,s:o.s||0,m:o.m,d:o.d});}
-  function poly(pts,o){prims.push({t:'f',p:pts,fill:o.fill,st:o.st,w:o.w||1,s:o.s||0,m:o.m,n:o.n,glow:o.glow});}
+  function line(a,b,o){o=o||{};prims.push({t:'l',p:[a,b],c:o.c||'rgba(142,163,184,0.55)',w:o.w||1,s:o.s||0,m:o.m});}
+  function poly(pts,o){prims.push({t:'f',p:pts,fill:o.fill,st:o.st,w:o.w||1,s:o.s||0,m:o.m,n:o.n});}
   function box(x0,y0,z0,x1,y1,z1,o){
     var c=[P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0),P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)];
     var F=[[[0,3,7,4],[-1,0,0]],[[1,5,6,2],[1,0,0]],[[0,4,5,1],[0,-1,0]],[[3,2,6,7],[0,1,0]],[[0,1,2,3],[0,0,-1]],[[4,7,6,5],[0,0,1]]];
-    F.forEach(function(f){poly(f[0].map(function(i){return c[i];}),{fill:o.fill,st:o.st,w:o.w,s:o.s,m:o.m,n:f[1],glow:o.glow});});
+    F.forEach(function(f){poly(f[0].map(function(i){return c[i];}),{fill:o.fill,st:o.st,w:o.w,s:o.s,m:o.m,n:f[1]});});
   }
-  // Boden mit Raster
-  poly([P(0,0,0),P(L,0,0),P(L,0,T),P(0,0,T)],{fill:[24,46,70,0.85],st:'rgba(142,163,184,0.5)',n:[0,1,0],s:0});
-  for(var gx=2;gx<L;gx+=2) line(P(gx,0.01,0),P(gx,0.01,T),{c:'rgba(142,163,184,0.13)',s:0});
-  for(var gz=2;gz<T;gz+=2) line(P(0,0.01,gz),P(L,0.01,gz),{c:'rgba(142,163,184,0.13)',s:0});
-  // Stahlrahmen
-  for(var fx=0;fx<=L;fx+=8){
-    line(P(fx,0,0),P(fx,H,0),{c:'rgba(200,214,228,0.55)',w:1.4,s:1});
-    line(P(fx,0,T),P(fx,H,T),{c:'rgba(200,214,228,0.55)',w:1.4,s:1});
-    line(P(fx,H,0),P(fx,FIRST,T/2),{c:'rgba(200,214,228,0.45)',w:1.2,s:1});
-    line(P(fx,FIRST,T/2),P(fx,H,T),{c:'rgba(200,214,228,0.45)',w:1.2,s:1});
-  }
-  [[0,H,0],[0,H,T],[0,FIRST,T/2]].forEach(function(q){line(P(0,q[1],q[2]),P(L,q[1],q[2]),{c:'rgba(200,214,228,0.4)',w:1,s:1});});
-  // Rueckwaende als Glas
-  poly([P(0,0,T),P(L,0,T),P(L,H,T),P(0,H,T)],{fill:[142,163,184,0.05],n:[0,0,-1],s:1});
-  poly([P(L,0,0),P(L,0,T),P(L,H,T),P(L,H,0)],{fill:[142,163,184,0.05],n:[-1,0,0],s:1});
-  // Technikraum
-  box(8,0,0,8.2,3.6,8,{fill:[200,214,228,0.16],st:'rgba(200,214,228,0.45)',s:2});
-  box(0,0,8,8.2,3.6,8.2,{fill:[200,214,228,0.16],st:'rgba(200,214,228,0.45)',s:2});
-  // UV-01
-  box(1.8,0,0.3,3.6,2.2,1.0,{fill:[74,104,136,1],st:'rgba(229,186,96,0.9)',w:1.2,s:3,m:'uv'});
-  // Lueftungskanal quer durch die Halle
-  box(20,3.8,0,21.5,5.0,T,{fill:[120,140,160,0.55],st:'rgba(200,214,228,0.6)',s:3,m:'kanal'});
-  // Maschine
-  box(30,0,8,36,2.8,14,{fill:[74,104,136,1],st:'rgba(200,214,228,0.7)',s:3,m:'masch'});
-  box(31,2.8,9,33.5,3.6,11.5,{fill:[92,124,158,1],st:'rgba(200,214,228,0.6)',s:3});
+  [0,FH,2*FH].forEach(function(y,n){
+    poly([P(0,y,0),P(L,y,0),P(L,y,T),P(0,y,T)],{fill:[34,62,92,0.5],st:'rgba(200,214,228,0.6)',w:1.2,n:[0,1,0],s:n});
+    for(var gx=2;gx<L;gx+=2) line(P(gx,y+0.01,0),P(gx,y+0.01,T),{c:'rgba(142,163,184,0.14)',s:n});
+    for(var gz=2;gz<T;gz+=2) line(P(0,y+0.01,gz),P(L,y+0.01,gz),{c:'rgba(142,163,184,0.14)',s:n});
+    [0,8,16,24].forEach(function(x){[0,7,14].forEach(function(z){ line(P(x,y,z),P(x,y+HC,z),{c:'rgba(200,214,228,0.45)',w:1.2,s:n}); });});
+    // Rueckwand angedeutet
+    poly([P(0,y,T),P(L,y,T),P(L,y+HC,T),P(0,y+HC,T)],{fill:[142,163,184,0.06],st:'rgba(200,214,228,0.18)',n:[0,0,-1],s:n});
+    // Schacht
+    box(9.6,y,5.6,13,y+HC,8.4,{fill:[200,214,228,0.07],st:'rgba(200,214,228,0.28)',s:n+0.5});
+  });
+  box(10.2,0,8.5,12.6,2.2,9.2,{fill:[74,104,136,1],st:'rgba(229,186,96,0.9)',w:1.2,s:3,m:'uv'});
+  box(10.6,FH,8.5,12.2,FH+1.8,9.1,{fill:[74,104,136,1],st:'rgba(229,186,96,0.8)',s:3,m:'uv1'});
+  box(10.6,2*FH,8.5,12.2,2*FH+1.8,9.1,{fill:[74,104,136,1],st:'rgba(229,186,96,0.8)',s:3,m:'uv2'});
+  box(17,FH+2.2,0,18.4,FH+3.0,T,{fill:[120,140,160,0.6],st:'rgba(200,214,228,0.65)',s:3,m:'kanal'});
 
-  // Trassen
-  var Y=4.4, Z=11;
-  var orig=[P(2.7,2.2,0.65),P(2.7,Y,0.65),P(2.7,Y,Z),P(32,Y,Z),P(32,3.6,Z)];
-  var umf =[P(2.7,2.2,0.65),P(2.7,Y,0.65),P(2.7,Y,Z),P(18,Y,Z),P(18,6.2,Z),P(23.5,6.2,Z),P(23.5,Y,Z),P(32,Y,Z),P(32,3.6,Z)];
-  var halter=[16,18,23.5,26];
-  var anker=[P(2.7,2.7,0.65),P(20.75,Y,Z),P(23.5,6.2,Z),P(32,3.6,Z)];
-  var labels=[[P(2.7,0,-1.6),'UV-01'],[P(20.75,5.6,-0.8),'LÜFTUNG'],[P(35,0,16.4),'MASCHINE'],[P(4,3.7,4),'TECHNIK']];
-
+  var Y=FH+2.6, Z=10.6, H=FH+HC;
+  var steig=[P(11.4,2.2,8.85),P(11.4,2.2,9.6),P(11.4,2*FH+1.8,9.6)];
+  function ast(yf,x1){ return [P(11.4,yf+2.6,9.6),P(11.4,yf+2.6,Z),P(x1,yf+2.6,Z)]; }
+  var aeste=[ast(0,2),ast(0,22),ast(2*FH,2),ast(2*FH,22),ast(FH,2)];
+  var orig=[P(11.4,FH+1.8,8.85),P(11.4,Y,8.85),P(11.4,Y,Z),P(22,Y,Z)];
+  var umf =[P(11.4,FH+1.8,8.85),P(11.4,Y,8.85),P(11.4,Y,Z),P(15.8,Y,Z),P(15.8,FH+1.7,Z),P(19.6,FH+1.7,Z),P(19.6,Y,Z),P(22,Y,Z)];
+  var halter=[16.4,19.0];
+  var verbr=[P(2,0.05,Z),P(22,0.05,Z),P(2,FH+0.05,Z),P(22,FH+0.05,Z),P(2,2*FH+0.05,Z),P(22,2*FH+0.05,Z),P(6,FH+0.05,3.5),P(20,2*FH+0.05,3.5),P(6,0.05,3.5)];
+  var anker=[P(11.4,2.6,8.85),P(17.7,Y,Z),P(14.0,Y,Z),P(11.4,2*FH+2.2,8.8)];
+  var labels=[[P(-1.2,0.2,-0.6),'EG'],[P(-1.2,FH+0.2,-0.6),'1.OG'],[P(-1.2,2*FH+0.2,-0.6),'2.OG'],[P(14.6,0.3,9.4),'HV'],[P(17.7,FH+3.5,T+1.2),'LÜFTUNG']];
   /* ---------- Kamera ---------- */
-  var W=0,Hh=0,k=1,az0=-0.6,el=0.62,azD=0,drag=null;
+  var W=0,Hh=0,k=1,az0=-0.55,el=0.4,azD=0,drag=null;
   function groesse(){
     var r=paper.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
-    W=r.width; Hh=Math.round(W*0.6);
+    W=r.width; Hh=Math.round(W*0.7);
     cv.style.height=Hh+'px';
     cv.width=Math.round(W*dpr); cv.height=Math.round(Hh*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    k=W/47;
+    k=W/34;
   }
   var az=az0;
   function pr(q){
-    var x=q.x-L/2, y=q.y-3.2, z=q.z-T/2;
+    var x=q.x-L/2, y=q.y-CY, z=q.z-T/2;
     var ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
     var x1=x*ca - z*sa, z1=x*sa + z*ca;
     var up=y*ce + z1*se, dep=z1*ce - y*se;
     var f=60/(60+dep);
-    return {x:W*0.53 + x1*k*f, y:Hh*0.5 - up*k*f, d:dep};
+    return {x:W*0.5 + x1*k*f, y:Hh*0.5 - up*k*f, d:dep};
   }
   function sicht(n){
     var ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
@@ -2781,7 +2775,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   }
   function laenge(pts){var a=[0];for(var i=1;i<pts.length;i++){var p=pts[i-1],q=pts[i];a.push(a[i-1]+Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z));}return a;}
   function punkt(pts,cum,u){var s=u*cum[cum.length-1];for(var i=1;i<cum.length;i++){if(s<=cum[i]){var f=(s-cum[i-1])/((cum[i]-cum[i-1])||1),p=pts[i-1],q=pts[i];return P(p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f,p.z+(q.z-p.z)*f);}}return pts[pts.length-1];}
-  var cumO=laenge(orig), cumU=laenge(umf);
+  var cumO=laenge(orig), cumU=laenge(umf), cumS=laenge(steig);
   function impulse(pts,cum,t,c){
     for(var i=0;i<4;i++){
       var u=ruhig? (i+0.5)/4 : ((t*0.11)+i/4)%1, q=pr(punkt(pts,cum,u));
@@ -2821,7 +2815,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     });
     liste.sort(function(a,b){return b.d-a.d;});
     liste.forEach(function(e){
-      var o=e.o, sp=e.sp, hl=(o.m==='uv'&&aktiv===0)||(o.m==='kanal'&&aktiv===1)||(o.m==='masch'&&aktiv===3);
+      var o=e.o, sp=e.sp, hl=(o.m==='uv'&&aktiv===0)||(o.m==='kanal'&&aktiv===1)||((o.m==='uv1'||o.m==='uv2')&&aktiv===3);
       var drop=ruhig?0:(1-e.a)*14;
       ctx.save(); ctx.globalAlpha=e.a;
       ctx.beginPath(); sp.forEach(function(q,i){i?ctx.lineTo(q.x,q.y+(-drop)):ctx.moveTo(q.x,q.y-drop);});
@@ -2835,17 +2829,23 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     var aw=ein(4,t);
     if(aw>0){
       ctx.save(); ctx.globalAlpha=aw;
-      if(aktiv===0){ weg(orig,3.2,'#e5ba60',null,10); impulse(orig,cumO,t,'#fff3d6'); }
-      else if(aktiv===1){
+      // Steigleitung und Abgaenge immer leicht sichtbar
+      weg(steig,2.4,'rgba(229,186,96,0.45)'); aeste.forEach(function(a){ weg(a,1.8,'rgba(229,186,96,0.35)'); });
+      verbr.forEach(function(q){ var p=pr(q); ctx.save(); ctx.fillStyle='#e5ba60'; ctx.globalAlpha=aw*0.85; ctx.beginPath(); ctx.ellipse(p.x,p.y,4,2.2,0,0,Math.PI*2); ctx.fill(); ctx.restore(); });
+      if(aktiv===0){
+        weg(steig,3.4,'#e5ba60',null,10); aeste.forEach(function(a){ weg(a,2.6,'#e5ba60',null,8); }); weg(orig,2.6,'#e5ba60',null,8);
+        impulse(steig,cumS,t,'#fff3d6'); impulse(orig,cumO,t,'#fff3d6');
+      } else if(aktiv===1){
         weg(orig,2.2,'rgba(229,186,96,0.28)'); weg(umf,3.2,'#e5ba60',[7,4],10); impulse(umf,cumU,t,'#fff3d6');
-        warn(P(20.75,Y+1.3,Z));
+        warn(P(17.7,Y+0.9,Z));
       } else if(aktiv===2){
         weg(umf,2.4,'rgba(229,186,96,0.55)',[6,5]);
         weg(orig,2.6,'rgba(229,120,106,0.85)',null,6);
-        halter.forEach(function(x){ var a=P(x,Y,Z), b=P(x,H,Z); weg([a,b],1.6,'#e5786a'); });
-        warn(P(17,Y+1.2,Z)); warn(P(25,Y+1.2,Z));
+        halter.forEach(function(x){ weg([P(x,Y,Z),P(x,H,Z)],1.6,'#e5786a'); });
+        warn(P(16.4,Y+1.1,Z)); warn(P(19.0,Y+1.1,Z));
       } else {
-        weg(umf,3,'#e5ba60',null,8); impulse(umf,cumU,t,'#fff3d6'); ring(P(32,3.6,Z),t,'#e5ba60');
+        weg(steig,3,'#e5ba60',null,8); weg(umf,2.6,'#e5ba60',null,8); impulse(steig,cumS,t,'#fff3d6');
+        ring(P(11.4,FH+1.0,8.85),t,'#e5ba60'); ring(P(11.4,2*FH+1.0,8.85),t,'#e5ba60'); ring(P(22,FH+0.05,Z),t,'#e5ba60');
       }
       ctx.restore();
       labels.forEach(function(l){ text(l[0],l[1],'#c3ccd6',aw*0.9); });
