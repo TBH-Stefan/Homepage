@@ -1402,6 +1402,28 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   .theme-toggle{margin-left:auto;}
 }
 
+
+/* Logo bei "Ueber uns" ohne Rahmen: Streifen und Lichtschein laufen
+   weich in den Abschnittsgrund aus (Stefan, 09.12.2026). */
+.about-logo{border:0 !important;background:none !important;position:relative;isolation:isolate;}
+.about-logo::before{
+  content:"";
+  position:absolute;
+  inset:-14% -10%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 17px, rgba(255,255,255,0.05) 17px 18px),
+    radial-gradient(ellipse closest-side, rgba(60,96,134,0.55), rgba(60,96,134,0.18) 60%, transparent);
+  -webkit-mask-image:radial-gradient(ellipse closest-side, #000 35%, transparent 100%);
+  mask-image:radial-gradient(ellipse closest-side, #000 35%, transparent 100%);
+}
+[data-theme="light"] .about-logo::before{
+  background:
+    repeating-linear-gradient(135deg, transparent 0 17px, rgba(16,32,48,0.06) 17px 18px),
+    radial-gradient(ellipse closest-side, rgba(255,255,255,0.7), rgba(255,255,255,0.2) 60%, transparent);
+}
+
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
    Standard folgt der Geraeteeinstellung (prefers-color-scheme); der
    Umschalter in der Kopfzeile ueberstimmt sie und merkt sich die Wahl.
