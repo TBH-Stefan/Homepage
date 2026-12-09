@@ -1459,6 +1459,91 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   .kopf-rechts .theme-toggle{margin-right:-8px;}
 }
 
+
+/* Leiste unter dem Aufmacher: umschaltbare Reiter mit Spotlight
+   (Stefan, 09.12.2026). Das Licht wandert zum gewaehlten Reiter. */
+.spec-reiter{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 22% 120% at var(--spot) 0%, rgba(229,186,96,0.20), transparent 70%),
+    radial-gradient(ellipse 40% 90% at calc(var(--spot) + 30%) 100%, rgba(60,96,134,0.35), transparent 70%),
+    linear-gradient(180deg, rgba(16,34,52,0.6), transparent 60%),
+    var(--paper);
+  transition:--spot .5s ease;
+}
+.spec-reiter::before{
+  content:"";
+  position:absolute;
+  top:-40px;
+  left:var(--spot);
+  width:340px;
+  height:260px;
+  transform:translateX(-50%);
+  background:conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(229,186,96,0.16) 175deg, rgba(255,240,200,0.22) 180deg, rgba(229,186,96,0.16) 185deg, transparent 200deg);
+  filter:blur(6px);
+  pointer-events:none;
+  transition:left .55s cubic-bezier(.4,0,.2,1);
+}
+.spec-reiter .spec-strip{position:relative;}
+.sr-tab{
+  appearance:none;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  background:transparent;
+  border:0;
+  border-right:1px solid var(--line);
+  padding:18px clamp(20px,4vw,48px) 20px;
+  color:var(--accent);
+  position:relative;
+  transition:background-color .3s ease;
+}
+.sr-tab:last-child{border-right:none;}
+.sr-tab svg{width:28px;height:28px;display:block;}
+.sr-tab strong{display:block;color:var(--ink-soft);font-size:1.32rem;font-family:'Big Shoulders','IBM Plex Sans',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;line-height:1.05;margin:10px 0 5px;transition:color .3s ease;}
+.sr-tab span{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:0.84rem;color:var(--ink-soft);}
+.sr-tab::after{content:"";position:absolute;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+.sr-tab:hover strong,.sr-tab[aria-selected="true"] strong{color:var(--ink);}
+.sr-tab[aria-selected="true"]::after{transform:scaleX(1);}
+.sr-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;}
+.sr-panel{position:relative;padding-top:22px;padding-bottom:30px;border-top:1px solid var(--line);}
+.sr-inhalt{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr) auto;gap:10px 36px;align-items:center;animation:sr-ein .4s ease;}
+.sr-inhalt[hidden]{display:none;}
+@keyframes sr-ein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.sr-claim{margin:0;font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--accent);}
+.sr-text{margin:0;color:var(--ink-soft);font-size:0.95rem;}
+.sr-chips{grid-column:1 / 3;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none;}
+.sr-chips li{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line-strong);padding:5px 10px;background:rgba(255,255,255,0.03);}
+.sr-mehr{grid-column:3;grid-row:1 / 3;align-self:center;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap;}
+@media (max-width:860px){
+  .spec-reiter .spec-strip{grid-template-columns:repeat(3,1fr);}
+  .sr-tab{padding:14px 10px 16px;border-right:1px solid var(--line);border-bottom:none;}
+  .sr-tab span{display:none;}
+  .sr-tab strong{font-size:1.05rem;}
+  .sr-tab::after{left:10px;right:10px;}
+  .spec-reiter::before{width:200px;}
+  .sr-inhalt{grid-template-columns:1fr;}
+  .sr-chips,.sr-mehr{grid-column:auto;grid-row:auto;}
+  .sr-mehr{justify-self:start;}
+}
+[data-theme="light"] .spec-reiter{
+  background:
+    radial-gradient(ellipse 22% 120% at var(--spot) 0%, rgba(214,170,69,0.22), transparent 70%),
+    radial-gradient(ellipse 40% 90% at calc(var(--spot) + 30%) 100%, rgba(255,255,255,0.7), transparent 70%),
+    var(--paper);
+}
+[data-theme="light"] .sr-tab{color:#d6aa45;}
+[data-theme="light"] .sr-tab::after{background:#d6aa45;}
+[data-theme="light"] .sr-chips li{background:rgba(255,255,255,0.5);}
+
+/* Buttons im Aufmacher immer nebeneinander */
+.hero-actions{flex-wrap:nowrap;}
+@media (max-width:520px){
+  .hero-actions{gap:10px;}
+  .hero-actions .btn{flex:1 1 0;justify-content:center;text-align:center;padding:13px 10px;font-size:0.7rem;letter-spacing:0.04em;}
+}
+
 /* ---- Heller Modus (09.12.2026) ----------------------------------------
    Standard folgt der Geraeteeinstellung (prefers-color-scheme); der
    Umschalter in der Kopfzeile ueberstimmt sie und merkt sich die Wahl.
@@ -1640,7 +1725,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
           <button type="button" data-example="3" aria-pressed="false">Messung</button>
         </div>
         <div class="extract" aria-live="polite">
-          <div data-sheet="0"><small>Auszug aus der Planung</small><h3>Wie kommt die Energie in jedes Geschoß?</h3><p>Vom Hauptverteiler im Erdgeschoß führt die Steigleitung im Schacht zu den Unterverteilern der Obergeschoße, von dort die Trassen zu den Abgängen. Im Leistungsverzeichnis sind Verteiler, Steigleitung und Leitungswege als zusammengehörige Positionen beschrieben.</p></div>
+          <div data-sheet="0"><small>Auszug aus der Planung</small><h3>Wie kommt die Energie in jedes Geschoß?</h3><p>Von der Niederspannungshauptverteilung (NSHV) im Erdgeschoß führt die Steigleitung im Schacht zu den Unterverteilern der Obergeschoße, von dort die Trassen zu den Abgängen. Dazu kommen die PV-Anlage am Dach mit Wechselrichter und das Datennetz vom Serverschrank zu den Etagenverteilern.</p></div>
           <div data-sheet="1" hidden><small>Entscheidungsvermerk</small><h3>Kabeltrasse oder Lüftung – wer weicht aus?</h3><p>Im 1. Obergeschoß kreuzt die Kabeltrasse den Lüftungskanal. Der Kanal bleibt an seiner Position; die abgestimmte Umfahrung der Trasse unter dem Kanal ist gestrichelt dargestellt.</p></div>
           <div data-sheet="2" hidden><small>Begehungsprotokoll · Soll-Ist-Vergleich</small><h3>Liegt die Trasse am freigegebenen Ort?</h3><p>Soll: Umfahrung gemäß Änderungsplan. Feststellung bei der Begehung: Die Halter sind noch auf der alten Achse gesetzt. Offener Punkt: Lage durch die Fachfirma korrigieren lassen und beim Folgetermin kontrollieren.</p></div>
           <div data-sheet="3" hidden><small>Auszug aus dem Prüfbefund</small><h3>Welche Stromkreise wurden geprüft?</h3><p>Messstellen: Unterverteiler beider Obergeschoße und die Endstromkreise. Im Befund stehen Prüfverfahren, Messwert und fachliche Bewertung gemeinsam bei der jeweiligen Messstelle.</p></div>
@@ -1648,19 +1733,42 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       </figure>
     </div>
   </section>
-  <div class="spec-strip wrap" style="padding-left:0;padding-right:0;">
-    <div>
+  <div class="spec-reiter" style="--spot:16.6%;">
+    <div class="spec-strip wrap" role="tablist" aria-label="Schwerpunkte" style="padding-left:0;padding-right:0;">
+    <button type="button" class="sr-tab" role="tab" id="sr-tab-0" aria-controls="sr-panel" aria-selected="true" data-sr="0">
       <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="4" y="4" width="22" height="22"/><path d="M4 11h22M11 26V11"/><circle cx="18.5" cy="18.5" r="3.5"/></svg>
       <strong>Planung</strong><span>Stark- &amp; Schwachstrom, Beleuchtung, Blitzschutz</span>
-    </div>
-    <div>
+    </button>
+    <button type="button" class="sr-tab" role="tab" id="sr-tab-1" aria-controls="sr-panel" aria-selected="false" data-sr="1">
       <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M11 5H6v21h18V5h-5"/><rect x="11" y="2.5" width="8" height="4.5"/><path d="M10 16l3.5 3.5L20 13" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <strong>Begleitung</strong><span>Ausschreibung, Bauaufsicht, Abnahme</span>
-    </div>
-    <div>
+    </button>
+    <button type="button" class="sr-tab" role="tab" id="sr-tab-2" aria-controls="sr-panel" aria-selected="false" data-sr="2">
       <svg viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false"><path d="M4 24a11 11 0 1 1 22 0" stroke="currentColor" stroke-width="1.5"/><path d="M4.6 19.8l2.4-.9M15 11.8v2.6M25.4 19.8l-2.4-.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="15" y1="24" x2="21.5" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="24" r="1.7" fill="currentColor"/></svg>
       <strong>Messtechnik</strong><span>Anlagenprüfung, NA-Schutz, Netzqualität</span>
+    </button>
     </div>
+    <div class="sr-panel wrap" id="sr-panel" role="tabpanel">
+    <div class="sr-inhalt" data-sr-inhalt="0">
+      <p class="sr-claim">Durchdacht, bevor gebaut wird.</p>
+      <p class="sr-text">Elektrotechnische Fachplanung von der Vorplanung bis zur Ausführungsreife — mit ausschreibungsreifen Unterlagen, auf die jeder Installateur dieselbe Leistung anbietet.</p>
+      <ul class="sr-chips"><li>Starkstrom</li><li>Schwachstrom</li><li>Beleuchtung</li><li>Blitzschutz</li><li>Ladeinfrastruktur</li></ul>
+      <a class="sr-mehr" href="#leistungen" data-wb="0">Mehr zu Planung →</a>
+    </div>
+    <div class="sr-inhalt" data-sr-inhalt="1" hidden>
+      <p class="sr-claim">Kontrolliert, während gebaut wird.</p>
+      <p class="sr-text">Wir bleiben am Projekt, bis die Anlage abgenommen und dokumentiert ist — als Vertretung Ihrer Interessen gegenüber den ausführenden Firmen, unabhängig von jeder Ausführung.</p>
+      <ul class="sr-chips"><li>Vergabe</li><li>Baubegleitung</li><li>ÖBA</li><li>Abnahme</li></ul>
+      <a class="sr-mehr" href="#leistungen" data-wb="1">Mehr zu Begleitung →</a>
+    </div>
+    <div class="sr-inhalt" data-sr-inhalt="2" hidden>
+      <p class="sr-claim">Belegt, wenn gebaut ist.</p>
+      <p class="sr-text">Messungen und Befunde mit eigenem Gerät und nachvollziehbarem Protokoll — wer geplant hat, misst auch nach.</p>
+      <ul class="sr-chips"><li>OVE E 8101</li><li>NA-Schutz</li><li>EN 50160</li><li>Thermografie</li></ul>
+      <a class="sr-mehr" href="#leistungen" data-wb="3">Mehr zu Messtechnik →</a>
+    </div>
+    </div>
+  </div>
   </div>
 
   <section id="leistungen">
@@ -2714,7 +2822,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var cv=document.createElement('canvas');
   cv.className='desk-canvas';
   cv.setAttribute('role','img');
-  cv.setAttribute('aria-label','Dreidimensionale Ansicht eines Bürogebäudes mit Hauptverteiler, Steigleitung, Unterverteilern, Kabeltrassen und Lüftungskanal');
+  cv.setAttribute('aria-label','Dreidimensionale Ansicht eines Bürogebäudes mit Niederspannungshauptverteiler, Unterverteilern, Netzwerk, Photovoltaik auf dem Dach, Kabeltrassen und Lüftungskanal');
   paper.insertBefore(cv,paper.firstChild);
   desk.classList.add('is-3d');
   var ctx=cv.getContext('2d');
@@ -2724,7 +2832,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   /* ---------- Szene (Meter): Buerogebaeude, EG + 2 OG, explodiert ----------
      Die Geschosse stehen auseinandergezogen uebereinander, damit Verteiler,
      Steigleitung und Trassen in jedem Geschoss sichtbar bleiben. */
-  var L=24, T=14, FH=5.4, CY=6.2, HC=3.0;
+  var L=24, T=14, FH=5.4, CY=7.6, HC=3.0;
   var prims=[];
   function P(x,y,z){return {x:x,y:y,z:z};}
   function line(a,b,o){o=o||{};prims.push({t:'l',p:[a,b],c:o.c||'rgba(142,163,184,0.55)',w:o.w||1,s:o.s||0,m:o.m});}
@@ -2749,6 +2857,18 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   box(10.6,2*FH,8.5,12.2,2*FH+1.8,9.1,{fill:[74,104,136,1],st:'rgba(229,186,96,0.8)',s:3,m:'uv2'});
   box(17,FH+2.2,0,18.4,FH+3.0,T,{fill:[120,140,160,0.6],st:'rgba(200,214,228,0.65)',s:3,m:'kanal'});
 
+  // Netzwerk: Serverschrank im EG, Datensteigleitung, Verteiler je Geschoss
+  box(13.4,0,8.5,14.4,2.1,9.3,{fill:[60,96,134,1],st:'rgba(142,190,230,0.9)',s:3,m:'it'});
+  box(13.5,FH,8.6,14.2,FH+0.9,9.1,{fill:[60,96,134,1],st:'rgba(142,190,230,0.8)',s:3,m:'it'});
+  box(13.5,2*FH,8.6,14.2,2*FH+0.9,9.1,{fill:[60,96,134,1],st:'rgba(142,190,230,0.8)',s:3,m:'it'});
+  // PV auf dem Dach: Dachplatte, Modulreihen, Wechselrichter neben der NSHV
+  var RY=2*FH+HC+1.2;
+  poly([P(0,RY,0),P(L,RY,0),P(L,RY,T),P(0,RY,T)],{fill:[34,62,92,0.28],st:'rgba(200,214,228,0.4)',n:[0,1,0],s:2});
+  for(var r=0;r<4;r++){ for(var m=0;m<5;m++){
+    var x0=2+m*4.2, z0=1.6+r*3;
+    poly([P(x0,RY+0.25,z0),P(x0+3.8,RY+0.25,z0),P(x0+3.8,RY+0.9,z0+1.9),P(x0,RY+0.9,z0+1.9)],{fill:[40,74,120,0.95],st:'rgba(142,190,230,0.75)',n:[0,0.95,-0.3],s:3,m:'pv'});
+  }}
+  box(7.6,0,8.6,8.8,1.4,9.1,{fill:[74,104,136,1],st:'rgba(200,214,228,0.8)',s:3,m:'wr'});
   var Y=FH+2.6, Z=10.6, H=FH+HC;
   var steig=[P(11.4,2.2,8.85),P(11.4,2.2,9.6),P(11.4,2*FH+1.8,9.6)];
   function ast(yf,x1){ return [P(11.4,yf+2.6,9.6),P(11.4,yf+2.6,Z),P(x1,yf+2.6,Z)]; }
@@ -2757,17 +2877,22 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var umf =[P(11.4,FH+1.8,8.85),P(11.4,Y,8.85),P(11.4,Y,Z),P(15.8,Y,Z),P(15.8,FH+1.7,Z),P(19.6,FH+1.7,Z),P(19.6,Y,Z),P(22,Y,Z)];
   var halter=[16.4,19.0];
   var verbr=[P(2,0.05,Z),P(22,0.05,Z),P(2,FH+0.05,Z),P(22,FH+0.05,Z),P(2,2*FH+0.05,Z),P(22,2*FH+0.05,Z),P(6,FH+0.05,3.5),P(20,2*FH+0.05,3.5),P(6,0.05,3.5)];
+  var daten=[P(13.9,2.1,8.9),P(13.9,2.1,9.9),P(13.9,2*FH+0.9,9.9)];
+  function dast(yf,x1){ return [P(13.9,yf+2.3,9.9),P(13.9,yf+2.3,11.6),P(x1,yf+2.3,11.6)]; }
+  var daeste=[dast(0,22),dast(FH,22),dast(2*FH,22),dast(FH,3),dast(2*FH,3)];
+  var pvdc=[P(9.2,RY+0.3,6),P(9.2,RY,6),P(9.2,1.4,6),P(8.2,1.4,8.85)];
+  var pvac=[P(8.8,0.9,8.85),P(10.2,0.9,8.85)];
   var anker=[P(11.4,2.6,8.85),P(17.7,Y,Z),P(14.0,Y,Z),P(11.4,2*FH+2.2,8.8)];
-  var labels=[[P(-1.2,0.2,-0.6),'EG'],[P(-1.2,FH+0.2,-0.6),'1.OG'],[P(-1.2,2*FH+0.2,-0.6),'2.OG'],[P(14.6,0.3,9.4),'HV'],[P(17.7,FH+3.5,T+1.2),'LÜFTUNG']];
+  var labels=[[P(-1.2,0.2,-0.6),'EG'],[P(-1.2,FH+0.2,-0.6),'1.OG'],[P(-1.2,2*FH+0.2,-0.6),'2.OG'],[P(11.4,0.3,10.6),'NSHV'],[P(8.2,0.3,10.4),'WR'],[P(14.4,0.3,10.6),'SERVER'],[P(9.0,FH+0.3,10.2),'UV-1'],[P(9.0,2*FH+0.3,10.2),'UV-2'],[P(-1.2,RY+0.4,-0.6),'PV'],[P(17.7,FH+3.5,T+1.2),'LÜFTUNG']];
   /* ---------- Kamera ---------- */
   var W=0,Hh=0,k=1,az0=-0.55,el=0.4,azD=0,drag=null;
   function groesse(){
     var r=paper.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
-    W=r.width; Hh=Math.round(W*0.7);
+    W=r.width; Hh=Math.round(W*0.78);
     cv.style.height=Hh+'px';
     cv.width=Math.round(W*dpr); cv.height=Math.round(Hh*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    k=W/34;
+    k=W/37;
   }
   var az=az0;
   function pr(q){
@@ -2797,7 +2922,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   }
   function laenge(pts){var a=[0];for(var i=1;i<pts.length;i++){var p=pts[i-1],q=pts[i];a.push(a[i-1]+Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z));}return a;}
   function punkt(pts,cum,u){var s=u*cum[cum.length-1];for(var i=1;i<cum.length;i++){if(s<=cum[i]){var f=(s-cum[i-1])/((cum[i]-cum[i-1])||1),p=pts[i-1],q=pts[i];return P(p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f,p.z+(q.z-p.z)*f);}}return pts[pts.length-1];}
-  var cumO=laenge(orig), cumU=laenge(umf), cumS=laenge(steig);
+  var cumO=laenge(orig), cumU=laenge(umf), cumS=laenge(steig), cumD=laenge(daten), cumP=laenge(pvdc);
   function impulse(pts,cum,t,c){
     for(var i=0;i<4;i++){
       var u=ruhig? (i+0.5)/4 : ((t*0.11)+i/4)%1, q=pr(punkt(pts,cum,u));
@@ -2837,7 +2962,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     });
     liste.sort(function(a,b){return b.d-a.d;});
     liste.forEach(function(e){
-      var o=e.o, sp=e.sp, hl=(o.m==='uv'&&aktiv===0)||(o.m==='kanal'&&aktiv===1)||((o.m==='uv1'||o.m==='uv2')&&aktiv===3);
+      var o=e.o, sp=e.sp, hl=((o.m==='uv'||o.m==='pv'||o.m==='wr')&&aktiv===0)||(o.m==='kanal'&&aktiv===1)||((o.m==='uv1'||o.m==='uv2')&&aktiv===3);
       var drop=ruhig?0:(1-e.a)*14;
       ctx.save(); ctx.globalAlpha=e.a;
       ctx.beginPath(); sp.forEach(function(q,i){i?ctx.lineTo(q.x,q.y+(-drop)):ctx.moveTo(q.x,q.y-drop);});
@@ -2853,6 +2978,9 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       ctx.save(); ctx.globalAlpha=aw;
       // Steigleitung und Abgaenge immer leicht sichtbar
       weg(steig,2.4,'rgba(229,186,96,0.45)'); aeste.forEach(function(a){ weg(a,1.8,'rgba(229,186,96,0.35)'); });
+      weg(daten,2,'rgba(142,190,230,0.55)'); daeste.forEach(function(a){ weg(a,1.4,'rgba(142,190,230,0.4)',[4,3]); });
+      weg(pvdc,2,'rgba(229,186,96,0.5)',[2,3]); weg(pvac,2,'rgba(229,186,96,0.5)');
+      impulse(daten,cumD,t*1.3,'#bfe0ff'); impulse(pvdc,cumP,t,'#fff3d6');
       verbr.forEach(function(q){ var p=pr(q); ctx.save(); ctx.fillStyle='#e5ba60'; ctx.globalAlpha=aw*0.85; ctx.beginPath(); ctx.ellipse(p.x,p.y,4,2.2,0,0,Math.PI*2); ctx.fill(); ctx.restore(); });
       if(aktiv===0){
         weg(steig,3.4,'#e5ba60',null,10); aeste.forEach(function(a){ weg(a,2.6,'#e5ba60',null,8); }); weg(orig,2.6,'#e5ba60',null,8);
@@ -2896,6 +3024,33 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 
   // Moduswechsel von den Reitern/Pins
   new MutationObserver(function(){ aktiv=+desk.getAttribute('data-active')||0; if(ruhig) frame(performance.now()); }).observe(desk,{attributes:true,attributeFilter:['data-active']});
+})();
+</script>
+<script>
+/* Reiter-Leiste unter dem Aufmacher */
+(function(){
+  var box=document.querySelector('.spec-reiter'); if(!box) return;
+  var tabs=[].slice.call(box.querySelectorAll('.sr-tab'));
+  var inh=[].slice.call(box.querySelectorAll('[data-sr-inhalt]'));
+  function waehle(n,fokus){
+    tabs.forEach(function(t,i){ t.setAttribute('aria-selected',String(i===n)); t.tabIndex=(i===n)?0:-1; });
+    inh.forEach(function(d,i){ d.hidden=(i!==n); });
+    box.style.setProperty('--spot',(16.6+33.3*n)+'%');
+    if(fokus) tabs[n].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ waehle(i); });
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){ e.preventDefault(); waehle((i+1)%tabs.length,true); }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); waehle((i+tabs.length-1)%tabs.length,true); }
+    });
+  });
+  waehle(0);
+  [].forEach.call(box.querySelectorAll('.sr-mehr'),function(a){
+    a.addEventListener('click',function(){
+      var b=document.querySelector('[data-phase="'+a.getAttribute('data-wb')+'"]'); if(b) b.click();
+    });
+  });
 })();
 </script>
 <script>
