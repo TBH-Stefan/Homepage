@@ -11,6 +11,7 @@ für sich bearbeiten, ohne den Rest zu kennen.
 | `index.html` | **Die gesamte Website.** Eine Datei, rund 420 KB, davon der Großteil eingebettete Schriften und das Aufmacherfoto. Kein Build-Schritt. |
 | `CNAME` | `www.tbh.co.at` — die Domain für GitHub Pages |
 | `README.md` | Aufbau der Datei, Kompatibilität, Veröffentlichen, offene Punkte vor dem Livegang |
+| `assets/` | Favicon, App-Symbole und Linkvorschaubild aus dem Onlinepaket |
 | `marke/` | Logo als SVG, Visitenkarte, Druckkennwerte — alles, was zur Marke gehört, aber nicht Teil der Website ist |
 | `PROJEKT.md` | diese Übersicht |
 
@@ -33,6 +34,7 @@ sind fertig und geprüft, aber noch nicht auf der Website:
 - Aufblende beim Öffnen der Startseite
 - Datenzeilen in Impressum und Datenschutz für schmale Schirme gestapelt
 - Navigation als aufklappende Reiter
+- Logo „Gold-Weiß“: dunkle Kopfzeile, Favicon, Linkvorschau
 
 Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 
@@ -41,9 +43,9 @@ Zum Livegang: `main-tg69cv` in `main` zusammenführen und pushen.
 Jeder Bereich ist für sich bearbeitbar.
 
 ### 1. Logo und Marke
-Die Website zeigt das bisherige Zeichen. Der Umbau auf das neue Logo
-wurde am 09.12.2026 auf Wunsch zurückgenommen; das neue Monogramm liegt
-als SVG in `marke/` (flach und Metall), siehe `marke/README.md`.
+Logo aus dem Onlinepaket „Gold-Weiß“ (09.12.2026) eingebaut: Kopfzeile
+anthrazit mit dem horizontalen Logo Weiß-Gold, Monogramm in der
+Aufblende, Favicon und Linkvorschau. Details in `marke/README.md`.
 Offen: Visitenkarte und Website nennen den Namen
 unterschiedlich — die Karte sagt „Stefan Horvath, BSc" und
 „Technisches Büro für Elektrotechnik", die Website „Ing. Stefan

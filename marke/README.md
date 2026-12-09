@@ -5,24 +5,30 @@ gehören und sonst in Sitzungsordnern verloren gehen.
 
 ## Logo
 
-Das Zeichen liegt als Vektor vor (geliefert 05.12.2026):
+**Maßgeblich seit 09.12.2026: Onlinepaket „Gold-Weiß“** in `onlinepaket/`
+(SVG-Logos, Styleguide-PDF, README des Pakets). Hauptfassung *dark* =
+Weiß-Gold auf Anthrazit (#111216), Gold #D6AA45. Die *light*-Fassung
+(#111216 / #87641E) ist nur für helle Flächen gedacht.
 
-| Datei | Inhalt |
-|---|---|
-| `TBH_Monogramm_2D.svg` | flache Fassung: T und B `#252729`, H `#B88B38` — für helle Gründe, Kopfzeile, Druck |
-| `TBH_Monogramm_Metall.svg` | Metallfassung mit Verläufen (Stahl, Gold) — für dunkle Gründe, Aufblende |
+Auf der Website (`../index.html`):
 
-Beide Dateien haben dieselbe Zeichenfläche (1280 × 1000) und dieselben
-Pfade. **Auf der Website derzeit nicht verwendet:** Am 09.12.2026 wurde
-`index.html` auf Wunsch auf den Stand vor dem Logo-Umbau zurückgesetzt
-(Commit `eb762bd`, 16.09.2026). Kopfzeile und Aufblende zeigen wieder das
-bisherige Zeichen und den bisherigen Schriftzug. Der Umbau steckt in den
-Commits `f93cca8`, `b1dba92` und `aaa9895` und lässt sich von dort
-wiederholen.
+- **Kopfzeile:** `tbh-horizontal-dark.svg` 1:1 als Inline-SVG, in zwei
+  Teile geschnitten (Monogramm `logo-glyph`, Trennstrich und Schriftzug
+  `logo-sub`), die ohne Abstand aneinanderstoßen. Die Kopfzeile ist dafür
+  anthrazit (#111216). Auf schmalen Schirmen steht nur das Monogramm.
+- **Aufblende:** das Monogramm der dark-Fassung, fliegt auf das Monogramm
+  im Kopf.
+- **Favicon / Apple-Touch:** `favicon.svg` und `icon-180.png` eingebettet;
+  die Dateien liegen zusätzlich in `../assets/`.
+- **Linkvorschau:** `og:image` zeigt auf
+  `https://www.tbh.co.at/assets/social-preview-1200x630.png`.
+
+Frühere Stände: `TBH_Monogramm_2D.svg` und `TBH_Monogramm_Metall.svg`
+(05.12.2026, auf Wunsch wieder ausgebaut) und
+`TBH-Monogramm-freigestellt.png` (Pixelbild, 744 px) sind überholt.
 
 Eine frühere Fassung trug den Schreibfehler „TECHNISCHE BÜRO"
-(fehlendes S). Sie ist bewusst **nicht** abgelegt, damit sie niemand
-versehentlich verwendet.
+(fehlendes S). Sie ist bewusst **nicht** abgelegt.
 
 ## Visitenkarte
 
@@ -51,9 +57,3 @@ neu zu schreiben. Die geprüften Kennwerte der letzten Lieferung:
 | Sicherheitsabstand | vorne 5,3 mm, hinten 11,1 mm |
 | Schriften | IBM Plex Sans in Kurven, IBM Plex Mono eingebettet |
 | Farbe | RGB — die Druckerei rechnet um |
-
-## Freigestelltes Zeichen (überholt)
-
-`TBH-Monogramm-freigestellt.png` — das Zeichen aus der ersten, nur als
-Pixelbild gelieferten Logodatei, 744 × 610 px. Wird auf der Website
-nicht mehr verwendet; maßgeblich sind die SVG-Dateien oben.
