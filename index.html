@@ -1369,13 +1369,13 @@ footer.site{
   color-scheme:light;
   --ink:#111216;
   --ink-soft:#4a5654;
-  --paper:#f3f5f3;
-  --paper-raised:#ffffff;
-  --paper-sunken:#e6ebe9;
+  --paper:#e8ece7;
+  --paper-raised:#f0f2ee;
+  --paper-sunken:#dde3de;
   --line:rgba(17,32,31,0.12);
   --line-strong:rgba(17,32,31,0.24);
-  --accent:#87641e;
-  --accent-strong:#6c4f15;
+  --accent:#7a5a1a;
+  --accent-strong:#5f4512;
   --accent-ink:#ffffff;
   --accent-soft:rgba(135,100,30,0.12);
   --accent2:#4f6662;
@@ -1396,13 +1396,13 @@ footer.site{
 [data-theme="light"] header.site{
   --ink:#111216;
   --ink-soft:#4a5654;
-  --paper-raised:#eef1ef;
+  --paper-raised:#e2e7e2;
   --line:#d3dbd8;
   --line-strong:#a9b7b3;
-  --accent:#87641e;
-  --accent-strong:#6c4f15;
+  --accent:#7a5a1a;
+  --accent-strong:#5f4512;
   --accent-ink:#ffffff;
-  background:#ffffff;
+  background:#eef1ec;
   box-shadow:0 6px 24px rgba(17,32,31,0.06);
 }
 [data-theme="light"] header.site.shrunk{box-shadow:0 6px 24px rgba(17,32,31,0.12);}
@@ -1414,8 +1414,8 @@ footer.site{
    Stefans Wunsch (09.12.2026) dasselbe #D6AA45 wie auf dunklem Grund. */
 [data-theme="light"] header.site [fill="#FFFFFF"],
 [data-theme="light"] #intro [fill="#FFFFFF"]{fill:#111216;}
-[data-theme="light"] #intro{background-color:#f3f5f3;}
-[data-theme="light"] #intro.intro-flug{background-color:rgba(243,245,243,0);}
+[data-theme="light"] #intro{background-color:#e8ece7;}
+[data-theme="light"] #intro.intro-flug{background-color:rgba(232,236,231,0);}
 /* Lichter und Raster im Hellen: Petrol statt Hellgrau */
 [data-theme="light"] :where(section:not(.hero))::before{opacity:0.55;}
 [data-theme="light"] .circuit-bg::before{
@@ -1476,7 +1476,7 @@ footer.site{
   }
   d.setAttribute('data-theme',t);
   var m=document.getElementById('themeColor');
-  if(m) m.setAttribute('content', t==='light' ? '#ffffff' : '#151b1c');
+  if(m) m.setAttribute('content', t==='light' ? '#eef1ec' : '#151b1c');
 })();
 </script>
 <noscript><style>#intro{display:none !important;}</style></noscript>
@@ -2612,7 +2612,7 @@ footer.site{
   function setzen(t){
     d.setAttribute('data-theme',t);
     var m=document.getElementById('themeColor');
-    if(m) m.setAttribute('content', t==='light' ? '#ffffff' : '#151b1c');
+    if(m) m.setAttribute('content', t==='light' ? '#eef1ec' : '#151b1c');
     if(knopf) knopf.setAttribute('aria-pressed', t==='light' ? 'true' : 'false');
   }
   setzen(d.getAttribute('data-theme')||geraet());
