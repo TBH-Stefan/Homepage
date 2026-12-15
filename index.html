@@ -2549,7 +2549,9 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var colInk = '#4b6077'; /* Nulllinie */
 
   var heroCopy = document.querySelector('.hero .hero-copy');
+  var heroDesk = document.querySelector('.hero .desk');
   var zoneTop = 0, zoneH = 0, zoneMid = 0;
+  var cursorX = 0, anzeigeLinks = false; /* Messzeitpunkt "jetzt" in Geraetepixeln */
 
   function resize(){
     var rect = canvas.getBoundingClientRect();
@@ -2566,6 +2568,18 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     if(zoneTop < h*0.18) zoneTop = h*0.18;
     zoneH = h - zoneTop;
     zoneMid = zoneTop + zoneH*0.5;
+
+    /* Messpunkt dort, wo er sichtbar ist: links neben dem Planungstisch,
+       Anzeige dann links vom Cursor; sonst (Handy) weit rechts */
+    var desk = heroDesk ? heroDesk.getBoundingClientRect() : null;
+    var deskL = desk ? desk.left - rect.left : 0;
+    if(desk && desk.width > 0 && deskL > 320){
+      cursorX = Math.round((deskL - 56) * dpr);
+      anzeigeLinks = true;
+    } else {
+      cursorX = Math.round(w*0.86);
+      anzeigeLinks = false;
+    }
     return true;
   }
 
@@ -2579,7 +2593,8 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     return fNom + 0.035*Math.sin(t*0.11) + 0.015*Math.sin(t*0.37 + 1.7);
   }
 
-  function trace(color, phase, ampFrac, cycles, alpha, width){
+  /* Kurve zwischen x0 und x1 (Geraetepixel) zeichnen */
+  function trace(color, phase, ampFrac, cycles, alpha, width, x0, x1){
     ctx.strokeStyle = color;
     ctx.globalAlpha = alpha;
     ctx.lineWidth = width*dpr;
@@ -2589,13 +2604,86 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     var mid = zoneMid;
     var amp = zoneH*ampFrac;
     var step = Math.max(2*dpr, w/900);
-    for(var x=0; x<=w; x+=step){
-      var p = x/w;
-      var y = mid - Math.sin(p*Math.PI*2*cycles + phase) * amp;
-      if(x === 0){ ctx.moveTo(x,y); } else { ctx.lineTo(x,y); }
+    var first = true;
+    for(var x=x0; ; x+=step){
+      if(x > x1) x = x1;
+      var y = mid - Math.sin((x/w)*Math.PI*2*cycles + phase) * amp;
+      if(first){ ctx.moveTo(x,y); first = false; } else { ctx.lineTo(x,y); }
+      if(x >= x1) break;
     }
     ctx.stroke();
     ctx.shadowBlur = 0;
+  }
+
+  /* Laufender Messpunkt: sitzt am aktuellen Wert der Kurve, puls wie ein Abtastpunkt */
+  function marker(color, x, y, pulse){
+    var r = 4.2*dpr;
+    /* Pulsring: waechst und verblasst einmal pro Abtastzyklus */
+    ctx.globalAlpha = 0.55*(1 - pulse);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.2*dpr;
+    ctx.beginPath();
+    ctx.arc(x, y, r + pulse*13*dpr, 0, Math.PI*2);
+    ctx.stroke();
+    /* Leuchtkern */
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 16*dpr;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#f5f7fa';
+    ctx.beginPath();
+    ctx.arc(x, y, r*0.42, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  /* Anzeige der Effektivwerte, wie am Messgeraet, ca. viermal pro Sekunde aktualisiert */
+  var anzeige = { u:'230,0', i:'14,20', f:'50,00' }, anzeigeT = -1;
+  function fmt(v, n){ return v.toFixed(n).replace('.', ','); }
+  function anzeigeAktualisieren(f){
+    if(anzeigeT >= 0 && t - anzeigeT < 0.18) return;
+    anzeigeT = t;
+    anzeige.u = fmt(230.4 + 0.9*Math.sin(t*0.23) + 0.25*Math.sin(t*1.7), 1);
+    anzeige.i = fmt(14.2 + 0.6*Math.sin(t*0.31 + 0.8) + 0.12*Math.sin(t*2.3), 2);
+    anzeige.f = fmt(f, 2);
+  }
+
+  function readout(cx){
+    var fs = 11*dpr, lh = 16*dpr, pad = 8*dpr;
+    ctx.font = '500 ' + fs + "px 'IBM Plex Mono', Consolas, monospace";
+    var zeilen = [
+      ['U', anzeige.u + ' V', colU],
+      ['I', anzeige.i + ' A', colI],
+      ['f', anzeige.f + ' Hz', '#c3ccd6']
+    ];
+    var bw = 104*dpr, bh = zeilen.length*lh + pad*1.2;
+    var bx = anzeigeLinks ? cx - 14*dpr - bw : cx + 14*dpr;
+    if(bx + bw > w - 8*dpr) bx = cx - 14*dpr - bw;
+    if(bx < 8*dpr) bx = cx + 14*dpr;
+    var by = zoneTop + 6*dpr;
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = '#10202f';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = '#4b6077';
+    ctx.lineWidth = 1*dpr;
+    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+    ctx.textBaseline = 'middle';
+    for(var k=0; k<zeilen.length; k++){
+      var yy = by + pad*0.6 + lh*(k + 0.5);
+      ctx.globalAlpha = 0.95;
+      ctx.fillStyle = zeilen[k][2];
+      ctx.textAlign = 'left';
+      ctx.fillText(zeilen[k][0], bx + pad, yy);
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = '#f5f7fa';
+      ctx.textAlign = 'right';
+      ctx.fillText(zeilen[k][1], bx + bw - pad, yy);
+    }
+    ctx.textAlign = 'left';
   }
 
   function draw(){
@@ -2605,6 +2693,11 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       var f = currentF();
       /* Zyklen ueber die Bildbreite folgen der Frequenz, damit die Drift sichtbar wird */
       var cycles = (w/dpr)/260 * (f/fNom);
+      var schmal = (w/dpr) < 700;
+
+      /* Messzeitpunkt "jetzt": die Kurven laufen von rechts nach links,
+         rechts davon ist noch nichts gemessen und die Kurve nur angedeutet */
+      var cx = cursorX;
 
       /* Mittellinie als Nulllinie der Messung */
       ctx.strokeStyle = colInk;
@@ -2615,10 +2708,34 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       ctx.lineTo(w, zoneMid);
       ctx.stroke();
 
-      trace(colU, t*2.0,       0.34, cycles, 0.55, 2.2);         /* Spannung */
-      trace(colI, t*2.0 + phi, 0.23, cycles, 0.75, 1.8);        /* Strom, nacheilend */
-      ctx.globalAlpha = 1;
+      /* Messcursor: feine senkrechte Strichlinie */
+      ctx.globalAlpha = 0.35;
+      ctx.setLineDash([3*dpr, 4*dpr]);
+      ctx.beginPath();
+      ctx.moveTo(cx + 0.5, zoneTop);
+      ctx.lineTo(cx + 0.5, h);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
+      var phU = t*2.0, phI = t*2.0 + phi;
+      trace(colU, phU, 0.34, cycles, 0.55, 2.2, 0, cx);         /* Spannung */
+      trace(colI, phI, 0.23, cycles, 0.75, 1.8, 0, cx);         /* Strom, nacheilend */
+      trace(colU, phU, 0.34, cycles, 0.10, 1.4, cx, w);
+      trace(colI, phI, 0.23, cycles, 0.12, 1.2, cx, w);
+
+      /* Punkte am aktuellen Wert */
+      var winkel = (cx/w)*Math.PI*2*cycles;
+      var yU = zoneMid - Math.sin(winkel + phU)*zoneH*0.34;
+      var yI = zoneMid - Math.sin(winkel + phI)*zoneH*0.23;
+      var pulse = reduceMotion ? 0.35 : (t*0.9) % 1;
+      marker(colI, cx, yI, pulse);
+      marker(colU, cx, yU, pulse);
+
+      if(!schmal){
+        anzeigeAktualisieren(f);
+        readout(cx);
+      }
+      ctx.globalAlpha = 1;
     }
 
     if(!reduceMotion){
