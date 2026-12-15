@@ -2551,7 +2551,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var heroCopy = document.querySelector('.hero .hero-copy');
   var heroDesk = document.querySelector('.hero .desk');
   var zoneTop = 0, zoneH = 0, zoneMid = 0;
-  var cursorX = 0, anzeigeLinks = false; /* Messzeitpunkt "jetzt" in Geraetepixeln */
+  var cursorX = 0; /* Messzeitpunkt "jetzt" in Geraetepixeln */
 
   function resize(){
     var rect = canvas.getBoundingClientRect();
@@ -2570,15 +2570,13 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     zoneMid = zoneTop + zoneH*0.5;
 
     /* Messpunkt dort, wo er sichtbar ist: links neben dem Planungstisch,
-       Anzeige dann links vom Cursor; sonst (Handy) weit rechts */
+       sonst (Handy) weit rechts */
     var desk = heroDesk ? heroDesk.getBoundingClientRect() : null;
     var deskL = desk ? desk.left - rect.left : 0;
     if(desk && desk.width > 0 && deskL > 320){
       cursorX = Math.round((deskL - 56) * dpr);
-      anzeigeLinks = true;
     } else {
       cursorX = Math.round(w*0.86);
-      anzeigeLinks = false;
     }
     return true;
   }
@@ -2640,52 +2638,6 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     ctx.fill();
   }
 
-  /* Anzeige der Effektivwerte, wie am Messgeraet, ca. viermal pro Sekunde aktualisiert */
-  var anzeige = { u:'230,0', i:'14,20', f:'50,00' }, anzeigeT = -1;
-  function fmt(v, n){ return v.toFixed(n).replace('.', ','); }
-  function anzeigeAktualisieren(f){
-    if(anzeigeT >= 0 && t - anzeigeT < 0.18) return;
-    anzeigeT = t;
-    anzeige.u = fmt(230.4 + 0.9*Math.sin(t*0.23) + 0.25*Math.sin(t*1.7), 1);
-    anzeige.i = fmt(14.2 + 0.6*Math.sin(t*0.31 + 0.8) + 0.12*Math.sin(t*2.3), 2);
-    anzeige.f = fmt(f, 2);
-  }
-
-  function readout(cx){
-    var fs = 11*dpr, lh = 16*dpr, pad = 8*dpr;
-    ctx.font = '500 ' + fs + "px 'IBM Plex Mono', Consolas, monospace";
-    var zeilen = [
-      ['U', anzeige.u + ' V', colU],
-      ['I', anzeige.i + ' A', colI],
-      ['f', anzeige.f + ' Hz', '#c3ccd6']
-    ];
-    var bw = 104*dpr, bh = zeilen.length*lh + pad*1.2;
-    var bx = anzeigeLinks ? cx - 14*dpr - bw : cx + 14*dpr;
-    if(bx + bw > w - 8*dpr) bx = cx - 14*dpr - bw;
-    if(bx < 8*dpr) bx = cx + 14*dpr;
-    var by = zoneTop + 6*dpr;
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = '#10202f';
-    ctx.fillRect(bx, by, bw, bh);
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = '#4b6077';
-    ctx.lineWidth = 1*dpr;
-    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
-    ctx.textBaseline = 'middle';
-    for(var k=0; k<zeilen.length; k++){
-      var yy = by + pad*0.6 + lh*(k + 0.5);
-      ctx.globalAlpha = 0.95;
-      ctx.fillStyle = zeilen[k][2];
-      ctx.textAlign = 'left';
-      ctx.fillText(zeilen[k][0], bx + pad, yy);
-      ctx.globalAlpha = 0.85;
-      ctx.fillStyle = '#f5f7fa';
-      ctx.textAlign = 'right';
-      ctx.fillText(zeilen[k][1], bx + bw - pad, yy);
-    }
-    ctx.textAlign = 'left';
-  }
-
   function draw(){
     if(w > 0 && h > 0 && canvas.getClientRects().length > 0){
       ctx.clearRect(0,0,w,h);
@@ -2693,7 +2645,6 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       var f = currentF();
       /* Zyklen ueber die Bildbreite folgen der Frequenz, damit die Drift sichtbar wird */
       var cycles = (w/dpr)/260 * (f/fNom);
-      var schmal = (w/dpr) < 700;
 
       /* Messzeitpunkt "jetzt": die Kurven laufen von rechts nach links,
          rechts davon ist noch nichts gemessen und die Kurve nur angedeutet */
@@ -2731,10 +2682,6 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       marker(colI, cx, yI, pulse);
       marker(colU, cx, yU, pulse);
 
-      if(!schmal){
-        anzeigeAktualisieren(f);
-        readout(cx);
-      }
       ctx.globalAlpha = 1;
     }
 
