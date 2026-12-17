@@ -1888,6 +1888,66 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 .theme-toggle .ico-sonne{display:none;}
 [data-theme="dark"] .theme-toggle .ico-sonne{display:block;}
 [data-theme="dark"] .theme-toggle .ico-mond{display:none;}
+/* Projektabwicklung fuer Auftraggeber (Stefan, 17.12.2026): Ablauf in
+   fuenf Schritten als Zeitleiste mit Goldlinie, darunter Staerke,
+   Nutzen und Anfrage. Hintergrund: Balkenplan-Motiv (Terminplan). */
+#projektabwicklung{
+  background-color:var(--paper-sunken);
+  background-image:
+    radial-gradient(ellipse 45% 55% at 6% 20%, rgba(214,170,69,0.14), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 47px, rgba(200,214,228,0.05) 47px 48px),
+    linear-gradient(200deg, rgba(60,96,134,0.30) 0%, transparent 60%);
+  box-shadow:inset 0 1px 0 rgba(214,170,69,0.18);
+}
+[data-theme="light"] #projektabwicklung{
+  background-image:
+    radial-gradient(ellipse 45% 55% at 6% 20%, rgba(214,170,69,0.18), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 47px, rgba(16,32,48,0.05) 47px 48px),
+    linear-gradient(200deg, rgba(255,255,255,0.5) 0%, transparent 60%);
+}
+#projektabwicklung .section-head h2{max-width:22ch;}
+.pa-ablauf{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(14px,2vw,28px);
+  position:relative;
+}
+.pa-ablauf::before{
+  content:"";position:absolute;left:0;right:0;top:15px;height:1px;
+  background:linear-gradient(90deg,var(--accent) 0%,rgba(214,170,69,0.55) 70%,rgba(214,170,69,0.15) 100%);
+}
+.pa-ablauf li{position:relative;padding-top:44px;}
+.pa-nr{
+  position:absolute;left:0;top:0;
+  width:31px;height:31px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:0.7rem;
+  color:var(--accent);background:var(--paper-sunken);
+  border:1px solid var(--accent);
+  box-shadow:0 0 0 4px var(--paper-sunken),0 0 14px rgba(214,170,69,0.25);
+}
+.pa-ablauf h3{font-size:1.02rem;font-weight:600;margin:0 0 6px;color:var(--ink);}
+.pa-ablauf p{font-size:0.88rem;line-height:1.5;color:var(--ink-soft);margin:0;}
+.pa-unten{
+  margin-top:clamp(28px,4vw,44px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  column-gap:clamp(24px,4vw,56px);align-items:start;
+}
+.pa-staerke{margin:0;}
+.pa-liste{margin:0;grid-column:2;grid-row:1 / span 2;}
+.pa-anfrage{grid-column:1;grid-row:2;justify-self:start;margin-top:16px;}
+@media (max-width:860px){
+  .pa-ablauf{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .pa-ablauf::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto;
+    background:linear-gradient(180deg,var(--accent) 0%,rgba(214,170,69,0.55) 70%,rgba(214,170,69,0.15) 100%);}
+  .pa-ablauf li{padding-top:4px;padding-left:48px;}
+  .pa-unten{grid-template-columns:minmax(0,1fr);row-gap:16px;}
+  .pa-liste,.pa-anfrage{grid-column:1;grid-row:auto;}
+  .pa-anfrage{margin-top:0;}
+}
+/* Fuenf Begriffe in der Handy-Navigation: wo sie nicht in eine Zeile
+   passen, zwei Zeilen mittig statt seitlich abgeschnitten */
+@media (max-width:400px){ .header-inner > nav.main{flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:0;} }
 </style>
 <script>
 /* Hell/Dunkel: gespeicherte Wahl, sonst Geraeteeinstellung */
@@ -1920,6 +1980,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     </a>
     <nav class="main" id="mainNav" aria-label="Hauptnavigation">
       <a href="#leistungen"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="4" width="22" height="22"/><path d="M4 11h22M11 26V11"/><circle cx="18.5" cy="18.5" r="3.5"/></svg><span class="tab-text">Leistungen</span></a>
+      <a href="#projektabwicklung"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 7h12M8 15h14M14 23h12"/></svg><span class="tab-text">Projektabwicklung</span></a>
       <a href="#ueber-uns"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="15" cy="11" r="5"/><path d="M5.5 26c0-4.7 4.3-8 9.5-8s9.5 3.3 9.5 8" stroke-linecap="round"/></svg><span class="tab-text">Über uns</span></a>
       <a href="#referenzen"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="4" width="9.5" height="9.5"/><rect x="16.5" y="4" width="9.5" height="9.5"/><rect x="4" y="16.5" width="9.5" height="9.5"/><rect x="16.5" y="16.5" width="9.5" height="9.5"/></svg><span class="tab-text">Tätigkeitsfelder</span></a>
       <a href="#kontakt"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M26 4L3.5 13.2l8.4 3.2L26 4z" stroke-linejoin="round"/><path d="M26 4l-7.3 22-6.8-9.6L26 4z" stroke-linejoin="round"/></svg><span class="tab-text">Kontakt</span></a>
@@ -2113,6 +2174,58 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     </div>
   </section>
 
+  <section id="projektabwicklung">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Projektabwicklung — für Auftraggeber</span>
+          <h2 class="font-display">Ein Projektleiter.<br>Vom Auftrag bis zur Schlussrechnung.</h2>
+        </div>
+        <p>Für Bauherren, Betreiber und Generalunternehmer übernehmen wir die Projektleitung für das Gewerk Elektrotechnik: Termine, Kosten und Qualität in einer Hand — mit einem festen Ansprechpartner, der alle Fäden zusammenhält.</p>
+      </div>
+      <ol class="pa-ablauf">
+        <li>
+          <span class="pa-nr">01</span>
+          <h3>Auftrag &amp; Projektstart</h3>
+          <p>Leistungsumfang, Vertragsgrundlagen und Schnittstellen klären, Projektorganisation festlegen, Startbesprechung mit allen Beteiligten.</p>
+        </li>
+        <li>
+          <span class="pa-nr">02</span>
+          <h3>Termine &amp; Ressourcen</h3>
+          <p>Bauzeitplan für die Elektrotechnik, abgestimmt mit Baumeister und Haustechnik. Lieferzeiten, Montagekapazitäten und Vorleistungen im Blick.</p>
+        </li>
+        <li>
+          <span class="pa-nr">03</span>
+          <h3>Kosten &amp; Nachträge</h3>
+          <p>Budget laufend verfolgen, Mehr- und Minderleistungen früh bewerten und schriftlich vereinbaren — damit die Schlussrechnung keine Überraschung wird.</p>
+        </li>
+        <li>
+          <span class="pa-nr">04</span>
+          <h3>Koordination &amp; Bericht</h3>
+          <p>Baubesprechungen führen, Protokolle und offene Punkte nachhalten, regelmäßiger Projektbericht an den Auftraggeber.</p>
+        </li>
+        <li>
+          <span class="pa-nr">05</span>
+          <h3>Abrechnung &amp; Übergabe</h3>
+          <p>Aufmaß und Abrechnung, Inbetriebnahme, Revisionsunterlagen und Einschulung des Betreibers, Mängel bis zur Behebung verfolgen.</p>
+        </li>
+      </ol>
+      <div class="pa-unten">
+        <div class="service-strength pa-staerke">
+          <span class="strength-label">Stärke</span>
+          <p>Projektleitung aus der laufenden Praxis: Kalkulation, Aufmaß und Nachtrag kennen wir aus eigenen Projekten — darum sehen wir früh, wo ein Termin oder das Budget kippt, und handeln, bevor es teuer wird.</p>
+        </div>
+        <ul class="service-list pa-liste">
+          <li><strong>Ein Ansprechpartner</strong> — für Auftraggeber, Planer, Fachfirmen und Behörden</li>
+          <li><strong>Transparente Kosten</strong> — Soll-Ist-Vergleich und Nachtragsübersicht jederzeit aktuell</li>
+          <li><strong>Gesicherte Termine</strong> — Abhängigkeiten zu anderen Gewerken früh erkannt und abgestimmt</li>
+          <li><strong>Saubere Übergabe</strong> — vollständige Dokumentation, Prüfbefund und Gewährleistungsliste</li>
+        </ul>
+        <a class="wb-anfrage pa-anfrage" href="#kontakt" data-topic="Projektabwicklung / Projektleitung">Projektabwicklung anfragen →</a>
+      </div>
+    </div>
+  </section>
+
   <section id="ueber-uns" class="wiring-bg">
     <svg class="wiring-diagram" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <g class="wd-line">
@@ -2158,7 +2271,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       </div>
       <div class="about-grid">
         <div class="about-copy">
-          <p>Als unabhängiges technisches Büro für Elektrotechnik arbeiten wir für Bauherren und Betriebe ebenso wie für Architekten, Generalplaner und Elektrounternehmen, die Planung oder Messung zukaufen. Unser Anspruch ist eine Planung, die sich auf der Baustelle bewährt und im Betrieb verlässlich läuft — sauber dokumentiert und nachvollziehbar für alle Beteiligten.</p>
+          <p>Als unabhängiges technisches Büro für Elektrotechnik arbeiten wir für Bauherren und Betriebe ebenso wie für Architekten, Generalplaner und Elektrounternehmen, die Planung, Projektleitung oder Messung zukaufen. Unser Anspruch ist eine Planung, die sich auf der Baustelle bewährt und im Betrieb verlässlich läuft — sauber dokumentiert und nachvollziehbar für alle Beteiligten.</p>
           <p>Wir denken in Normen, planen aber für den Betrieb: Jede Anlage muss messbar funktionieren, nicht nur am Papier überzeugen. Deshalb schließt sich der Kreis erst mit dem Messgerät in der Hand — dieselben Ansprechpartner begleiten ein Projekt von der ersten Skizze bis zum Prüfbefund, und bei Bestandsanlagen auch darüber hinaus.</p>
           <p>Technik und Wirtschaftlichkeit gehören für uns zusammen: Wir verbinden die Konzession als Elektrotechniker mit einem Studium des Wirtschaftsingenieurwesens. So bewerten wir jede technische Lösung auch nach ihren Kosten über die gesamte Lebensdauer — von der Investition über Energie- und Wartungskosten bis zur Amortisation. Sie bekommen Varianten, die technisch sauber und wirtschaftlich begründet sind, und damit eine Entscheidung, die auch in zehn Jahren noch stimmt.</p>
         </div>
@@ -2317,6 +2430,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
                     <option>Ausschreibung &amp; Vergabe</option>
                     <option>Baubegleitung</option>
                     <option>Örtliche Bauaufsicht (ÖBA) &amp; Abnahme</option>
+                    <option>Projektabwicklung / Projektleitung</option>
                   </optgroup>
                   <optgroup label="Messtechnik">
                     <option>Anlagenprüfung &amp; Elektrobefund</option>

@@ -62,8 +62,10 @@ Verlaufsschleier. Fertig.
 Aufklappende Reiter in der Kopfzeile, auf allen Größen. Fertig.
 
 ### 4. Inhalte
-Leistungen, Über uns, Tätigkeitsfelder, Kontakt. Stand nach der
-Marktrecherche. Offen: nichts Bekanntes.
+Leistungen, Projektabwicklung, Über uns, Tätigkeitsfelder, Kontakt.
+Stand nach der Marktrecherche. Seit 17.12.2026 eigener Abschnitt
+„Projektabwicklung für Auftraggeber“ (Projektleitung Elektrotechnik in
+fünf Schritten, eigener Navigationspunkt, Formularoption).
 
 ### 5. Kontaktformular
 Öffnet derzeit das E-Mail-Programm des Besuchers, kein Serverversand.
