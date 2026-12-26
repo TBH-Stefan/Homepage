@@ -67,6 +67,25 @@ Stand nach der Marktrecherche. Seit 17.12.2026 eigener Abschnitt
 „Projektabwicklung für Auftraggeber“ (Projektleitung Elektrotechnik in
 fünf Schritten, eigener Navigationspunkt, Formularoption).
 
+### Bedienanimationen (26.12.2026, nach Stefans Video)
+Zehn kleine Bewegungen, im CSS und im Skript nummeriert bzw. benannt:
+
+| Nr. | Bewegung | Stelle |
+|---|---|---|
+| 1 | Schalter zieht sich in die Länge | Hell/Dunkel in der Kopfzeile |
+| 2 | Halten zum Bestätigen | „Zum Leeren halten“ im Formular |
+| 3 | Magnetischer Knopf (nur mit Maus) | Aufmacher, Kopfzeile, Absenden |
+| 4 | Gleitende Pille | Reiter am Planungstisch |
+| 5 | Platzhalter gehen in den Inhalt über | Tätigkeitsfelder |
+| 6 | Knopf wird zum Balken | „Anfrage senden“ |
+| 7 | Menü wächst aus seinem Knopf | Ansichten am 3D-Modell (•••) |
+| 8 | Suche klappt auf | Leistungen; Index entsteht aus den Seitentexten |
+| 9 | Wertblase kippt mit dem Tempo | Zoomregler am 3D-Modell |
+| 10 | Flüssigkeit steigt | Kästchen „Ich bin kein Roboter“ (statt Herz) |
+
+Bei „Bewegung reduzieren“ entfallen die Bewegungen, alle Funktionen
+bleiben. Neue Alltagswörter für die Suche: Liste `ALLTAG` im Skript.
+
 ### 5. Kontaktformular
 Öffnet derzeit das E-Mail-Programm des Besuchers, kein Serverversand.
 Die Stelle im Skript ist markiert. Kommt ein Backend dazu, muss der
