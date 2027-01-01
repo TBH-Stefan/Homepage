@@ -1952,6 +1952,164 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 /* Fuenf Begriffe in der Handy-Navigation: wo sie nicht in eine Zeile
    passen, zwei Zeilen mittig statt seitlich abgeschnitten */
 @media (max-width:400px){ .header-inner > nav.main{flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:0;} }
+
+/* ==== Bedienanimationen nach Stefans Video (26.12.2026) ====================
+   Zehn kleine Bewegungen, jede an einer Stelle mit eigener Aufgabe.
+   Farben, Schrift und Kanten bleiben die der Seite. Wer im Geraet
+   "Bewegung reduzieren" eingestellt hat, bekommt alles ohne Bewegung. */
+:root{--feder:cubic-bezier(.3,1.5,.5,1);--weich:cubic-bezier(.22,.8,.24,1);--nach:cubic-bezier(.65,0,.25,1.15);}
+.theme-toggle,.desk-tabs button,.desk-steuer button,.desk-menue button,.ws-feld button,.ws-liste button,.hc-box,#formLeeren,.btn-senden{-webkit-tap-highlight-color:transparent;}
+
+/* 1 Schalter: der Knopf zieht sich beim Umschalten in die Laenge. Die
+   vordere Kante laeuft schnell, die hintere kommt nach. */
+.theme-toggle,.kopf-rechts .theme-toggle{width:54px;height:40px;margin:0;}
+.theme-toggle:hover,.theme-toggle:focus-visible{background:transparent;border-color:transparent;}
+.tt-bahn{position:relative;display:block;width:50px;height:28px;border-radius:14px;background:var(--paper-raised);border:1px solid var(--line-strong);transition:border-color .2s ease,background-color .3s ease;}
+.theme-toggle:hover .tt-bahn,.theme-toggle:focus-visible .tt-bahn{border-color:#d6aa45;}
+.tt-knopf{position:absolute;top:2px;bottom:2px;left:2px;right:24px;border-radius:11px;background:#d6aa45;color:#10202f;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:left .15s ease-out,right .4s var(--nach);}
+[data-theme="light"] .tt-knopf{left:24px;right:2px;transition:right .15s ease-out,left .4s var(--nach);}
+.theme-toggle:active .tt-knopf{right:16px;}
+[data-theme="light"] .theme-toggle:active .tt-knopf{right:2px;left:16px;}
+.theme-toggle .tt-knopf svg{width:15px;height:15px;flex:0 0 auto;}
+/* Der Schalter zeigt den Zustand: Mond = dunkel, Sonne = hell */
+[data-theme="dark"] .theme-toggle .ico-sonne{display:none;}
+[data-theme="dark"] .theme-toggle .ico-mond{display:block;}
+[data-theme="light"] .theme-toggle .ico-sonne{display:block;}
+[data-theme="light"] .theme-toggle .ico-mond{display:none;}
+
+/* 2 Halten zum Leeren */
+.foot-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+#formLeeren{
+  appearance:none;position:relative;overflow:hidden;
+  border:1px solid rgba(229,120,106,0.45);background:rgba(229,120,106,0.08);color:#f0a398;
+  font:500 0.74rem 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;
+  min-height:44px;padding:0 16px;cursor:pointer;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+  transition:opacity .3s ease,visibility .3s,border-color .2s ease;
+}
+#formLeeren[disabled]{opacity:0;visibility:hidden;}
+#formLeeren:hover{border-color:#e5786a;}
+#formLeeren span{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+#formLeeren svg{width:14px;height:14px;}
+#formLeeren .halt-fuell{position:absolute;inset:0;background:#e5786a;color:#1d0f0d;clip-path:inset(0 100% 0 0);transition:clip-path .28s ease-out;}
+#formLeeren.haelt .halt-fuell{clip-path:inset(0 0 0 0);transition:clip-path 1.2s linear !important;}
+#formLeeren.fertig .halt-fuell{clip-path:inset(0 0 0 0);transition:none;}
+[data-theme="light"] #formLeeren{color:#9c3223;border-color:rgba(178,60,43,0.45);background:rgba(178,60,43,0.06);}
+[data-theme="light"] #formLeeren .halt-fuell{background:#b23c2b;color:#fff;}
+
+/* 3 Magnetische Knoepfe: eigene Eigenschaft translate, damit das Anheben
+   per transform beim Ueberfahren unberuehrt bleibt */
+.mag{transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,translate .55s var(--feder);}
+.mag .mag-text{display:inline-block;transition:translate .55s var(--feder);}
+.mag.zieht,.mag.zieht .mag-text{transition-duration:.15s,.15s,.15s,.15s,.15s,.14s;transition-timing-function:ease,ease,ease,ease,ease,ease-out;}
+.mag.zieht .mag-text{transition:translate .14s ease-out;}
+
+/* 4 Gleitende Pille in den Reitern des Planungstischs */
+.desk-tabs{position:relative;padding:5px;gap:2px;}
+.desk-tabs button{position:relative;z-index:1;border-bottom:0;border-radius:18px;}
+.desk-tabs.hat-pille button[aria-pressed="true"]{background:transparent;color:#10202f;font-weight:600;}
+.dt-pille{position:absolute;z-index:0;border-radius:18px;background:#e5ba60;box-shadow:0 2px 12px rgba(229,186,96,.28);pointer-events:none;}
+.dt-pille.vor{transition:right .2s ease-out,left .46s var(--nach),top .3s var(--weich),bottom .3s var(--weich);}
+.dt-pille.rueck{transition:left .2s ease-out,right .46s var(--nach),top .3s var(--weich),bottom .3s var(--weich);}
+
+/* 5 Platzhalter, die von links nach rechts in den Inhalt uebergehen */
+.ref-tile.mit-skelett{position:relative;}
+.skelett{position:absolute;inset:0 0 -2px;z-index:2;background:var(--paper);padding:26px 24px;pointer-events:none;overflow:hidden;clip-path:inset(0 0 0 0);}
+.skelett i{display:block;background:var(--line-strong);opacity:.6;height:11px;margin-top:12px;}
+.skelett i:first-child{width:44px;height:50px;margin:0 0 14px;}
+.skelett i:nth-child(2){width:55%;height:16px;}
+.skelett i:nth-child(3){width:92%;}
+.skelett i:nth-child(4){width:70%;}
+.skelett::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(200,214,228,.16),transparent);transform:translateX(-100%);}
+[data-theme="light"] .skelett::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);}
+.skelett.los{animation:sk-weg .7s cubic-bezier(.5,0,.3,1) .6s both;}
+.skelett.los::after{animation:sk-licht .6s linear both;}
+@keyframes sk-licht{to{transform:translateX(230%);}}
+@keyframes sk-weg{to{clip-path:inset(0 0 0 100%);}}
+@media print{.skelett{display:none;}}
+
+/* 6 Knopf wird zum Balken: die Flaeche liegt im ::before, so bleibt der
+   Platz im Formular waehrend der Verwandlung gleich */
+#projektanfrage .btn-senden{position:relative;isolation:isolate;justify-content:center;min-width:206px;background:none;box-shadow:none;}
+#projektanfrage .btn-senden::before{content:"";position:absolute;z-index:-1;inset:0;background:#e5ba60;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:inset .32s var(--weich),background-color .32s ease;}
+[data-theme="light"] #projektanfrage .btn-senden::before{background:#d6aa45;box-shadow:0 4px 14px rgba(16,32,48,.14);}
+#projektanfrage .btn-senden:hover::before{background:#ebc77e;}
+#projektanfrage .btn-senden::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;background:#d6aa45;transform:scaleX(0);transform-origin:left;opacity:0;}
+#projektanfrage .btn-senden .mag-text{transition:translate .55s var(--feder),opacity .2s ease;}
+#projektanfrage .btn-senden[data-state="laeuft"]{cursor:progress;transform:none;}
+#projektanfrage .btn-senden[data-state="laeuft"] .mag-text{opacity:0;}
+#projektanfrage .btn-senden[data-state="laeuft"]::before{inset:calc(50% - 3px) 0;background:var(--line-strong);box-shadow:none;}
+#projektanfrage .btn-senden[data-state="laeuft"]::after{opacity:1;transform:scaleX(1);transition:transform .62s cubic-bezier(.4,0,.3,1) .26s;}
+
+/* 7 Menue waechst aus seinem Knopf */
+.desk-menue{position:absolute;top:46px;right:10px;z-index:6;min-width:214px;padding:5px;background:#1a3044;border:1px solid rgba(200,214,228,.28);box-shadow:0 16px 36px rgba(0,0,0,.45);transform-origin:calc(100% - 15px) -8px;transform:scale(.3);opacity:0;visibility:hidden;transition:transform .16s ease-in,opacity .14s ease-in,visibility 0s .16s;}
+.desk-menue.auf{transform:none;opacity:1;visibility:visible;transition:transform .3s cubic-bezier(.2,1.25,.4,1),opacity .16s ease-out;}
+.desk-menue button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:38px;padding:0 12px;border:0;background:transparent;color:#f5f7fa;font:500 .86rem 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer;}
+.desk-menue button:hover,.desk-menue button:focus-visible{background:rgba(200,214,228,.12);outline:none;}
+.desk-menue button:focus-visible{box-shadow:inset 0 0 0 1px #e5ba60;}
+.desk-menue [role="menuitemcheckbox"]::after{content:"Aus";font:500 .68rem 'IBM Plex Mono',monospace;color:#c3ccd6;}
+.desk-menue [aria-checked="true"]::after{content:"Ein";color:#e5ba60;}
+.desk-steuer button[aria-expanded="true"]{border-color:#e5ba60;color:#e5ba60;}
+
+/* 8 Suche klappt aus dem Lupenknopf auf */
+.wb-suche{grid-column:2;grid-row:1;justify-self:end;align-self:start;position:relative;z-index:5;width:42px;height:42px;margin:-11px 0 -9px;transition:width .42s var(--weich);}
+.wb-suche.auf{width:min(100%,340px);}
+.ws-feld{display:flex;align-items:center;height:100%;border:1px solid var(--line-strong);border-radius:21px;background:var(--paper-raised);overflow:hidden;transition:border-color .2s ease;}
+.ws-feld:hover,.wb-suche.auf .ws-feld{border-color:#d6aa45;}
+.ws-feld button{flex:0 0 40px;height:40px;padding:0;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;}
+.ws-feld button:focus-visible{outline-offset:-4px;}
+.ws-feld svg{width:17px;height:17px;}
+.ws-feld input{flex:1 1 auto;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:400 1rem 'IBM Plex Sans',sans-serif;padding:0;outline:none;opacity:0;visibility:hidden;transition:opacity .2s ease;}
+.wb-suche.auf input{opacity:1;visibility:visible;transition-delay:.16s;}
+.ws-feld input::placeholder{color:var(--ink-soft);opacity:1;}
+.ws-feld input::-webkit-search-cancel-button{display:none;}
+.ws-zu{visibility:hidden;}
+.wb-suche.auf .ws-zu{visibility:visible;}
+.ws-liste{position:absolute;top:calc(100% + 8px);right:0;width:100%;max-height:330px;overflow:auto;background:var(--paper-raised);border:1px solid var(--line-strong);box-shadow:0 16px 36px rgba(0,0,0,.35);}
+.ws-liste button,.ws-liste a{display:block;width:100%;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 .92rem/1.35 'IBM Plex Sans',sans-serif;text-align:left;text-decoration:none;cursor:pointer;}
+.ws-liste button:hover,.ws-liste button:focus-visible,.ws-liste a:hover,.ws-liste a:focus-visible{background:var(--accent-soft);outline:none;}
+.ws-liste small{display:block;font-size:.78rem;font-weight:400;color:var(--ink-soft);}
+.ws-nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.gefunden{animation:ws-treffer 2.2s ease-out;}
+@keyframes ws-treffer{0%,45%{background-color:rgba(214,170,69,.32);}100%{background-color:rgba(214,170,69,0);}}
+@media (max-width:860px){.wb-suche{grid-column:1;}}
+
+/* 9 Zoomregler: die Wertblase kippt mit dem Tempo und pendelt aus */
+.desk-zoom{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(44%,230px);height:32px;z-index:3;}
+.desk-zoom input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;background:none;cursor:pointer;outline:none;}
+.desk-zoom input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#e5ba60 var(--p),rgba(200,214,228,.3) var(--p));}
+.desk-zoom input::-moz-range-track{height:3px;background:linear-gradient(90deg,#e5ba60 var(--p),rgba(200,214,228,.3) var(--p));}
+.desk-zoom input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border:0;border-radius:50%;background:#f5f7fa;box-shadow:0 1px 6px rgba(0,0,0,.5);}
+.desk-zoom input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#f5f7fa;box-shadow:0 1px 6px rgba(0,0,0,.5);}
+.desk-zoom input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #e5ba60;}
+.desk-zoom input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #e5ba60;}
+.zoom-blase{position:absolute;bottom:32px;left:calc(9px + (100% - 18px) * var(--n));margin-left:-27px;width:54px;padding:4px 0;border-radius:5px;background:#f5f7fa;color:#10202f;font:600 .74rem 'IBM Plex Mono',monospace;text-align:center;transform-origin:50% calc(100% + 6px);opacity:0;transition:opacity .2s ease;pointer-events:none;}
+.zoom-blase::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#f5f7fa;border-bottom:0;}
+.desk-zoom:hover .zoom-blase,.desk-zoom.zieht .zoom-blase,.desk-zoom input:focus-visible + .zoom-blase{opacity:1;}
+.desk-hinweis{bottom:48px;}
+@media (max-width:640px){.desk-hinweis{bottom:auto;}}
+
+/* 10 Fluessigkeit steigt im Kaestchen, solange die Pruefung laeuft */
+.hc-mark{overflow:hidden;}
+.hc-spin{display:none;}
+.hc-box[data-state="pruefe"] .hc-mark{border-color:#4fb37a;border-radius:0;}
+.hc-welle{position:absolute;left:0;top:-5px;width:200%;height:40px;transform:translateY(34px);transition:transform .35s ease-in;}
+.hc-welle svg{display:block;width:100%;height:100%;}
+.hc-box[data-state="pruefe"] .hc-welle{transform:translateY(10px);transition:transform 1s cubic-bezier(.3,.2,.5,1);}
+.hc-box[data-state="pruefe"] .hc-welle svg{animation:hc-welle .8s linear infinite;}
+.hc-box[data-state="ok"] .hc-welle{transform:translateY(-2px);transition:transform .35s ease-out;}
+.hc-ok{position:relative;z-index:1;color:#0d2417;transition-delay:.18s;}
+@keyframes hc-welle{to{transform:translateX(-50%);}}
+
+@media (prefers-reduced-motion:reduce){
+  .hc-box[data-state="pruefe"] .hc-welle svg,.gefunden{animation:none;}
+  .gefunden{outline:2px solid #d6aa45;outline-offset:4px;}
+}
+@media (max-width:520px){
+  .foot-knoepfe{width:100%;}
+  .foot-knoepfe > *{flex:1 1 200px;}
+  #formLeeren[disabled]{display:none;}
+}
 </style>
 <script>
 /* Hell/Dunkel: gespeicherte Wahl, sonst Geraeteeinstellung */
@@ -1990,11 +2148,10 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       <a href="#kontakt"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M26 4L3.5 13.2l8.4 3.2L26 4z" stroke-linejoin="round"/><path d="M26 4l-7.3 22-6.8-9.6L26 4z" stroke-linejoin="round"/></svg><span class="tab-text">Kontakt</span></a>
     </nav>
     <div class="kopf-rechts">
-    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Zwischen hellem und dunklem Modus wechseln" title="Hell / Dunkel">
-      <svg class="ico-sonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>
-      <svg class="ico-mond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <button class="theme-toggle" type="button" id="themeToggle" role="switch" aria-checked="false" aria-label="Heller Modus" title="Hell / Dunkel">
+      <span class="tt-bahn"><span class="tt-knopf"><svg class="ico-sonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg><svg class="ico-mond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></span>
     </button>
-    <a class="header-cta" href="#kontakt">Projekt anfragen</a>
+    <a class="header-cta mag" href="#kontakt"><span class="mag-text">Projekt anfragen</span></a>
     </div>
     <p class="theme-hinweis">Hell/Dunkel-Wahl wird im Browser gespeichert</p>
   </div>
@@ -2008,8 +2165,8 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
         <h1 class="font-display">Elektrotechnik,<br>die man <em class="h-akzent">messen</em> kann.</h1>
         <p>Wir planen elektrotechnische Anlagen, begleiten sie durch Ausschreibung, Bauaufsicht und Abnahme — und messen nach, ob sie halten, was die Planung verspricht.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#kontakt">Projekt besprechen</a>
-          <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
+          <a class="btn btn-primary mag" href="#kontakt"><span class="mag-text">Projekt besprechen</span></a>
+          <a class="btn btn-ghost mag" href="#leistungen"><span class="mag-text">Leistungen ansehen</span></a>
         </div>
       </div>
       <figure class="desk" data-active="0">
@@ -2077,7 +2234,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     <div class="wrap werkbank">
       <div class="wb-nav">
         <span class="eyebrow">Leistungen — Schwerpunkte</span>
-        <h2 class="font-display">Von der Skizze<br>bis zum Befund.</h2>
+        <h2 class="font-display">Von der Skizze <br>bis zum Befund.</h2>
         <p class="wb-intro">Vier Leistungen, ein Ansprechpartner — von der Vorplanung über die Bauaufsicht bis zum Prüfbefund.</p>
         <div class="wb-phases" role="group" aria-label="Leistung auswählen">
           <button type="button" data-phase="0" aria-controls="phase-0" aria-pressed="true"><span class="wb-nr">01</span><span class="wb-name">Planung</span><small>vor dem Bau</small></button>
@@ -2462,7 +2619,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
                 <button type="button" class="hc-box" id="humanBox" role="checkbox" aria-checked="false" aria-describedby="humanHint">
                   <span class="hc-mark" aria-hidden="true">
                     <svg class="hc-ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                    <span class="hc-spin"></span>
+                    <span class="hc-welle"><svg viewBox="0 0 80 40" preserveAspectRatio="none"><path fill="#4fb37a" d="M0 5Q10 0 20 5T40 5T60 5T80 5V40H0Z"/></svg></span>
                   </span>
                   <span class="hc-text" id="humanLabel">Ich bin kein Roboter</span>
                   <span class="hc-brand" aria-hidden="true">
@@ -2472,7 +2629,13 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
                 </button>
                 <p class="hc-hint" id="humanHint">Geprüft direkt in Ihrem Browser — ohne Cookies, ohne Drittanbieter.</p>
               </div>
-              <button class="btn btn-primary" type="submit">Anfrage senden</button>
+              <div class="foot-knoepfe">
+                <button class="btn btn-primary btn-senden mag" type="submit" id="formSenden"><span class="mag-text">Anfrage senden</span></button>
+                <button type="button" id="formLeeren" disabled>
+                  <span class="halt-text"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5.5 5.5l.8 11h7.4l.8-11M8.4 8.8v4.6M11.6 8.8v4.6"/></svg><b style="font-weight:inherit">Zum Leeren halten</b></span>
+                  <span class="halt-fuell" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5.5 5.5l.8 11h7.4l.8-11M8.4 8.8v4.6M11.6 8.8v4.6"/></svg><b style="font-weight:inherit">Zum Leeren halten</b></span>
+                </button>
+              </div>
             </div>
             <p class="form-note">Ihre Angaben werden ausschließlich zur Bearbeitung dieser Anfrage verwendet — siehe <a href="#datenschutz">Datenschutzerklärung</a>. Beim Absenden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht an office@tbh.co.at.</p>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -2844,7 +3007,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
      deren Pruefsumme mit drei Nullen beginnt). Fuer Menschen ein Augenblick,
      fuer Massen-Spam teuer. Kein externer Dienst, keine Cookies, keine
      Uebertragung. Dazu kommen Koederfeld und Zeitschwelle weiter unten. */
-  var bestaetigt = false, laeuft = false;
+  var bestaetigt = false, laeuft = false, lauf = 0;
   function hex(buf){ var a=new Uint8Array(buf), s=''; for(var i=0;i<a.length;i++){ s+=('0'+a[i].toString(16)).slice(-2); } return s; }
   function arbeit(fertig){
     var c = window.crypto && window.crypto.subtle, salz = String(loadedAt) + Math.random(), n = 0;
@@ -2868,9 +3031,10 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     box.setAttribute('data-state','pruefe');
     box.setAttribute('aria-busy','true');
     boxText.textContent = 'Wird geprüft …';
-    var start = Date.now();
+    var start = Date.now(), dieser = ++lauf;
     arbeit(function(){
       setTimeout(function(){
+        if(dieser !== lauf) return;   /* Formular inzwischen geleert */
         laeuft = false; bestaetigt = true;
         box.setAttribute('data-state','ok');
         box.setAttribute('aria-checked','true');
@@ -2880,7 +3044,8 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     });
   }
   function zuruecksetzen(){
-    bestaetigt = false; laeuft = false;
+    bestaetigt = false; laeuft = false; lauf++;
+    box.removeAttribute('aria-busy');
     box.removeAttribute('data-state'); box.setAttribute('aria-checked','false');
     boxText.textContent = 'Ich bin kein Roboter';
   }
@@ -2901,8 +3066,80 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     f[k].addEventListener('input', function(){ f[k].classList.remove('invalid'); });
   });
 
+  /* Absendeknopf: Knopf -> Balken -> "E-Mail erneut oeffnen". Der Balken
+     ueberbrueckt nur den kurzen Moment bis zum Mailprogramm. */
+  var senden = document.getElementById('formSenden');
+  var sendenText = senden.querySelector('.mag-text');
+  var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sendeUhr = null;
+  function sendeStand(stand){
+    clearTimeout(sendeUhr);
+    if(stand) senden.setAttribute('data-state', stand); else senden.removeAttribute('data-state');
+    if(stand !== 'laeuft') sendenText.textContent = stand === 'fertig' ? 'E-Mail öffnen ↗' : 'Anfrage senden';
+  }
+  form.addEventListener('input', function(){
+    if(senden.getAttribute('data-state')) sendeStand('');
+    leerenPruefen();
+  });
+
+  /* Halten zum Leeren: erst nach 1,2 s durchgehendem Druck wird geleert,
+     vorher Loslassen bricht ab. Geht auch mit Leertaste oder Enter. */
+  var leeren = document.getElementById('formLeeren');
+  var leerTexte = leeren.querySelectorAll('b');
+  var halteUhr = null, zeigerDa = false;
+  function hatInhalt(){
+    return ['name','firma','email','telefon','art','nachricht'].some(function(k){ return f[k].value.trim() !== ''; });
+  }
+  function leerenPruefen(){ if(!leeren.classList.contains('fertig')) leeren.disabled = !hatInhalt(); }
+  function leerText(t){ leerTexte[0].textContent = t; leerTexte[1].textContent = t; }
+  function halten(){
+    if(halteUhr || leeren.classList.contains('fertig')) return;
+    leeren.classList.add('haelt');
+    halteUhr = setTimeout(geleert, 1200);
+  }
+  function loslassen(hinweis){
+    if(!halteUhr) return;
+    clearTimeout(halteUhr); halteUhr = null;
+    leeren.classList.remove('haelt');
+    if(hinweis){ status.className = 'form-status'; status.textContent = 'Zum Leeren den Knopf gedrückt halten.'; }
+  }
+  function geleert(){
+    clearTimeout(halteUhr); halteUhr = null;
+    form.reset(); zuruecksetzen(); sendeStand('');
+    box.classList.remove('invalid');
+    ['name','email','telefon','nachricht'].forEach(function(k){ f[k].classList.remove('invalid'); });
+    leeren.classList.remove('haelt'); leeren.classList.add('fertig');
+    leerText('Geleert ✓');
+    status.className = 'form-status ok'; status.textContent = 'Alle Eingaben wurden geleert.';
+    setTimeout(function(){
+      var fokus = document.activeElement === leeren;
+      leeren.classList.remove('fertig'); leerenPruefen();
+      if(fokus && leeren.disabled) f.name.focus({preventScroll:true});
+      setTimeout(function(){ leerText('Zum Leeren halten'); }, 320);
+    }, 1300);
+  }
+  leeren.addEventListener('pointerdown', function(e){ if(e.button) return; zeigerDa = true; halten(); });
+  leeren.addEventListener('pointerup', function(){ loslassen(true); });
+  ['pointerleave','pointercancel','blur'].forEach(function(n){ leeren.addEventListener(n, function(){ loslassen(false); }); });
+  leeren.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  leeren.addEventListener('keydown', function(e){
+    if(e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault(); if(!e.repeat) halten();
+  });
+  leeren.addEventListener('keyup', function(e){
+    if(e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault(); loslassen(true);
+  });
+  /* Vorleseprogramme loesen nur einen Klick ohne Zeiger und Taste aus */
+  leeren.addEventListener('click', function(e){ if(e.detail === 0 && !zeigerDa) geleert(); zeigerDa = false; });
+  /* Vorbelegung durch "... anfragen" und durch den Browser */
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-topic]')) setTimeout(leerenPruefen, 0); });
+  window.addEventListener('pageshow', leerenPruefen);
+  leerenPruefen();
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(senden.getAttribute('data-state') === 'laeuft') return;
     status.className = 'form-status';
     status.textContent = '';
 
@@ -2935,6 +3172,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
       status.textContent = 'Danke, Ihre Anfrage wurde übernommen.';
       form.reset();
       zuruecksetzen();
+      leerenPruefen();
       return;
     }
 
@@ -2951,14 +3189,20 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
 
     /* Ohne Server: die Anfrage wird im Mailprogramm des Absenders geoeffnet.
        Fuer serverseitigen Versand hier stattdessen ein fetch() auf den Endpunkt setzen. */
-    var link = document.createElement('a');
-    link.href = 'mailto:office@tbh.co.at?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.body.appendChild(link);
-    link.click();
-    link.parentNode.removeChild(link);
-
-    status.className = 'form-status ok';
-    status.textContent = 'Ihr E-Mail-Programm wurde geöffnet — bitte dort noch auf Senden klicken.';
+    function oeffnen(){
+      var link = document.createElement('a');
+      link.href = 'mailto:office@tbh.co.at?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      sendeStand('fertig');
+      status.className = 'form-status ok';
+      status.textContent = 'Ihr E-Mail-Programm wurde geöffnet — bitte dort noch auf Senden klicken.';
+    }
+    if(ruhig || senden.getAttribute('data-state') === 'fertig'){ oeffnen(); return; }
+    sendeStand('laeuft');
+    status.textContent = 'E-Mail wird vorbereitet …';
+    sendeUhr = setTimeout(oeffnen, 920);
   });
 })();
 </script>
@@ -3225,12 +3469,28 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var desk=document.querySelector('.desk');
   if(desk){
     var ctrl=desk.querySelectorAll('[data-example]');
+    /* Gleitende Pille: die vordere Kante laeuft voraus, die hintere folgt */
+    var reiter=desk.querySelector('.desk-tabs'), pille=document.createElement('span'), pilleX=0;
+    pille.className='dt-pille'; pille.setAttribute('aria-hidden','true');
+    reiter.appendChild(pille); reiter.classList.add('hat-pille');
+    var pilleSetzen=function(gleiten){
+      var b=reiter.querySelector('[aria-pressed="true"]'); if(!b || !b.offsetWidth) return;
+      pille.className='dt-pille'+(gleiten?(b.offsetLeft>=pilleX?' vor':' rueck'):'');
+      pilleX=b.offsetLeft;
+      pille.style.left=b.offsetLeft+'px'; pille.style.top=b.offsetTop+'px';
+      pille.style.right=(reiter.clientWidth-b.offsetLeft-b.offsetWidth)+'px';
+      pille.style.bottom=(reiter.clientHeight-b.offsetTop-b.offsetHeight)+'px';
+    };
+    pilleSetzen(false);
+    window.addEventListener('resize',function(){ pilleSetzen(false); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pilleSetzen(false); });
     Array.prototype.forEach.call(ctrl,function(c){
       c.addEventListener('click',function(){
         var a=c.getAttribute('data-example');
         desk.setAttribute('data-active',a);
         Array.prototype.forEach.call(ctrl,function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-example')===a)); });
         Array.prototype.forEach.call(desk.querySelectorAll('[data-sheet]'),function(sh){ sh.hidden = sh.getAttribute('data-sheet')!==a; });
+        pilleSetzen(true);
       });
     });
   }
@@ -3392,7 +3652,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   var anker=[P(11.4,2.6,8.85),P(17.7,Y,Z),P(14.0,Y,Z),P(11.4,2*FH+2.2,8.8)];
   var labels=[[P(-1.2,0.2,-0.6),'EG'],[P(-1.2,FH+0.2,-0.6),'1.OG'],[P(-1.2,2*FH+0.2,-0.6),'2.OG'],[P(11.4,0.3,10.6),'NSHV'],[P(8.2,0.3,10.4),'WR'],[P(14.4,0.3,10.6),'SERVER'],[P(9.0,FH+0.3,10.2),'UV-1'],[P(9.0,2*FH+0.3,10.2),'UV-2'],[P(-1.2,RY+0.4,-0.6),'PV'],[P(17.7,FH+3.5,T+1.2),'LÜFTUNG']];
   /* ---------- Kamera ---------- */
-  var W=0,Hh=0,k=1,k0=1,zoom=1,az0=-0.55,el0=0.4,el=0.4,drag=null,ruheSeit=-1e9,letzt=0;
+  var W=0,Hh=0,k=1,k0=1,zoom=1,az0=-0.55,el0=0.4,el=0.4,drag=null,ziel=null,ruheSeit=-1e9,letzt=0;
   function groesse(){
     var r=paper.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
     W=r.width; Hh=Math.round(W*0.78);
@@ -3457,6 +3717,12 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
   function frame(now){
     var t=(now-t0)/1000;
     var dt=Math.min(0.05,(now-(letzt||now))/1000); letzt=now;
+    if(ziel){
+      var zf=1-Math.exp(-dt*6);
+      az+=(ziel.az-az)*zf; el+=(ziel.el-el)*zf; zoom+=(ziel.zoom-zoom)*zf; ruheSeit=now;
+      if(Math.abs(ziel.az-az)+Math.abs(ziel.el-el)+Math.abs(ziel.zoom-zoom)<0.004){ az=ziel.az; el=ziel.el; zoom=ziel.zoom; ziel=null; }
+      reglerZeigen();
+    }
     if(!drag && !ruhig && auto && (now-ruheSeit)>2500) az += dt*0.12;
     k=k0*zoom;
     ctx.clearRect(0,0,W,Hh);
@@ -3508,7 +3774,9 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
         ring(P(11.4,FH+1.0,8.85),t,'#e5ba60'); ring(P(11.4,2*FH+1.0,8.85),t,'#e5ba60'); ring(P(22,FH+0.05,Z),t,'#e5ba60');
       }
       ctx.restore();
-      labels.forEach(function(l){ text(l[0],l[1],'#c3ccd6',aw*0.9); });
+      /* von oben liegen die Beschriftungen uebereinander, dort ausblenden */
+      var la=Math.max(0,Math.min(1,(1.25-el)/0.25));
+      if(la>0) labels.forEach(function(l){ text(l[0],l[1],'#c3ccd6',aw*0.9*la); });
     }
     // Pins mitfuehren
     pins.forEach(function(b,i){ var q=pr(anker[i]); b.style.left=q.x+'px'; b.style.top=q.y+'px'; b.style.opacity=aw; });
@@ -3565,27 +3833,91 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
      automatisches Drehen, das nach 2,5 s ohne Eingriff wieder einsetzt. */
   var auto=true;
   function begrenze(){ el=Math.max(-0.45,Math.min(1.5,el)); zoom=Math.max(0.6,Math.min(2.2,zoom)); }
-  function neu(){ ruheSeit=performance.now(); if(ruhig) frame(performance.now()); }
+  function neu(){ ruheSeit=performance.now(); reglerZeigen(); if(ruhig) frame(performance.now()); }
   cv.tabIndex=0;
-  cv.addEventListener('pointerdown',function(e){ drag={x:e.clientX,y:e.clientY,a:az,e:el}; cv.setPointerCapture(e.pointerId); neu(); hinweis.classList.add('weg'); });
+  cv.addEventListener('pointerdown',function(e){ ziel=null; drag={x:e.clientX,y:e.clientY,a:az,e:el}; cv.setPointerCapture(e.pointerId); neu(); hinweis.classList.add('weg'); });
   cv.addEventListener('pointermove',function(e){ if(!drag) return; az=drag.a+(e.clientX-drag.x)/W*3.4; el=drag.e+(e.clientY-drag.y)/Hh*2.4; begrenze(); neu(); });
   function los(){ drag=null; neu(); }
   cv.addEventListener('pointerup',los); cv.addEventListener('pointercancel',los);
   cv.addEventListener('keydown',function(e){
     var m={ArrowLeft:[-0.15,0],ArrowRight:[0.15,0],ArrowUp:[0,-0.1],ArrowDown:[0,0.1]}[e.key];
-    if(m){ e.preventDefault(); az+=m[0]; el+=m[1]; begrenze(); neu(); }
-    if(e.key==='+'){ zoom*=1.15; begrenze(); neu(); } if(e.key==='-'){ zoom/=1.15; begrenze(); neu(); }
+    if(m){ e.preventDefault(); ziel=null; az+=m[0]; el+=m[1]; begrenze(); neu(); }
+    if(e.key==='+'){ ziel=null; zoom*=1.15; begrenze(); neu(); } if(e.key==='-'){ ziel=null; zoom/=1.15; begrenze(); neu(); }
   });
-  cv.addEventListener('wheel',function(e){ if(!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom*=e.deltaY<0?1.08:1/1.08; begrenze(); neu(); },{passive:false});
-  // Bedienleiste
+  cv.addEventListener('wheel',function(e){ if(!e.ctrlKey && !e.metaKey) return; e.preventDefault(); ziel=null; zoom*=e.deltaY<0?1.08:1/1.08; begrenze(); neu(); },{passive:false});
+  // Bedienleiste: Menue mit Ansichten, waechst aus dem Drei-Punkte-Knopf
   var leiste=document.createElement('div'); leiste.className='desk-steuer';
-  function knopf(txt,label,fn){ var b=document.createElement('button'); b.type='button'; b.innerHTML=txt; b.setAttribute('aria-label',label); b.title=label; b.addEventListener('click',function(){ fn(b); neu(); }); leiste.appendChild(b); return b; }
-  knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M9 6.5v5M6.5 9h5" stroke-linecap="round"/></svg>','Vergrößern',function(){ zoom*=1.2; begrenze(); });
-  knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5" stroke-linecap="round"/></svg>','Verkleinern',function(){ zoom/=1.2; begrenze(); });
-  knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3v3.5h3.5"/></svg>','Ansicht zurücksetzen',function(){ az=az0; el=el0; zoom=1; });
-  var autoKnopf=knopf('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 5.5v9l7-4.5z"/></svg>','Automatisch drehen ein/aus',function(b){ auto=!auto; b.setAttribute('aria-pressed',String(auto)); });
-  autoKnopf.setAttribute('aria-pressed','true');
-  paper.appendChild(leiste);
+  leiste.innerHTML='<button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="deskMenue" aria-label="Ansicht wählen" title="Ansicht wählen"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="16" cy="10" r="1.7"/></svg></button>';
+  var menueKnopf=leiste.firstChild, menue=document.createElement('div');
+  menue.className='desk-menue'; menue.id='deskMenue'; menue.setAttribute('role','menu'); menue.setAttribute('aria-label','Ansicht');
+  var punkte=[];
+  function menuePunkt(txt,rolle,fn){
+    var b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.textContent=txt; b.setAttribute('role',rolle);
+    b.addEventListener('click',function(){ fn(b); neu(); if(rolle==='menuitem') menueZu(true); });
+    menue.appendChild(b); punkte.push(b); return b;
+  }
+  function autoSetzen(an){ auto=an; autoPunkt.setAttribute('aria-checked',String(an)); }
+  function fahre(a,e,z){
+    /* auf dem kuerzeren Weg drehen */
+    a+=Math.round((az-a)/(2*Math.PI))*2*Math.PI;
+    if(ruhig){ az=a; el=e; zoom=z; } else ziel={az:a,el:e,zoom:z};
+  }
+  menuePunkt('Dach von oben','menuitem',function(){ autoSetzen(false); fahre(0,1.5,1); });
+  menuePunkt('Ansicht von vorne','menuitem',function(){ autoSetzen(false); fahre(0,0.04,1); });
+  menuePunkt('Zurücksetzen','menuitem',function(){ autoSetzen(true); fahre(az0,el0,1); });
+  var autoPunkt=menuePunkt('Automatisch drehen','menuitemcheckbox',function(){ autoSetzen(!auto); if(auto) ruheSeit=-1e9; });
+  autoSetzen(true);
+  if(ruhig) autoPunkt.style.display='none', punkte.pop();
+  function menueAuf(fokus){ menue.classList.add('auf'); menueKnopf.setAttribute('aria-expanded','true'); hinweis.classList.add('weg'); if(fokus) punkte[0].focus(); }
+  function menueZu(fokus){ if(!menue.classList.contains('auf')) return; menue.classList.remove('auf'); menueKnopf.setAttribute('aria-expanded','false'); if(fokus) menueKnopf.focus({preventScroll:true}); }
+  menueKnopf.addEventListener('click',function(e){ if(menue.classList.contains('auf')) menueZu(); else menueAuf(e.detail===0); });
+  menueKnopf.addEventListener('keydown',function(e){ if(e.key==='ArrowDown'){ e.preventDefault(); menueAuf(true); } if(e.key==='Escape') menueZu(); });
+  menue.addEventListener('keydown',function(e){
+    var i=punkte.indexOf(document.activeElement), n=punkte.length;
+    var wohin={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
+    if(wohin!==undefined){ e.preventDefault(); punkte[wohin].focus(); }
+    if(e.key==='Escape'){ e.preventDefault(); menueZu(true); }
+    if(e.key==='Tab') menueZu();
+  });
+  document.addEventListener('pointerdown',function(e){ if(!menue.contains(e.target) && !leiste.contains(e.target)) menueZu(); });
+  paper.appendChild(leiste); paper.appendChild(menue);
+
+  // Zoomregler: die Wertblase kippt gegen die Bewegung und pendelt aus
+  var regler=document.createElement('div'); regler.className='desk-zoom';
+  regler.innerHTML='<input type="range" min="60" max="220" step="1" value="100" aria-label="Zoom"><span class="zoom-blase" aria-hidden="true">100 %</span>';
+  var schieber=regler.firstChild, blase=regler.lastChild;
+  var kipp=0, kippV=0, tempo=0, kippAlt=0, kippId=0, zoomAlt=0, zoomZeit=0;
+  function reglerZeigen(){
+    var p=Math.round(zoom*100), n=(p-60)/160;
+    if(+schieber.value!==p) schieber.value=p;
+    schieber.setAttribute('aria-valuetext',p+' Prozent');
+    regler.style.setProperty('--n',n);
+    regler.style.setProperty('--p','calc(9px + (100% - 18px) * '+n+')');
+    blase.textContent=p+' %';
+  }
+  function kippen(now){
+    var dt=Math.min(0.032,(now-kippAlt)/1000); kippAlt=now;
+    tempo*=Math.exp(-dt*14);
+    var soll=Math.max(-32,Math.min(32,-tempo*0.055));
+    kippV+=((soll-kipp)*260-kippV*13)*dt; kipp+=kippV*dt;
+    blase.style.transform='rotate('+kipp.toFixed(2)+'deg)';
+    if(Math.abs(kipp)+Math.abs(kippV)*0.05+Math.abs(tempo)*0.01>0.1) kippId=requestAnimationFrame(kippen);
+    else { kippId=0; kipp=kippV=tempo=0; blase.style.transform=''; }
+  }
+  schieber.addEventListener('input',function(){
+    var now=performance.now(), v=+schieber.value;
+    if(!ruhig){
+      var px=(v-zoomAlt)/160*schieber.clientWidth;
+      tempo=tempo*0.4+0.6*px/Math.max(0.008,Math.min(0.1,(now-zoomZeit)/1000));
+      if(!kippId){ kippAlt=now; kippId=requestAnimationFrame(kippen); }
+    }
+    zoomAlt=v; zoomZeit=now; ziel=null; zoom=v/100; begrenze(); neu();
+  });
+  function reglerStart(){ zoomAlt=+schieber.value; zoomZeit=performance.now(); }
+  schieber.addEventListener('pointerdown',function(){ reglerStart(); regler.classList.add('zieht'); hinweis.classList.add('weg'); });
+  schieber.addEventListener('keydown',reglerStart);
+  ['pointerup','pointercancel','blur'].forEach(function(n){ schieber.addEventListener(n,function(){ regler.classList.remove('zieht'); }); });
+  paper.appendChild(regler); reglerZeigen();
   var hinweis=document.createElement('div'); hinweis.className='desk-hinweis'; hinweis.textContent='Ziehen zum Drehen · alle Richtungen'; paper.appendChild(hinweis);
 
   // Moduswechsel von den Reitern/Pins
@@ -3670,7 +4002,7 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     d.setAttribute('data-theme',t);
     var m=document.getElementById('themeColor');
     if(m) m.setAttribute('content', t==='light' ? '#ecf0f4' : '#10202f');
-    if(knopf) knopf.setAttribute('aria-pressed', t==='light' ? 'true' : 'false');
+    if(knopf) knopf.setAttribute('aria-checked', t==='light' ? 'true' : 'false');
   }
   setzen(d.getAttribute('data-theme')||geraet());
   if(knopf) knopf.addEventListener('click',function(){
@@ -3685,6 +4017,175 @@ nav.main a.aktiv{background:transparent;border-color:transparent;color:var(--ink
     var folgen=function(){ var g=gespeichert(); if(g!=='light' && g!=='dark') setzen(geraet()); };
     if(mq.addEventListener) mq.addEventListener('change',folgen); else if(mq.addListener) mq.addListener(folgen);
   }
+})();
+</script>
+<script>
+/* Magnetische Knoepfe: in der Naehe des Mauszeigers ziehen sie ein Stueck
+   mit, die Schrift etwas weiter als die Flaeche. Nur mit Maus, nicht bei
+   "Bewegung reduzieren". */
+(function(){
+  if(!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ZONE=30, knoepfe=[].slice.call(document.querySelectorAll('.mag'));
+  var gezogen=null, x=0, y=0, wartet=false;
+  function los(k){
+    k.classList.remove('zieht'); k.style.translate='';
+    var t=k.querySelector('.mag-text'); if(t) t.style.translate='';
+    k._v=null;
+  }
+  function rechne(){
+    wartet=false;
+    var best=null, nah=ZONE, r0=null;
+    knoepfe.forEach(function(k){
+      if(!k.offsetWidth || k.getAttribute('data-state')==='laeuft') return;
+      var r=k.getBoundingClientRect(), v=k._v||[0,0];
+      var l=r.left-v[0], o=r.top-v[1];
+      var ax=Math.max(l-x,0,x-l-r.width), ay=Math.max(o-y,0,y-o-r.height), d=Math.sqrt(ax*ax+ay*ay);
+      if(d<nah || (d===0 && !best)){ nah=d; best=k; r0=[l+r.width/2,o+r.height/2]; }
+    });
+    if(gezogen && gezogen!==best) los(gezogen);
+    gezogen=best;
+    if(!best) return;
+    var staerke=1-nah/ZONE*0.5;
+    var dx=Math.max(-14,Math.min(14,(x-r0[0])*0.16))*staerke, dy=Math.max(-9,Math.min(9,(y-r0[1])*0.28))*staerke;
+    best._v=[dx,dy];
+    best.classList.add('zieht');
+    best.style.translate=dx.toFixed(1)+'px '+dy.toFixed(1)+'px';
+    var t=best.querySelector('.mag-text'); if(t) t.style.translate=(dx*0.45).toFixed(1)+'px '+(dy*0.45).toFixed(1)+'px';
+  }
+  document.addEventListener('pointermove',function(e){
+    x=e.clientX; y=e.clientY;
+    if(!wartet){ wartet=true; requestAnimationFrame(rechne); }
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',function(){ if(gezogen){ los(gezogen); gezogen=null; } });
+})();
+</script>
+<script>
+/* Taetigkeitsfelder: Platzhalter, die beim ersten Hinscrollen von links
+   nach rechts in den Inhalt uebergehen. Der Inhalt liegt immer darunter;
+   ohne Skript oder mit "Bewegung reduzieren" gibt es keine Platzhalter. */
+(function(){
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var kacheln=[].slice.call(document.querySelectorAll('#referenzen .ref-tile'));
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var s=e.target.querySelector('.skelett'); if(!s) return;
+      s.addEventListener('animationend',function(ev){
+        if(ev.animationName==='sk-weg' && s.parentNode) s.parentNode.removeChild(s);
+      });
+      s.classList.add('los');
+    });
+  },{threshold:0.25});
+  kacheln.forEach(function(k){
+    var s=document.createElement('div'); s.className='skelett'; s.setAttribute('aria-hidden','true');
+    s.innerHTML='<i></i><i></i><i></i><i></i>';
+    k.classList.add('mit-skelett'); k.appendChild(s); io.observe(k);
+  });
+})();
+</script>
+<script>
+/* Suche ueber Leistungen, Projektabwicklung und Taetigkeitsfelder. Der
+   Index entsteht aus den Texten der Seite, es gibt nichts nachzupflegen.
+   Nur die Alltagswoerter unten sind von Hand ergaenzt. */
+(function(){
+  var nav=document.querySelector('.wb-nav'); if(!nav) return;
+  var ALLTAG={
+    'Ladeinfrastruktur':'wallbox ladestation e-auto elektroauto tanken',
+    'Anlagenprüfung':'e-befund elektrobefund e-check fi überprüfung',
+    'NA-Schutz':'photovoltaik pv solaranlage einspeisung',
+    'Blitz- & Überspannungsschutz':'blitzableiter',
+    'Informations- & Sicherheitstechnik':'lan wlan alarmanlage',
+    'Thermografie':'wärmebild wärmebildkamera'
+  };
+  var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var index=[];
+  function text(el){ return (el.textContent||'').replace(/\s+/g,' ').trim(); }
+  function klein(s){ return s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss'); }
+  function dazu(titel,ort,alles,geh){ index.push({t:titel,o:ort,s:klein(titel+' '+ort+' '+alles+' '+(ALLTAG[titel]||'')),geh:geh}); }
+  function zeige(el,block){
+    el.classList.remove('gefunden'); void el.offsetWidth; el.classList.add('gefunden');
+    setTimeout(function(){ el.classList.remove('gefunden'); },2300);
+    if(block) el.scrollIntoView({block:block,behavior:red?'auto':'smooth'});
+  }
+  [].forEach.call(document.querySelectorAll('.wb-phases [data-phase]'),function(b){
+    var karte=document.getElementById(b.getAttribute('aria-controls')); if(!karte) return;
+    var name=text(b.querySelector('.wb-name'));
+    dazu(name,'Leistung',text(karte.querySelector('h3')),function(){ b.click(); zeige(karte.querySelector('h3')); });
+    [].forEach.call(karte.querySelectorAll('.service-list li'),function(li){
+      dazu(text(li.querySelector('strong')),name,text(li),function(){
+        b.click();
+        var u=karte.querySelector('.wb-umfang');
+        if(u && u.offsetWidth && u.getAttribute('aria-expanded')==='false') u.click();
+        zeige(li);
+        /* erst nachsehen, wenn die Karte steht: am Handy liegt der Punkt
+           oft unter dem Bildrand */
+        setTimeout(function(){
+          var r=li.getBoundingClientRect();
+          if(r.bottom>innerHeight-10 || r.top<150) window.scrollBy({top:r.top-innerHeight*0.45,behavior:red?'auto':'smooth'});
+        },red?60:650);
+      });
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.pa-ablauf li'),function(li){
+    dazu(text(li.querySelector('h3')),'Projektabwicklung',text(li),function(){ zeige(li,'center'); });
+  });
+  [].forEach.call(document.querySelectorAll('.pa-liste li'),function(li){
+    dazu(text(li.querySelector('strong')),'Projektabwicklung',text(li),function(){ zeige(li,'center'); });
+  });
+  [].forEach.call(document.querySelectorAll('#referenzen .ref-tile'),function(k){
+    dazu(text(k.querySelector('h3')),'Tätigkeitsfeld',text(k.querySelector('p')),function(){ zeige(k,'center'); });
+  });
+
+  var box=document.createElement('div'); box.className='wb-suche'; box.setAttribute('role','search');
+  box.innerHTML='<div class="ws-feld"><button type="button" class="ws-auf" aria-expanded="false" aria-label="Leistung suchen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.4"/><path d="M12.8 12.8l4 4"/></svg></button>'+
+    '<input type="search" placeholder="Leistung suchen" aria-label="Leistung suchen" autocomplete="off" enterkeyhint="search">'+
+    '<button type="button" class="ws-zu" aria-label="Suche schließen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>'+
+    '<div class="ws-liste" hidden></div><span class="ws-nur-vorlesen" role="status" aria-live="polite"></span>';
+  nav.insertBefore(box,nav.querySelector('h2'));
+  var feld=box.querySelector('input'), liste=box.querySelector('.ws-liste'), auf=box.querySelector('.ws-auf'), zu=box.querySelector('.ws-zu'), ansage=box.querySelector('[role="status"]');
+  function oeffnen(){ box.classList.add('auf'); auf.setAttribute('aria-expanded','true'); feld.focus(); }
+  function schliessen(fokus){
+    box.classList.remove('auf'); auf.setAttribute('aria-expanded','false'); feld.value=''; suche();
+    if(fokus) auf.focus();
+  }
+  function suche(){
+    var w=klein(feld.value.trim()).split(/\s+/).filter(Boolean);
+    liste.textContent=''; ansage.textContent='';
+    if(!w.length || (w.length===1 && w[0].length<2)){ liste.hidden=true; return; }
+    var treffer=index.map(function(e){
+      if(!w.every(function(x){ return e.s.indexOf(x)>=0; })) return null;
+      return {e:e,p:klein(e.t).indexOf(w[0])===0?0:klein(e.t).indexOf(w[0])>0?1:2};
+    }).filter(Boolean).sort(function(a,b){ return a.p-b.p; }).slice(0,6);
+    treffer.forEach(function(t){
+      var b=document.createElement('button'); b.type='button'; b.textContent=t.e.t;
+      var o=document.createElement('small'); o.textContent=t.e.o; b.appendChild(o);
+      b.addEventListener('click',function(){ schliessen(); t.e.geh(); });
+      liste.appendChild(b);
+    });
+    if(!treffer.length){
+      var a=document.createElement('a'); a.href='#kontakt'; a.textContent='Nichts gefunden. Fragen Sie uns direkt →';
+      a.addEventListener('click',function(){ schliessen(); });
+      liste.appendChild(a);
+    }
+    ansage.textContent=treffer.length===1?'1 Treffer':treffer.length+' Treffer';
+    liste.hidden=false;
+  }
+  auf.addEventListener('click',function(){ if(box.classList.contains('auf')) feld.focus(); else oeffnen(); });
+  zu.addEventListener('click',function(){ schliessen(true); });
+  feld.addEventListener('input',suche);
+  box.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ e.preventDefault(); schliessen(true); return; }
+    var punkte=[].slice.call(liste.children);
+    if(e.key==='Enter' && e.target===feld){ e.preventDefault(); if(punkte[0]) punkte[0].click(); return; }
+    if((e.key==='ArrowDown'||e.key==='ArrowUp') && punkte.length){
+      e.preventDefault();
+      var i=punkte.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);
+      if(i<0) feld.focus(); else punkte[Math.min(i,punkte.length-1)].focus();
+    }
+  });
+  document.addEventListener('pointerdown',function(e){ if(box.classList.contains('auf') && !box.contains(e.target)) schliessen(); });
 })();
 </script>
 </body>
